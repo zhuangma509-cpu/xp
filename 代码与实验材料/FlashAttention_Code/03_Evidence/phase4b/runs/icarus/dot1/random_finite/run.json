@@ -1,0 +1,38 @@
+{
+  "tag": "random_finite",
+  "mode": 1,
+  "dots": 12000,
+  "beats": 384000,
+  "compile": {
+    "cmd": "cd /mnt/c/fa4b/runs/icarus/dot1/random_finite && iverilog -g2012 -DDOTMODE=1 -DNBEATS=384000 -o sim_dot /mnt/c/fa4b/tb/tb_dot_stream.v /mnt/c/fa4b/rtl/fp8.v",
+    "rc": 0,
+    "stdout": "",
+    "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000\ufffdhKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000\ufffdN\u0006tM\ufffdn\u007f\f\ufffdFO*g\\\ufffd\ufffdP0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN\ufffdv \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000\ufffdN\u0006t\u00020\n\u0000\n\u0000",
+    "elapsed_s": 0.387
+  },
+  "sim": {
+    "cmd": "cd /mnt/c/fa4b/runs/icarus/dot1/random_finite && vvp sim_dot +PAIRS=pairs.txt +EXP=exp.txt +INV=inv.txt +OUT=out_hex.txt +ERROUT=err_bits.txt",
+    "rc": 0,
+    "stdout": "PASS dot_stream mode=1 dots=12000 beats=384000 checks=12000 outputs=12000 invalid_outputs=0 first_out_edge=34 last_out_edge=384002 steady_ii=32 latency_from_32nd=3 errors=0\n/mnt/c/fa4b/tb/tb_dot_stream.v:109: $finish called at 3840056000 (1ps)\n",
+    "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000\ufffdhKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000\ufffdN\u0006tM\ufffdn\u007f\f\ufffdFO*g\\\ufffd\ufffdP0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN\ufffdv \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000\ufffdN\u0006t\u00020\n\u0000\n\u0000",
+    "elapsed_s": 7.608
+  },
+  "input_sha256": {
+    "pairs.txt": "b1875d1586fa8faaabdef691bf2c13c804df51e138fec745a9156bfa2d5a1161",
+    "exp.txt": "3b4eda6fddb3dc597eeab96a276a0ae6571b75aaf9fe99eb588b55a9e9110c0c",
+    "inv.txt": "b804561524e348af4444ebb210f972bb1582e08856d5b8fe1852114bd93659b3"
+  },
+  "output_sha256": {
+    "out_hex.txt": "5d7d411e0cd3015c51100f83eac86055500179a4cb2735d182e4a71a8c21716c",
+    "err_bits.txt": "28881b414a22ded0b70b408d85596981ae0b9eede876024088671322ec46f7b9"
+  },
+  "rtl_sha256": "d8f5c31cc32b25b378bddf04795cb7c9dace7ad2dd00153d86c4305385b50c22",
+  "tb_sha256": "bddbe5403b7d3fa9b99108dd79adf3e85752fc03f81933e79cb8f0588dd308e2",
+  "output_lines": 12000,
+  "err_lines": 12000,
+  "data_mismatch": 0,
+  "invalid_mismatch": 0,
+  "invalid_outputs_expected": 0,
+  "invalid_outputs_actual": 0,
+  "pass_in_log": true
+}

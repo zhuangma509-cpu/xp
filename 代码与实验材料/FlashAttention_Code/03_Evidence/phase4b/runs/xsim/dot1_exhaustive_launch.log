@@ -1,0 +1,35 @@
+ok True rc 0 elapsed 27.544
+tplusarg "ERROUT=err_bits.txt" -autoloadwcfg -tclbatch {run.tcl}
+Vivado Simulator 2018.1
+Time resolution is 1 ps
+source run.tcl
+## run all
+PASS dot_stream mode=1 dots=65536 beats=2097152 checks=65536 outputs=65536 invalid_outputs=1020 first_out_edge=34 last_out_edge=2097154 steady_ii=32 latency_from_32nd=3 errors=0
+$finish called at time : 20971576 ns : File "C:/fa4b_work/xs_dot1_exhaustive/tb_dot_stream.v" Line 111
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:12 . Memory (MB): peak = 229.207 ; gain = 0.000
+## quit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 22 18:52:04 2026...
+
+{
+  "tag": "dot1/exhaustive",
+  "simulator": "XSim 2018.1",
+  "elapsed_wall_s": 41.6,
+  "rc": 0,
+  "ok": true,
+  "argv": [
+    "cmd.exe",
+    "/c",
+    "D:\\Xilinx\\Vivado\\2018.1\\bin\\xsim.bat sim_tb -tclbatch run.tcl -testplusarg \"PAIRS=pairs.txt\" -testplusarg \"EXP=exp.txt\" -testplusarg \"INV=inv.txt\" -testplusarg \"OUT=out_hex.txt\" -testplusarg \"ERROUT=err_bits.txt\""
+  ],
+  "xsim_compile": {
+    "xvlog_rc": 0
+  },
+  "note": "XSim raw logs in this directory; inputs copied from Icarus dot1 exhaustive",
+  "xsim_out_hex_file_sha256": "3a8e641ad43010ed9d624bc58a4562852d00dcf36ababf6cbdb2a3511b954b2b",
+  "xsim_err_bits_file_sha256": "5d7fc82629cdef516e09b5dc53aadc63e4a45794cace3149558277795f28260c",
+  "icarus_out_hex_file_sha256": "498c68402321b3778880a6d05cd10d1f19171a3fbd8627833f8947218c72bcba",
+  "icarus_err_bits_file_sha256": "d600f8f5822ad6a348a29cafe65b894279e218393a8dd6b1346a5645116f1f0c",
+  "output_files_identical": false,
+  "dots": 65536,
+  "invalid_outputs": 1020
+}

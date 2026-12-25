@@ -1,0 +1,122 @@
+
+****** Vivado v2018.1 (64-bit)
+  **** SW Build 2188600 on Wed Apr  4 18:40:38 MDT 2018
+  **** IP Build 2185939 on Wed Apr  4 20:55:05 MDT 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source export.tcl
+# set_param general.maxThreads 4
+# proc opt_report {script} {
+#     if {[catch {uplevel 1 $script} err]} { puts "P36_OPT_WARN $err" }
+# }
+# proc export_fail_endpoints {} {
+#     set fh [open route_fail_endpoints.csv w]
+#     puts $fh "endpoint_pin,startpoint_pin,slack_ns,slack_display_ns,requirement_ns,logic_levels,data_path_delay_ns,path_group"
+#     set n 0
+#     set errmsg ""
+#     if {[catch {
+#         set paths [get_timing_paths -delay_type max -slack_lesser_than 0.0 -nworst 1 -max_paths 100000]
+#     } err]} {
+#         set paths [list]
+#         set errmsg $err
+#     }
+#     foreach tp $paths {
+#         set ep ""; catch {set ep [get_property ENDPOINT_PIN $tp]}
+#         set sp ""; catch {set sp [get_property STARTPOINT_PIN $tp]}
+#         set sl 0.0; catch {set sl [get_property SLACK $tp]}
+#         set req ""; catch {set req [get_property REQUIREMENT $tp]}
+#         set ll ""; catch {set ll [get_property LOGIC_LEVELS $tp]}
+#         set dly ""; catch {set dly [get_property DATAPATH_DELAY $tp]}
+#         set pg ""; catch {set pg [get_property PATH_GROUP $tp]}
+#         puts $fh [join [list $ep $sp [format "%.6f" $sl] [format "%.3f" $sl] $req $ll $dly $pg] ","]
+#         incr n
+#     }
+#     close $fh
+#     set mf [open route_fail_endpoint_meta.txt w]
+#     puts $mf "fail_endpoint_rows=$n"
+#     puts $mf "export_command=get_timing_paths -delay_type max -slack_lesser_than 0.0 -nworst 1 -max_paths 100000"
+#     puts $mf "export_error=$errmsg"
+#     catch {puts $mf "hd_clk_src=[get_property HD.CLK_SRC [get_ports clk]]"}
+#     close $mf
+#     puts "P36_FAIL_ENDPOINT_EXPORT rows=$n error=$errmsg"
+# }
+# proc export_directed {} {
+# set h_d [get_pins -quiet -hier -filter {NAME =~ *u_backend/head_reg*/D || NAME =~ *u_backend/fifo_count_reg*/D || NAME =~ *u_backend/fifo_rd_reg*/D || NAME =~ *u_backend/fifo_wr_reg*/D}]
+#     set h_q [get_pins -quiet -hier -filter {NAME =~ *u_backend/head_reg*/Q}]
+#     set r_d [get_pins -quiet -hier -filter {NAME =~ *u_loader*g_lane*addr_r_reg*/D || NAME =~ *u_loader*q_base_r_reg*/D || NAME =~ *u_loader*k_base_r_reg*/D || NAME =~ *u_loader*v_base_r_reg*/D}]
+#     set r_q [get_pins -quiet -hier -filter {NAME =~ *u_loader*g_lane*addr_r_reg*/Q}]
+#     puts "P36_DIRECTED_COUNTS h_d=[llength $h_d] h_q=[llength $h_q] r_d=[llength $r_d] r_q=[llength $r_q]"
+#     if {[llength $h_d] > 0} {
+#         opt_report {report_timing -delay_type max -to $h_d -max_paths 30 -sort_by slack -input_pins -file route_directed_h_fifo.rpt}
+#     } else {
+#         set f [open route_directed_h_fifo.rpt w]; puts $f "NO_MATCHING_H_HEAD_FIFO_ENDPOINTS"; close $f
+#     }
+#     if {[llength $h_q] > 0} {
+#         opt_report {report_timing -delay_type max -from $h_q -to [all_outputs] -max_paths 30 -sort_by slack -input_pins -file route_directed_h_head_out.rpt}
+#     } else {
+#         set f [open route_directed_h_head_out.rpt w]; puts $f "NO_MATCHING_H_HEAD_SOURCES"; close $f
+#     }
+#     if {[llength $r_d] > 0} {
+#         opt_report {report_timing -delay_type max -to $r_d -max_paths 30 -sort_by slack -input_pins -file route_directed_loader_addr.rpt}
+#     } else {
+#         set f [open route_directed_loader_addr.rpt w]; puts $f "NO_MATCHING_R_LOADER_ADDR_ENDPOINTS"; close $f
+#     }
+#     if {[llength $r_q] > 0} {
+#         opt_report {report_timing -delay_type max -from $r_q -to [all_outputs] -max_paths 30 -sort_by slack -input_pins -file route_directed_loader_out.rpt}
+#     } else {
+#         set f [open route_directed_loader_out.rpt w]; puts $f "NO_MATCHING_R_LOADER_SOURCES"; close $f
+#     }
+#     opt_report {report_timing -delay_type max -to [all_outputs] -max_paths 30 -sort_by slack -input_pins -file route_directed_sram_outputs.rpt}
+#     set nonclk [get_ports -filter {DIRECTION == IN && NAME != clk}]
+#     opt_report {report_timing -delay_type max -from $nonclk -max_paths 30 -sort_by slack -input_pins -file route_directed_top_inputs.rpt}
+# }
+# set failed 0
+# if {[catch {
+#     open_checkpoint route.dcp
+#     set_property HD.CLK_SRC BUFGCTRL_X0Y16 [get_ports clk]
+#     puts "P36_HD_CLK_SRC=[get_property HD.CLK_SRC [get_ports clk]]"
+#     export_fail_endpoints
+#     export_directed
+#     close_design
+# } err]} {
+#     puts "P36_EXPORT_FAIL $err"
+#     puts $::errorInfo
+#     set failed 1
+# }
+Command: open_checkpoint route.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.079 . Memory (MB): peak = 241.223 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 2600 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 1 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2018.1
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+Reading XDEF placement.
+Reading placer database...
+Reading XDEF routing.
+Read XDEF File: Time (s): cpu = 00:00:07 ; elapsed = 00:00:14 . Memory (MB): peak = 1307.742 ; gain = 26.176
+Restored from archive | CPU: 7.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:07 ; elapsed = 00:00:14 . Memory (MB): peak = 1307.742 ; gain = 26.176
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 66 instances were transformed.
+  RAM32M => RAM32M (RAMD32, RAMD32, RAMD32, RAMD32, RAMD32, RAMD32, RAMS32, RAMS32): 66 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2018.1 (64-bit) build 2188600
+open_checkpoint: Time (s): cpu = 00:00:47 ; elapsed = 00:01:14 . Memory (MB): peak = 1307.742 ; gain = 1075.145
+INFO: [Vivado 12-4761] HD.CLK_SRC property is set on port clk. The net connecting to the port drives either clock PIN or hierarchical black box. Use the create_clock constraint to create a clock on this port prior to setting HD.CLK_SRC. 
+P36_HD_CLK_SRC=BUFGCTRL_X0Y16
+get_timing_paths: Time (s): cpu = 00:00:30 ; elapsed = 00:00:15 . Memory (MB): peak = 1343.539 ; gain = 35.797
+P36_FAIL_ENDPOINT_EXPORT rows=66 error=
+P36_DIRECTED_COUNTS h_d=22 h_q=0 r_d=33 r_q=0
+INFO: [Timing 38-78] ReportTimingParams: -to_pins  -max_paths 30 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-78] ReportTimingParams: -to_pins  -max_paths 30 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-78] ReportTimingParams: -to_pins  -max_paths 30 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -max_paths 30 -nworst 1 -delay_type max -sort_by slack.
+# if {$failed} { exit 2 } else { exit 0 }
+INFO: [Common 17-206] Exiting Vivado at Mon Dec 21 19:06:40 2026...

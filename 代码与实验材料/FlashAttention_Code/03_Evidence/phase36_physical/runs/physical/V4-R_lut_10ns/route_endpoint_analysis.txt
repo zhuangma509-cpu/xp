@@ -1,0 +1,31 @@
+# endpoint_fail_analysis for V4-R_lut_10ns
+csv_present=True rows=62 unique_endpoints=62 meta_rows=62
+summary_setup_fail=62 count_reconcile=MATCH
+summary_wns_ns=-0.994 min_endpoint_slack_ns=-0.994 wns_reconcile=MATCH
+summary_tns_ns=-16.163 sum_endpoint_slack_ns=-16.165 tns_reconcile=MATCH
+endpoint_dimension:
+  internal_registers: count=26 min_slack_ns=-0.422000 sample=['u_core/u_backend/u_vpu/g_mul[4].u_mul/lo_reg/B[12]', 'u_core/u_backend/u_vpu/g_mul[6].u_mul/lo_reg/B[1]']
+  sram_addr: count=36 min_slack_ns=-0.994000 sample=['sram_addr[43]', 'sram_addr[87]']
+source_dimension:
+  fifo_array_or_pointer: count=36 min_slack_ns=-0.994000 sample=['sram_addr[43]', 'sram_addr[87]']
+  other: count=26 min_slack_ns=-0.422000 sample=['u_core/u_backend/u_vpu/g_mul[4].u_mul/lo_reg/B[12]', 'u_core/u_backend/u_vpu/g_mul[6].u_mul/lo_reg/B[1]']
+endpoint_families_top:
+  sram_addr: count=36 min_slack_ns=-0.994000 examples=['sram_addr[43]', 'sram_addr[87]', 'sram_addr[32]']
+  u_core/u_backend/u_vpu/g_mul.u_mul/lo_reg/B: count=15 min_slack_ns=-0.422000 examples=['u_core/u_backend/u_vpu/g_mul[4].u_mul/lo_reg/B[12]', 'u_core/u_backend/u_vpu/g_mul[6].u_mul/lo_reg/B[1]', 'u_core/u_backend/u_vpu/g_mul[5].u_mul/lo_reg/B[6]']
+  u_core/u_backend/u_vpu/g_mul.u_mul/mi_reg/B: count=11 min_slack_ns=-0.321000 examples=['u_core/u_backend/u_vpu/g_mul[0].u_mul/mi_reg/B[2]', 'u_core/u_backend/u_vpu/g_mul[5].u_mul/mi_reg/B[2]', 'u_core/u_backend/u_vpu/g_mul[0].u_mul/mi_reg/B[3]']
+worst_examples:
+  slack=-0.994000 to=sram_addr[43] from=u_core/u_backend/fifo_f_reg[6][0]/C
+  slack=-0.993000 to=sram_addr[87] from=u_core/u_backend/fifo_f_reg[6][0]/C
+  slack=-0.911000 to=sram_addr[32] from=u_core/u_backend/fifo_f_reg[6][0]/C
+  slack=-0.902000 to=sram_addr[76] from=u_core/u_backend/fifo_f_reg[6][0]/C
+  slack=-0.901000 to=sram_addr[65] from=u_core/u_backend/fifo_f_reg[6][0]/C
+  slack=-0.844000 to=sram_addr[21] from=u_core/u_backend/fifo_f_reg[6][0]/C
+  slack=-0.466000 to=sram_addr[31] from=u_core/u_backend/fifo_f_reg[6][0]/C
+  slack=-0.427000 to=sram_addr[54] from=u_core/u_backend/fifo_f_reg[6][0]/C
+  slack=-0.422000 to=u_core/u_backend/u_vpu/g_mul[4].u_mul/lo_reg/B[12] from=u_core/u_backend/pending_row_reg[1]/C
+  slack=-0.399000 to=sram_addr[63] from=u_core/u_backend/fifo_f_reg[6][0]/C
+  slack=-0.396000 to=sram_addr[74] from=u_core/u_backend/fifo_f_reg[6][0]/C
+  slack=-0.392000 to=sram_addr[41] from=u_core/u_backend/fifo_f_reg[6][0]/C
+  slack=-0.374000 to=u_core/u_backend/u_vpu/g_mul[6].u_mul/lo_reg/B[1] from=u_core/u_backend/pending_row_reg[1]/C
+  slack=-0.337000 to=sram_addr[75] from=u_core/u_backend/fifo_f_reg[6][0]/C
+  slack=-0.334000 to=sram_addr[86] from=u_core/u_backend/fifo_f_reg[6][0]/C

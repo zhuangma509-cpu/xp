@@ -1,0 +1,53 @@
+Source raw log: runs/REPLAY_A_V4-RH_lut10_route_physopt_default/vivado.log (P361_BEGIN_PHYS..P361_END_PHYS excerpt)
+P361_BEGIN_PHYS
+Command: phys_opt_design -directive Default
+Attempting to get a license for feature 'Implementation' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7a35t'
+INFO: [Vivado_Tcl 4-241] Physical synthesis in post route mode ( 100.0% nets are fully routed)
+INFO: [Vivado_Tcl 4-137] Directive used for phys_opt_design is: Default
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.038 . Memory (MB): peak = 1517.812 ; gain = 0.000
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 4 CPUs
+INFO: [Physopt 32-668] Current Timing Summary | WNS=-0.055 | TNS=-0.055 | WHS=0.018 | THS=0.000 |
+Phase 1 Physical Synthesis Initialization | Checksum: ee5e35af
+
+Time (s): cpu = 00:00:22 ; elapsed = 00:00:08 . Memory (MB): peak = 1517.812 ; gain = 0.000
+
+Phase 2 Critical Path Optimization
+INFO: [Physopt 32-668] Current Timing Summary | WNS=-0.055 | TNS=-0.055 | WHS=0.018 | THS=0.000 |
+INFO: [Physopt 32-702] Processed net u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg_n_105. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net u_core/u_backend/pending_row[0]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net u_core/u_backend/u_vpu/g_mul[7].x_lane[3]. Critial path length was reduced through logic transformation on cell u_core/u_backend/u_vpu/g_mul[7].u_mul_i_32_comp.
+INFO: [Physopt 32-735] Processed net u_core/u_backend/u_vpu/g_mul[7].u_mul_i_69_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-668] Current Timing Summary | WNS=0.063 | TNS=0.000 | WHS=0.018 | THS=0.000 |
+INFO: [Physopt 32-668] Current Timing Summary | WNS=0.063 | TNS=0.000 | WHS=0.018 | THS=0.000 |
+Phase 2 Critical Path Optimization | Checksum: ee5e35af
+
+Time (s): cpu = 00:01:02 ; elapsed = 00:00:37 . Memory (MB): peak = 1684.461 ; gain = 166.648
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.050 . Memory (MB): peak = 1684.461 ; gain = 0.000
+INFO: [Physopt 32-669] Post Physical Optimization Timing Summary | WNS=0.063 | TNS=0.000 | WHS=0.018 | THS=0.000 |
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization   |  WNS Gain (ns)  |  TNS Gain (ns)  |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Critical Path  |          0.118  |          0.055  |            0  |              0  |                     1  |           0  |           1  |  00:00:29  |
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Ending Physical Synthesis Task | Checksum: ee5e35af
+
+Time (s): cpu = 00:01:02 ; elapsed = 00:00:37 . Memory (MB): peak = 1684.461 ; gain = 166.648
+INFO: [Common 17-83] Releasing license: Implementation
+39 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+phys_opt_design completed successfully
+phys_opt_design: Time (s): cpu = 00:01:05 ; elapsed = 00:00:39 . Memory (MB): peak = 1684.461 ; gain = 166.648
+INFO: [Common 17-600] The following parameters have non-default value.
+general.maxThreads
+P361_END_PHYS

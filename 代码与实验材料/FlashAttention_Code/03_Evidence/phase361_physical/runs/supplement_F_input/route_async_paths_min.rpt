@@ -1,0 +1,856 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2018.1 (win64) Build 2188600 Wed Apr  4 18:40:38 MDT 2018
+| Date         : Tue Dec 22 10:51:48 2026
+| Host         : LAPTOP-VB5LG4O6 running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type min -group **async_default** -max_paths 20 -nworst 1 -input_pins -sort_by slack -file {C:\fa361\work\supp3_F_in/route_async_paths_min.rpt}
+| Design       : flash_attention_top
+| Device       : 7a35t-cpg236
+| Speed File   : -1  PRODUCTION 1.21 2018-02-08
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             1.212ns  (arrival time - required time)
+  Source:                 u_core/FSM_sequential_state_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_softmax/m0_reg[0][0]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.373ns  (logic 0.186ns (13.545%)  route 1.187ns (86.455%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.228ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.826ns
+    Source Clock Delay      (SCD):    0.593ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.593     0.593    u_core/clk
+    SLICE_X7Y40          FDCE                                         r  u_core/FSM_sequential_state_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y40          FDCE (Prop_fdce_C_Q)         0.141     0.734 f  u_core/FSM_sequential_state_reg[0]/Q
+                         net (fo=161, routed)         0.844     1.578    u_core/state__0[0]
+    SLICE_X39Y32                                                      f  u_core/u_softmax_i_1/I4
+    SLICE_X39Y32         LUT6 (Prop_lut6_I4_O)        0.045     1.623 f  u_core/u_softmax_i_1/O
+                         net (fo=1463, routed)        0.343     1.966    u_core/u_softmax/count[2]_i_2_n_0
+    SLICE_X38Y33         FDCE                                         f  u_core/u_softmax/m0_reg[0][0]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.826     0.826    u_core/u_softmax/clk
+    SLICE_X38Y33         FDCE                                         r  u_core/u_softmax/m0_reg[0][0]/C
+                         clock pessimism             -0.005     0.821    
+    SLICE_X38Y33         FDCE (Remov_fdce_C_CLR)     -0.067     0.754    u_core/u_softmax/m0_reg[0][0]
+  -------------------------------------------------------------------
+                         required time                         -0.754    
+                         arrival time                           1.966    
+  -------------------------------------------------------------------
+                         slack                                  1.212    
+
+Slack (MET) :             1.212ns  (arrival time - required time)
+  Source:                 u_core/FSM_sequential_state_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_softmax/m0_reg[0][10]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.373ns  (logic 0.186ns (13.545%)  route 1.187ns (86.455%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.228ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.826ns
+    Source Clock Delay      (SCD):    0.593ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.593     0.593    u_core/clk
+    SLICE_X7Y40          FDCE                                         r  u_core/FSM_sequential_state_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y40          FDCE (Prop_fdce_C_Q)         0.141     0.734 f  u_core/FSM_sequential_state_reg[0]/Q
+                         net (fo=161, routed)         0.844     1.578    u_core/state__0[0]
+    SLICE_X39Y32                                                      f  u_core/u_softmax_i_1/I4
+    SLICE_X39Y32         LUT6 (Prop_lut6_I4_O)        0.045     1.623 f  u_core/u_softmax_i_1/O
+                         net (fo=1463, routed)        0.343     1.966    u_core/u_softmax/count[2]_i_2_n_0
+    SLICE_X38Y33         FDCE                                         f  u_core/u_softmax/m0_reg[0][10]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.826     0.826    u_core/u_softmax/clk
+    SLICE_X38Y33         FDCE                                         r  u_core/u_softmax/m0_reg[0][10]/C
+                         clock pessimism             -0.005     0.821    
+    SLICE_X38Y33         FDCE (Remov_fdce_C_CLR)     -0.067     0.754    u_core/u_softmax/m0_reg[0][10]
+  -------------------------------------------------------------------
+                         required time                         -0.754    
+                         arrival time                           1.966    
+  -------------------------------------------------------------------
+                         slack                                  1.212    
+
+Slack (MET) :             1.212ns  (arrival time - required time)
+  Source:                 u_core/FSM_sequential_state_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_softmax/m0_reg[0][2]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.373ns  (logic 0.186ns (13.545%)  route 1.187ns (86.455%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.228ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.826ns
+    Source Clock Delay      (SCD):    0.593ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.593     0.593    u_core/clk
+    SLICE_X7Y40          FDCE                                         r  u_core/FSM_sequential_state_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y40          FDCE (Prop_fdce_C_Q)         0.141     0.734 f  u_core/FSM_sequential_state_reg[0]/Q
+                         net (fo=161, routed)         0.844     1.578    u_core/state__0[0]
+    SLICE_X39Y32                                                      f  u_core/u_softmax_i_1/I4
+    SLICE_X39Y32         LUT6 (Prop_lut6_I4_O)        0.045     1.623 f  u_core/u_softmax_i_1/O
+                         net (fo=1463, routed)        0.343     1.966    u_core/u_softmax/count[2]_i_2_n_0
+    SLICE_X38Y33         FDCE                                         f  u_core/u_softmax/m0_reg[0][2]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.826     0.826    u_core/u_softmax/clk
+    SLICE_X38Y33         FDCE                                         r  u_core/u_softmax/m0_reg[0][2]/C
+                         clock pessimism             -0.005     0.821    
+    SLICE_X38Y33         FDCE (Remov_fdce_C_CLR)     -0.067     0.754    u_core/u_softmax/m0_reg[0][2]
+  -------------------------------------------------------------------
+                         required time                         -0.754    
+                         arrival time                           1.966    
+  -------------------------------------------------------------------
+                         slack                                  1.212    
+
+Slack (MET) :             1.212ns  (arrival time - required time)
+  Source:                 u_core/FSM_sequential_state_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_softmax/m0_reg[0][4]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.373ns  (logic 0.186ns (13.545%)  route 1.187ns (86.455%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.228ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.826ns
+    Source Clock Delay      (SCD):    0.593ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.593     0.593    u_core/clk
+    SLICE_X7Y40          FDCE                                         r  u_core/FSM_sequential_state_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y40          FDCE (Prop_fdce_C_Q)         0.141     0.734 f  u_core/FSM_sequential_state_reg[0]/Q
+                         net (fo=161, routed)         0.844     1.578    u_core/state__0[0]
+    SLICE_X39Y32                                                      f  u_core/u_softmax_i_1/I4
+    SLICE_X39Y32         LUT6 (Prop_lut6_I4_O)        0.045     1.623 f  u_core/u_softmax_i_1/O
+                         net (fo=1463, routed)        0.343     1.966    u_core/u_softmax/count[2]_i_2_n_0
+    SLICE_X38Y33         FDCE                                         f  u_core/u_softmax/m0_reg[0][4]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.826     0.826    u_core/u_softmax/clk
+    SLICE_X38Y33         FDCE                                         r  u_core/u_softmax/m0_reg[0][4]/C
+                         clock pessimism             -0.005     0.821    
+    SLICE_X38Y33         FDCE (Remov_fdce_C_CLR)     -0.067     0.754    u_core/u_softmax/m0_reg[0][4]
+  -------------------------------------------------------------------
+                         required time                         -0.754    
+                         arrival time                           1.966    
+  -------------------------------------------------------------------
+                         slack                                  1.212    
+
+Slack (MET) :             1.233ns  (arrival time - required time)
+  Source:                 u_core/FSM_sequential_state_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_softmax/mf_reg[7][1]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.395ns  (logic 0.186ns (13.331%)  route 1.209ns (86.669%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.229ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.827ns
+    Source Clock Delay      (SCD):    0.593ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.593     0.593    u_core/clk
+    SLICE_X7Y40          FDCE                                         r  u_core/FSM_sequential_state_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y40          FDCE (Prop_fdce_C_Q)         0.141     0.734 f  u_core/FSM_sequential_state_reg[0]/Q
+                         net (fo=161, routed)         0.844     1.578    u_core/state__0[0]
+    SLICE_X39Y32                                                      f  u_core/u_softmax_i_1/I4
+    SLICE_X39Y32         LUT6 (Prop_lut6_I4_O)        0.045     1.623 f  u_core/u_softmax_i_1/O
+                         net (fo=1463, routed)        0.365     1.988    u_core/u_softmax/count[2]_i_2_n_0
+    SLICE_X46Y32         FDCE                                         f  u_core/u_softmax/mf_reg[7][1]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.827     0.827    u_core/u_softmax/clk
+    SLICE_X46Y32         FDCE                                         r  u_core/u_softmax/mf_reg[7][1]/C
+                         clock pessimism             -0.005     0.822    
+    SLICE_X46Y32         FDCE (Remov_fdce_C_CLR)     -0.067     0.755    u_core/u_softmax/mf_reg[7][1]
+  -------------------------------------------------------------------
+                         required time                         -0.755    
+                         arrival time                           1.988    
+  -------------------------------------------------------------------
+                         slack                                  1.233    
+
+Slack (MET) :             1.233ns  (arrival time - required time)
+  Source:                 u_core/FSM_sequential_state_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_softmax/mf_reg[7][2]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.395ns  (logic 0.186ns (13.331%)  route 1.209ns (86.669%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.229ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.827ns
+    Source Clock Delay      (SCD):    0.593ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.593     0.593    u_core/clk
+    SLICE_X7Y40          FDCE                                         r  u_core/FSM_sequential_state_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y40          FDCE (Prop_fdce_C_Q)         0.141     0.734 f  u_core/FSM_sequential_state_reg[0]/Q
+                         net (fo=161, routed)         0.844     1.578    u_core/state__0[0]
+    SLICE_X39Y32                                                      f  u_core/u_softmax_i_1/I4
+    SLICE_X39Y32         LUT6 (Prop_lut6_I4_O)        0.045     1.623 f  u_core/u_softmax_i_1/O
+                         net (fo=1463, routed)        0.365     1.988    u_core/u_softmax/count[2]_i_2_n_0
+    SLICE_X46Y32         FDCE                                         f  u_core/u_softmax/mf_reg[7][2]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.827     0.827    u_core/u_softmax/clk
+    SLICE_X46Y32         FDCE                                         r  u_core/u_softmax/mf_reg[7][2]/C
+                         clock pessimism             -0.005     0.822    
+    SLICE_X46Y32         FDCE (Remov_fdce_C_CLR)     -0.067     0.755    u_core/u_softmax/mf_reg[7][2]
+  -------------------------------------------------------------------
+                         required time                         -0.755    
+                         arrival time                           1.988    
+  -------------------------------------------------------------------
+                         slack                                  1.233    
+
+Slack (MET) :             1.233ns  (arrival time - required time)
+  Source:                 u_core/FSM_sequential_state_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_softmax/mf_reg[7][4]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.395ns  (logic 0.186ns (13.331%)  route 1.209ns (86.669%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.229ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.827ns
+    Source Clock Delay      (SCD):    0.593ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.593     0.593    u_core/clk
+    SLICE_X7Y40          FDCE                                         r  u_core/FSM_sequential_state_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y40          FDCE (Prop_fdce_C_Q)         0.141     0.734 f  u_core/FSM_sequential_state_reg[0]/Q
+                         net (fo=161, routed)         0.844     1.578    u_core/state__0[0]
+    SLICE_X39Y32                                                      f  u_core/u_softmax_i_1/I4
+    SLICE_X39Y32         LUT6 (Prop_lut6_I4_O)        0.045     1.623 f  u_core/u_softmax_i_1/O
+                         net (fo=1463, routed)        0.365     1.988    u_core/u_softmax/count[2]_i_2_n_0
+    SLICE_X46Y32         FDCE                                         f  u_core/u_softmax/mf_reg[7][4]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.827     0.827    u_core/u_softmax/clk
+    SLICE_X46Y32         FDCE                                         r  u_core/u_softmax/mf_reg[7][4]/C
+                         clock pessimism             -0.005     0.822    
+    SLICE_X46Y32         FDCE (Remov_fdce_C_CLR)     -0.067     0.755    u_core/u_softmax/mf_reg[7][4]
+  -------------------------------------------------------------------
+                         required time                         -0.755    
+                         arrival time                           1.988    
+  -------------------------------------------------------------------
+                         slack                                  1.233    
+
+Slack (MET) :             1.237ns  (arrival time - required time)
+  Source:                 u_core/FSM_sequential_state_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_softmax/m0_reg[6][0]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.373ns  (logic 0.186ns (13.545%)  route 1.187ns (86.455%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.228ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.826ns
+    Source Clock Delay      (SCD):    0.593ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.593     0.593    u_core/clk
+    SLICE_X7Y40          FDCE                                         r  u_core/FSM_sequential_state_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y40          FDCE (Prop_fdce_C_Q)         0.141     0.734 f  u_core/FSM_sequential_state_reg[0]/Q
+                         net (fo=161, routed)         0.844     1.578    u_core/state__0[0]
+    SLICE_X39Y32                                                      f  u_core/u_softmax_i_1/I4
+    SLICE_X39Y32         LUT6 (Prop_lut6_I4_O)        0.045     1.623 f  u_core/u_softmax_i_1/O
+                         net (fo=1463, routed)        0.343     1.966    u_core/u_softmax/count[2]_i_2_n_0
+    SLICE_X39Y33         FDCE                                         f  u_core/u_softmax/m0_reg[6][0]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.826     0.826    u_core/u_softmax/clk
+    SLICE_X39Y33         FDCE                                         r  u_core/u_softmax/m0_reg[6][0]/C
+                         clock pessimism             -0.005     0.821    
+    SLICE_X39Y33         FDCE (Remov_fdce_C_CLR)     -0.092     0.729    u_core/u_softmax/m0_reg[6][0]
+  -------------------------------------------------------------------
+                         required time                         -0.729    
+                         arrival time                           1.966    
+  -------------------------------------------------------------------
+                         slack                                  1.237    
+
+Slack (MET) :             1.237ns  (arrival time - required time)
+  Source:                 u_core/FSM_sequential_state_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_softmax/m0_reg[6][1]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.373ns  (logic 0.186ns (13.545%)  route 1.187ns (86.455%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.228ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.826ns
+    Source Clock Delay      (SCD):    0.593ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.593     0.593    u_core/clk
+    SLICE_X7Y40          FDCE                                         r  u_core/FSM_sequential_state_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y40          FDCE (Prop_fdce_C_Q)         0.141     0.734 f  u_core/FSM_sequential_state_reg[0]/Q
+                         net (fo=161, routed)         0.844     1.578    u_core/state__0[0]
+    SLICE_X39Y32                                                      f  u_core/u_softmax_i_1/I4
+    SLICE_X39Y32         LUT6 (Prop_lut6_I4_O)        0.045     1.623 f  u_core/u_softmax_i_1/O
+                         net (fo=1463, routed)        0.343     1.966    u_core/u_softmax/count[2]_i_2_n_0
+    SLICE_X39Y33         FDCE                                         f  u_core/u_softmax/m0_reg[6][1]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.826     0.826    u_core/u_softmax/clk
+    SLICE_X39Y33         FDCE                                         r  u_core/u_softmax/m0_reg[6][1]/C
+                         clock pessimism             -0.005     0.821    
+    SLICE_X39Y33         FDCE (Remov_fdce_C_CLR)     -0.092     0.729    u_core/u_softmax/m0_reg[6][1]
+  -------------------------------------------------------------------
+                         required time                         -0.729    
+                         arrival time                           1.966    
+  -------------------------------------------------------------------
+                         slack                                  1.237    
+
+Slack (MET) :             1.237ns  (arrival time - required time)
+  Source:                 u_core/FSM_sequential_state_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_softmax/m0_reg[6][2]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.373ns  (logic 0.186ns (13.545%)  route 1.187ns (86.455%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.228ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.826ns
+    Source Clock Delay      (SCD):    0.593ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.593     0.593    u_core/clk
+    SLICE_X7Y40          FDCE                                         r  u_core/FSM_sequential_state_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y40          FDCE (Prop_fdce_C_Q)         0.141     0.734 f  u_core/FSM_sequential_state_reg[0]/Q
+                         net (fo=161, routed)         0.844     1.578    u_core/state__0[0]
+    SLICE_X39Y32                                                      f  u_core/u_softmax_i_1/I4
+    SLICE_X39Y32         LUT6 (Prop_lut6_I4_O)        0.045     1.623 f  u_core/u_softmax_i_1/O
+                         net (fo=1463, routed)        0.343     1.966    u_core/u_softmax/count[2]_i_2_n_0
+    SLICE_X39Y33         FDCE                                         f  u_core/u_softmax/m0_reg[6][2]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.826     0.826    u_core/u_softmax/clk
+    SLICE_X39Y33         FDCE                                         r  u_core/u_softmax/m0_reg[6][2]/C
+                         clock pessimism             -0.005     0.821    
+    SLICE_X39Y33         FDCE (Remov_fdce_C_CLR)     -0.092     0.729    u_core/u_softmax/m0_reg[6][2]
+  -------------------------------------------------------------------
+                         required time                         -0.729    
+                         arrival time                           1.966    
+  -------------------------------------------------------------------
+                         slack                                  1.237    
+
+Slack (MET) :             1.237ns  (arrival time - required time)
+  Source:                 u_core/FSM_sequential_state_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_softmax/m0_reg[6][4]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.373ns  (logic 0.186ns (13.545%)  route 1.187ns (86.455%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.228ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.826ns
+    Source Clock Delay      (SCD):    0.593ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.593     0.593    u_core/clk
+    SLICE_X7Y40          FDCE                                         r  u_core/FSM_sequential_state_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y40          FDCE (Prop_fdce_C_Q)         0.141     0.734 f  u_core/FSM_sequential_state_reg[0]/Q
+                         net (fo=161, routed)         0.844     1.578    u_core/state__0[0]
+    SLICE_X39Y32                                                      f  u_core/u_softmax_i_1/I4
+    SLICE_X39Y32         LUT6 (Prop_lut6_I4_O)        0.045     1.623 f  u_core/u_softmax_i_1/O
+                         net (fo=1463, routed)        0.343     1.966    u_core/u_softmax/count[2]_i_2_n_0
+    SLICE_X39Y33         FDCE                                         f  u_core/u_softmax/m0_reg[6][4]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.826     0.826    u_core/u_softmax/clk
+    SLICE_X39Y33         FDCE                                         r  u_core/u_softmax/m0_reg[6][4]/C
+                         clock pessimism             -0.005     0.821    
+    SLICE_X39Y33         FDCE (Remov_fdce_C_CLR)     -0.092     0.729    u_core/u_softmax/m0_reg[6][4]
+  -------------------------------------------------------------------
+                         required time                         -0.729    
+                         arrival time                           1.966    
+  -------------------------------------------------------------------
+                         slack                                  1.237    
+
+Slack (MET) :             1.237ns  (arrival time - required time)
+  Source:                 u_core/FSM_sequential_state_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_softmax/m0_reg[6][7]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.373ns  (logic 0.186ns (13.545%)  route 1.187ns (86.455%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.228ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.826ns
+    Source Clock Delay      (SCD):    0.593ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.593     0.593    u_core/clk
+    SLICE_X7Y40          FDCE                                         r  u_core/FSM_sequential_state_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y40          FDCE (Prop_fdce_C_Q)         0.141     0.734 f  u_core/FSM_sequential_state_reg[0]/Q
+                         net (fo=161, routed)         0.844     1.578    u_core/state__0[0]
+    SLICE_X39Y32                                                      f  u_core/u_softmax_i_1/I4
+    SLICE_X39Y32         LUT6 (Prop_lut6_I4_O)        0.045     1.623 f  u_core/u_softmax_i_1/O
+                         net (fo=1463, routed)        0.343     1.966    u_core/u_softmax/count[2]_i_2_n_0
+    SLICE_X39Y33         FDCE                                         f  u_core/u_softmax/m0_reg[6][7]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.826     0.826    u_core/u_softmax/clk
+    SLICE_X39Y33         FDCE                                         r  u_core/u_softmax/m0_reg[6][7]/C
+                         clock pessimism             -0.005     0.821    
+    SLICE_X39Y33         FDCE (Remov_fdce_C_CLR)     -0.092     0.729    u_core/u_softmax/m0_reg[6][7]
+  -------------------------------------------------------------------
+                         required time                         -0.729    
+                         arrival time                           1.966    
+  -------------------------------------------------------------------
+                         slack                                  1.237    
+
+Slack (MET) :             1.272ns  (arrival time - required time)
+  Source:                 u_core/FSM_sequential_state_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_softmax/mf_reg[1][10]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.434ns  (logic 0.186ns (12.971%)  route 1.248ns (87.029%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.229ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.827ns
+    Source Clock Delay      (SCD):    0.593ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.593     0.593    u_core/clk
+    SLICE_X7Y40          FDCE                                         r  u_core/FSM_sequential_state_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y40          FDCE (Prop_fdce_C_Q)         0.141     0.734 f  u_core/FSM_sequential_state_reg[0]/Q
+                         net (fo=161, routed)         0.844     1.578    u_core/state__0[0]
+    SLICE_X39Y32                                                      f  u_core/u_softmax_i_1/I4
+    SLICE_X39Y32         LUT6 (Prop_lut6_I4_O)        0.045     1.623 f  u_core/u_softmax_i_1/O
+                         net (fo=1463, routed)        0.404     2.027    u_core/u_softmax/count[2]_i_2_n_0
+    SLICE_X38Y34         FDCE                                         f  u_core/u_softmax/mf_reg[1][10]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.827     0.827    u_core/u_softmax/clk
+    SLICE_X38Y34         FDCE                                         r  u_core/u_softmax/mf_reg[1][10]/C
+                         clock pessimism             -0.005     0.822    
+    SLICE_X38Y34         FDCE (Remov_fdce_C_CLR)     -0.067     0.755    u_core/u_softmax/mf_reg[1][10]
+  -------------------------------------------------------------------
+                         required time                         -0.755    
+                         arrival time                           2.027    
+  -------------------------------------------------------------------
+                         slack                                  1.272    
+
+Slack (MET) :             1.272ns  (arrival time - required time)
+  Source:                 u_core/FSM_sequential_state_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_softmax/mf_reg[1][6]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.434ns  (logic 0.186ns (12.971%)  route 1.248ns (87.029%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.229ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.827ns
+    Source Clock Delay      (SCD):    0.593ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.593     0.593    u_core/clk
+    SLICE_X7Y40          FDCE                                         r  u_core/FSM_sequential_state_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y40          FDCE (Prop_fdce_C_Q)         0.141     0.734 f  u_core/FSM_sequential_state_reg[0]/Q
+                         net (fo=161, routed)         0.844     1.578    u_core/state__0[0]
+    SLICE_X39Y32                                                      f  u_core/u_softmax_i_1/I4
+    SLICE_X39Y32         LUT6 (Prop_lut6_I4_O)        0.045     1.623 f  u_core/u_softmax_i_1/O
+                         net (fo=1463, routed)        0.404     2.027    u_core/u_softmax/count[2]_i_2_n_0
+    SLICE_X38Y34         FDCE                                         f  u_core/u_softmax/mf_reg[1][6]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.827     0.827    u_core/u_softmax/clk
+    SLICE_X38Y34         FDCE                                         r  u_core/u_softmax/mf_reg[1][6]/C
+                         clock pessimism             -0.005     0.822    
+    SLICE_X38Y34         FDCE (Remov_fdce_C_CLR)     -0.067     0.755    u_core/u_softmax/mf_reg[1][6]
+  -------------------------------------------------------------------
+                         required time                         -0.755    
+                         arrival time                           2.027    
+  -------------------------------------------------------------------
+                         slack                                  1.272    
+
+Slack (MET) :             1.272ns  (arrival time - required time)
+  Source:                 u_core/FSM_sequential_state_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_softmax/mf_reg[1][7]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.434ns  (logic 0.186ns (12.971%)  route 1.248ns (87.029%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.229ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.827ns
+    Source Clock Delay      (SCD):    0.593ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.593     0.593    u_core/clk
+    SLICE_X7Y40          FDCE                                         r  u_core/FSM_sequential_state_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y40          FDCE (Prop_fdce_C_Q)         0.141     0.734 f  u_core/FSM_sequential_state_reg[0]/Q
+                         net (fo=161, routed)         0.844     1.578    u_core/state__0[0]
+    SLICE_X39Y32                                                      f  u_core/u_softmax_i_1/I4
+    SLICE_X39Y32         LUT6 (Prop_lut6_I4_O)        0.045     1.623 f  u_core/u_softmax_i_1/O
+                         net (fo=1463, routed)        0.404     2.027    u_core/u_softmax/count[2]_i_2_n_0
+    SLICE_X38Y34         FDCE                                         f  u_core/u_softmax/mf_reg[1][7]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.827     0.827    u_core/u_softmax/clk
+    SLICE_X38Y34         FDCE                                         r  u_core/u_softmax/mf_reg[1][7]/C
+                         clock pessimism             -0.005     0.822    
+    SLICE_X38Y34         FDCE (Remov_fdce_C_CLR)     -0.067     0.755    u_core/u_softmax/mf_reg[1][7]
+  -------------------------------------------------------------------
+                         required time                         -0.755    
+                         arrival time                           2.027    
+  -------------------------------------------------------------------
+                         slack                                  1.272    
+
+Slack (MET) :             1.272ns  (arrival time - required time)
+  Source:                 u_core/FSM_sequential_state_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_softmax/mf_reg[1][8]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.434ns  (logic 0.186ns (12.971%)  route 1.248ns (87.029%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.229ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.827ns
+    Source Clock Delay      (SCD):    0.593ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.593     0.593    u_core/clk
+    SLICE_X7Y40          FDCE                                         r  u_core/FSM_sequential_state_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y40          FDCE (Prop_fdce_C_Q)         0.141     0.734 f  u_core/FSM_sequential_state_reg[0]/Q
+                         net (fo=161, routed)         0.844     1.578    u_core/state__0[0]
+    SLICE_X39Y32                                                      f  u_core/u_softmax_i_1/I4
+    SLICE_X39Y32         LUT6 (Prop_lut6_I4_O)        0.045     1.623 f  u_core/u_softmax_i_1/O
+                         net (fo=1463, routed)        0.404     2.027    u_core/u_softmax/count[2]_i_2_n_0
+    SLICE_X38Y34         FDCE                                         f  u_core/u_softmax/mf_reg[1][8]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.827     0.827    u_core/u_softmax/clk
+    SLICE_X38Y34         FDCE                                         r  u_core/u_softmax/mf_reg[1][8]/C
+                         clock pessimism             -0.005     0.822    
+    SLICE_X38Y34         FDCE (Remov_fdce_C_CLR)     -0.067     0.755    u_core/u_softmax/mf_reg[1][8]
+  -------------------------------------------------------------------
+                         required time                         -0.755    
+                         arrival time                           2.027    
+  -------------------------------------------------------------------
+                         slack                                  1.272    
+
+Slack (MET) :             1.277ns  (arrival time - required time)
+  Source:                 u_core/FSM_sequential_state_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_softmax/m0_reg[1][2]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.411ns  (logic 0.186ns (13.185%)  route 1.225ns (86.815%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.226ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.824ns
+    Source Clock Delay      (SCD):    0.593ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.593     0.593    u_core/clk
+    SLICE_X7Y40          FDCE                                         r  u_core/FSM_sequential_state_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y40          FDCE (Prop_fdce_C_Q)         0.141     0.734 f  u_core/FSM_sequential_state_reg[0]/Q
+                         net (fo=161, routed)         0.844     1.578    u_core/state__0[0]
+    SLICE_X39Y32                                                      f  u_core/u_softmax_i_1/I4
+    SLICE_X39Y32         LUT6 (Prop_lut6_I4_O)        0.045     1.623 f  u_core/u_softmax_i_1/O
+                         net (fo=1463, routed)        0.380     2.004    u_core/u_softmax/count[2]_i_2_n_0
+    SLICE_X37Y31         FDCE                                         f  u_core/u_softmax/m0_reg[1][2]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.824     0.824    u_core/u_softmax/clk
+    SLICE_X37Y31         FDCE                                         r  u_core/u_softmax/m0_reg[1][2]/C
+                         clock pessimism             -0.005     0.819    
+    SLICE_X37Y31         FDCE (Remov_fdce_C_CLR)     -0.092     0.727    u_core/u_softmax/m0_reg[1][2]
+  -------------------------------------------------------------------
+                         required time                         -0.727    
+                         arrival time                           2.004    
+  -------------------------------------------------------------------
+                         slack                                  1.277    
+
+Slack (MET) :             1.277ns  (arrival time - required time)
+  Source:                 u_core/FSM_sequential_state_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_softmax/m0_reg[1][4]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.411ns  (logic 0.186ns (13.185%)  route 1.225ns (86.815%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.226ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.824ns
+    Source Clock Delay      (SCD):    0.593ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.593     0.593    u_core/clk
+    SLICE_X7Y40          FDCE                                         r  u_core/FSM_sequential_state_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y40          FDCE (Prop_fdce_C_Q)         0.141     0.734 f  u_core/FSM_sequential_state_reg[0]/Q
+                         net (fo=161, routed)         0.844     1.578    u_core/state__0[0]
+    SLICE_X39Y32                                                      f  u_core/u_softmax_i_1/I4
+    SLICE_X39Y32         LUT6 (Prop_lut6_I4_O)        0.045     1.623 f  u_core/u_softmax_i_1/O
+                         net (fo=1463, routed)        0.380     2.004    u_core/u_softmax/count[2]_i_2_n_0
+    SLICE_X37Y31         FDCE                                         f  u_core/u_softmax/m0_reg[1][4]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.824     0.824    u_core/u_softmax/clk
+    SLICE_X37Y31         FDCE                                         r  u_core/u_softmax/m0_reg[1][4]/C
+                         clock pessimism             -0.005     0.819    
+    SLICE_X37Y31         FDCE (Remov_fdce_C_CLR)     -0.092     0.727    u_core/u_softmax/m0_reg[1][4]
+  -------------------------------------------------------------------
+                         required time                         -0.727    
+                         arrival time                           2.004    
+  -------------------------------------------------------------------
+                         slack                                  1.277    
+
+Slack (MET) :             1.277ns  (arrival time - required time)
+  Source:                 u_core/FSM_sequential_state_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_softmax/m0_reg[1][6]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.411ns  (logic 0.186ns (13.185%)  route 1.225ns (86.815%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.226ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.824ns
+    Source Clock Delay      (SCD):    0.593ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.593     0.593    u_core/clk
+    SLICE_X7Y40          FDCE                                         r  u_core/FSM_sequential_state_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y40          FDCE (Prop_fdce_C_Q)         0.141     0.734 f  u_core/FSM_sequential_state_reg[0]/Q
+                         net (fo=161, routed)         0.844     1.578    u_core/state__0[0]
+    SLICE_X39Y32                                                      f  u_core/u_softmax_i_1/I4
+    SLICE_X39Y32         LUT6 (Prop_lut6_I4_O)        0.045     1.623 f  u_core/u_softmax_i_1/O
+                         net (fo=1463, routed)        0.380     2.004    u_core/u_softmax/count[2]_i_2_n_0
+    SLICE_X37Y31         FDCE                                         f  u_core/u_softmax/m0_reg[1][6]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.824     0.824    u_core/u_softmax/clk
+    SLICE_X37Y31         FDCE                                         r  u_core/u_softmax/m0_reg[1][6]/C
+                         clock pessimism             -0.005     0.819    
+    SLICE_X37Y31         FDCE (Remov_fdce_C_CLR)     -0.092     0.727    u_core/u_softmax/m0_reg[1][6]
+  -------------------------------------------------------------------
+                         required time                         -0.727    
+                         arrival time                           2.004    
+  -------------------------------------------------------------------
+                         slack                                  1.277    
+
+Slack (MET) :             1.277ns  (arrival time - required time)
+  Source:                 u_core/FSM_sequential_state_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_softmax/m0_reg[1][9]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.411ns  (logic 0.186ns (13.185%)  route 1.225ns (86.815%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.226ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.824ns
+    Source Clock Delay      (SCD):    0.593ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.593     0.593    u_core/clk
+    SLICE_X7Y40          FDCE                                         r  u_core/FSM_sequential_state_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y40          FDCE (Prop_fdce_C_Q)         0.141     0.734 f  u_core/FSM_sequential_state_reg[0]/Q
+                         net (fo=161, routed)         0.844     1.578    u_core/state__0[0]
+    SLICE_X39Y32                                                      f  u_core/u_softmax_i_1/I4
+    SLICE_X39Y32         LUT6 (Prop_lut6_I4_O)        0.045     1.623 f  u_core/u_softmax_i_1/O
+                         net (fo=1463, routed)        0.380     2.004    u_core/u_softmax/count[2]_i_2_n_0
+    SLICE_X37Y31         FDCE                                         f  u_core/u_softmax/m0_reg[1][9]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=25056, unset)        0.824     0.824    u_core/u_softmax/clk
+    SLICE_X37Y31         FDCE                                         r  u_core/u_softmax/m0_reg[1][9]/C
+                         clock pessimism             -0.005     0.819    
+    SLICE_X37Y31         FDCE (Remov_fdce_C_CLR)     -0.092     0.727    u_core/u_softmax/m0_reg[1][9]
+  -------------------------------------------------------------------
+                         required time                         -0.727    
+                         arrival time                           2.004    
+  -------------------------------------------------------------------
+                         slack                                  1.277    
+
+
+
+

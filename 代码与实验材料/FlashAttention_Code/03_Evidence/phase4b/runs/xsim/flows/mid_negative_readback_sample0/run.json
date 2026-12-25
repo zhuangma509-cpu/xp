@@ -1,0 +1,42 @@
+{
+  "test": "mid_negative_readback_sample0",
+  "simulator": "XSim 2018.1",
+  "sample": "sample",
+  "case_index": 0,
+  "mode": "mid",
+  "block": {
+    "q_block": 0,
+    "k_block": 0
+  },
+  "pass_in_log": true,
+  "rc": 0,
+  "row_lines": 4,
+  "signed_readback_lines": 3,
+  "first_negative_example": "SIGNED_READBACK row=0 col=0 raw42=3fffffd0000 signed=-196608",
+  "expected_row0_col0_signed": -196608,
+  "example_matches_model": true,
+  "signed_examples": [
+    "SIGNED_READBACK row=0 col=0 raw42=3fffffd0000 signed=-196608",
+    "SIGNED_READBACK row=1 col=0 raw42=3ffffff17c0 signed=-59456",
+    "SIGNED_READBACK row=1 col=2 raw42=3fffffd97c0 signed=-157760"
+  ],
+  "inputs_sha256": {
+    "input_mid_block0.txt": "637783737ad6ad5c05032bfb3cc9033b394afb60171c383d1bc4211c20818cb3",
+    "expected_sum.txt": "a7fca2606f39de676974afc8935cd4d1b1fd7d3fd91f0c5d1f9fa00cbde12e0a"
+  },
+  "trace_sha256": "4090e2bef1787ddd71cd98ca71038dcd69c71c47d81e839d6c741a7f20a68553",
+  "rtl_sha256": {
+    "rtl/fp8.v": "d8f5c31cc32b25b378bddf04795cb7c9dace7ad2dd00153d86c4305385b50c22",
+    "rtl/tile.v": "cbd853e0fd1568bee051c75fb45b9e3241ae81ad15ce5f642a28d38131b88b19"
+  },
+  "tb_sha256": "5336673801edcfdb70253e4060921b7a9090f752cf3691d321d03be656d83727",
+  "wave_files": [
+    "sim_tb.wdb"
+  ],
+  "log_snippet": [
+    "SIGNED_READBACK row=0 col=0 raw42=3fffffd0000 signed=-196608",
+    "SIGNED_READBACK row=1 col=0 raw42=3ffffff17c0 signed=-59456",
+    "SIGNED_READBACK row=1 col=2 raw42=3fffffd97c0 signed=-157760",
+    "PASS tile4_mid_negative rows=4 checks=16 negative_scores=3 first_row_edge=35 last_row_edge=38 errors=0"
+  ]
+}

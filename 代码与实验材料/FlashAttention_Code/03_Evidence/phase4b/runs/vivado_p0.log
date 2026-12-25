@@ -1,0 +1,17 @@
+[run] enc8 tag=enc8 place_route=True cwd=C:\fa4b_work\vivado\enc8
+[run] dot1 tag=dot1 place_route=True cwd=C:\fa4b_work\vivado\dot1
+[run] tile4 tag=tile4 place_route=True cwd=C:\fa4b_work\vivado\tile4
+[done] enc8 rc=0 status=PASS elapsed=227.4s lut=50 ff=30 dsp=0 carry4=0 wns=4.907 whs=0.227 route_complete=True pe=0
+[done] dot1 rc=0 status=PASS elapsed=227.7s lut=114 ff=170 dsp=0 carry4=13 wns=4.591 whs=0.109 route_complete=True pe=0
+[done] tile4 rc=0 status=PASS elapsed=276.7s lut=2085 ff=2898 dsp=0 carry4=208 wns=3.864 whs=0.015 route_complete=True pe=16
+Traceback (most recent call last):
+  File "C:\fa4b\scripts\phase4b\vivado4b.py", line 838, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\fa4b\scripts\phase4b\vivado4b.py", line 831, in main
+    rows = write_reports()
+  File "C:\fa4b\scripts\phase4b\vivado4b.py", line 769, in write_reports
+    "targets": {k: {"status": v["status"], "stage": v["stage"], "wns_ns": v["timing"].get("wns_ns"),
+                ^
+NameError: name 'k' is not defined
+EXIT:1

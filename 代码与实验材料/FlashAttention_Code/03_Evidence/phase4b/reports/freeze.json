@@ -1,0 +1,469 @@
+{
+  "phase": "4B",
+  "status": "frozen_before_fresh_evaluation",
+  "created_local": "2026-12-22 18:30:24",
+  "dataset": {
+    "dev_cases": 152,
+    "fresh_cases": 48,
+    "total_cases": 200,
+    "order": "old qkv.npy+cases.csv idx0..151 then fresh.npy+fresh.csv idx152..199",
+    "dev_split_values": [
+      "dev",
+      "edge",
+      "holdout",
+      "legacy"
+    ],
+    "fresh_split_values": [
+      "fresh"
+    ]
+  },
+  "frozen_files": {
+    "model/fp8_model.py": "cc89b5eea43707143fef4b04218822f59a126c5f11669b0076930976b3a605cd",
+    "model/matrix_model.py": "74ef2a30d949149c2a62ac80ba8eef73e3a468d344e64e5fa29dd1d6820755b4",
+    "scripts/phase4b_config.json": "29bf30927ae3c45a6229e1f818a7a7cacbee1d2c708f76473287fda860ad5e9d",
+    "scripts/matrix4b.py": "1cb57b866a3903cd425830d7067363ca6a0cc558956f091695b39c295ccb622a",
+    "handoff/qa4b/digests.json": "37a62019f576aa661e0a93b9490aae7e251e0495e896489d724a70d696c6e410",
+    "handoff/qa4b/qkv.npy": "6bc6a20ac7562db7a7430ab81d9b84a0b1d1112327b4933b6a7f27ee17874c80",
+    "handoff/qa4b/fresh.npy": "f33740895a4e32af156844651331fb3c6d7f72ea1fab2135f56df519cc247587",
+    "handoff/qa4b/cases.csv": "95aab8bed80bb34d3baadf4e6867d7e5476f54f018d47aba0f20c16a031a55a4",
+    "handoff/qa4b/fresh.csv": "3181289bd49c49cc4bc5c70c651d01c95d79a8f407337ae8ef26df75f4d2602e"
+  },
+  "configs": [
+    "REF",
+    "U8",
+    "U6",
+    "U4",
+    "U2",
+    "E4_Q",
+    "E4_K",
+    "E4_V",
+    "E4_QK",
+    "E4_QKV",
+    "E5_Q",
+    "E5_K",
+    "E5_V",
+    "E5_QK",
+    "E5_QKV"
+  ],
+  "metrics": [
+    "mae",
+    "rmse",
+    "max_abs",
+    "bias",
+    "changed_rows"
+  ],
+  "selection_hypotheses": {
+    "headline": "E4M3FN input + exact wide accumulation + staged-shift dot + 4x4 QK array",
+    "e5m2_role": "software comparison only",
+    "tile8_role": "functional verification and capacity-physics attempt; not prerequisite for tile4 delivery",
+    "no_online_center_hardware": true,
+    "midpoint_offline_only": true,
+    "legacy_interface_bridge": "software-only check; no full-chip RTL integration claimed"
+  },
+  "rtl_interface": {
+    "enc8": {
+      "ports": [
+        "clk",
+        "rst_n",
+        "in_valid",
+        "x[15:0]",
+        "out_valid",
+        "code[7:0]"
+      ],
+      "latency": 1,
+      "format": "E4M3FN nonnegative UQ8.8 RNE"
+    },
+    "dot8": {
+      "ports": [
+        "clk",
+        "rst_n",
+        "in_valid",
+        "a[7:0]",
+        "b[7:0]",
+        "out_valid",
+        "invalid",
+        "sum[41:0]"
+      ],
+      "params": "MODE=0/1/2",
+      "terms": 32,
+      "latency": "32nd accepted beat t -> out_valid at t+3; first output cycle 34 zero-based continuous"
+    },
+    "tile": {
+      "ports": [
+        "clk",
+        "rst_n",
+        "in_valid",
+        "q[8*N-1:0]",
+        "k[8*N-1:0]",
+        "row_valid",
+        "row_id[2:0]",
+        "row_sum[42*N-1:0]",
+        "row_err[N-1:0]"
+      ],
+      "params": "N=4/8",
+      "latency": "32nd input edge t -> first row t+4, N consecutive rows"
+    },
+    "dot32_4a_fixed_control": {
+      "source": "handoff/prototype/dot32_4a.v",
+      "configs": [
+        {
+          "name": "dot_ref",
+          "W": 16,
+          "SUM_F": 16,
+          "SHIFT": 0
+        },
+        {
+          "name": "dot_qkv0",
+          "W": 8,
+          "SUM_F": 0,
+          "SHIFT": 16
+        }
+      ]
+    }
+  },
+  "clamp_counts_dev": {
+    "U8": {
+      "low": 0,
+      "high": 1536,
+      "total": 1536
+    },
+    "U6": {
+      "low": 0,
+      "high": 1536,
+      "total": 1536
+    },
+    "U4": {
+      "low": 0,
+      "high": 1536,
+      "total": 1536
+    },
+    "U2": {
+      "low": 0,
+      "high": 1536,
+      "total": 1536
+    },
+    "E4_Q": {
+      "low": 0,
+      "high": 0,
+      "total": 0
+    },
+    "E4_K": {
+      "low": 0,
+      "high": 0,
+      "total": 0
+    },
+    "E4_V": {
+      "low": 0,
+      "high": 0,
+      "total": 0
+    },
+    "E4_QK": {
+      "low": 0,
+      "high": 0,
+      "total": 0
+    },
+    "E4_QKV": {
+      "low": 0,
+      "high": 0,
+      "total": 0
+    },
+    "E5_Q": {
+      "low": 0,
+      "high": 0,
+      "total": 0
+    },
+    "E5_K": {
+      "low": 0,
+      "high": 0,
+      "total": 0
+    },
+    "E5_V": {
+      "low": 0,
+      "high": 0,
+      "total": 0
+    },
+    "E5_QK": {
+      "low": 0,
+      "high": 0,
+      "total": 0
+    },
+    "E5_QKV": {
+      "low": 0,
+      "high": 0,
+      "total": 0
+    }
+  },
+  "dev_summary": {
+    "REF": {
+      "n_cases": 152,
+      "mae": 0.0,
+      "rmse_pooled": 0.0,
+      "max_abs": 0.0,
+      "bias": 0.0,
+      "case_mae_median": 0.0,
+      "case_mae_p95": 0.0,
+      "worst_case": "sample",
+      "worst_case_mae": 0.0,
+      "paired_win_tie_loss": [
+        0,
+        152,
+        0
+      ],
+      "changed_rows_total": 0,
+      "max_changed_rows": 0
+    },
+    "U8": {
+      "n_cases": 152,
+      "mae": 0.3062867285610312,
+      "rmse_pooled": 0.4566555683312974,
+      "max_abs": 3.7941337415800858,
+      "bias": -0.05371644547918344,
+      "case_mae_median": 0.2601372578488031,
+      "case_mae_p95": 0.6244015810093996,
+      "worst_case": "const_v",
+      "worst_case_mae": 0.9960937500000142,
+      "paired_win_tie_loss": [
+        0,
+        1,
+        151
+      ],
+      "changed_rows_total": 1157,
+      "max_changed_rows": 16
+    },
+    "U6": {
+      "n_cases": 152,
+      "mae": 20.440076196940222,
+      "rmse_pooled": 56.359252220829,
+      "max_abs": 252.34375,
+      "bias": -19.118410762679463,
+      "case_mae_median": 0.08759517373291702,
+      "case_mae_p95": 93.91421203613278,
+      "worst_case": "max",
+      "worst_case_mae": 192.24609375,
+      "paired_win_tie_loss": [
+        0,
+        1,
+        151
+      ],
+      "changed_rows_total": 897,
+      "max_changed_rows": 16
+    },
+    "U4": {
+      "n_cases": 152,
+      "mae": 27.207176358978682,
+      "rmse_pooled": 72.22076145205018,
+      "max_abs": 242.9140625,
+      "bias": -27.05097542629321,
+      "case_mae_median": 0.03205184566892309,
+      "case_mae_p95": 131.15218710963356,
+      "worst_case": "const",
+      "worst_case_mae": 240.05859375000003,
+      "paired_win_tie_loss": [
+        0,
+        1,
+        151
+      ],
+      "changed_rows_total": 741,
+      "max_changed_rows": 16
+    },
+    "U2": {
+      "n_cases": 152,
+      "mae": 29.323671807548706,
+      "rmse_pooled": 76.6338816210951,
+      "max_abs": 252.01171875000009,
+      "bias": -29.270567274397056,
+      "case_mae_median": 0.010327122711534829,
+      "case_mae_p95": 142.7145627873378,
+      "worst_case": "const",
+      "worst_case_mae": 252.01171875000003,
+      "paired_win_tie_loss": [
+        0,
+        2,
+        150
+      ],
+      "changed_rows_total": 701,
+      "max_changed_rows": 16
+    },
+    "E4_Q": {
+      "n_cases": 152,
+      "mae": 0.07764963669139129,
+      "rmse_pooled": 2.9176654775929225,
+      "max_abs": 230.8984375,
+      "bias": 0.012475960509985328,
+      "case_mae_median": 0.0014580357228998967,
+      "case_mae_p95": 0.04248387109166185,
+      "worst_case": "new_wide_14",
+      "worst_case_mae": 5.53265380859375,
+      "paired_win_tie_loss": [
+        0,
+        38,
+        114
+      ],
+      "changed_rows_total": 41,
+      "max_changed_rows": 2
+    },
+    "E4_K": {
+      "n_cases": 152,
+      "mae": 0.47954014559381275,
+      "rmse_pooled": 7.705391782693743,
+      "max_abs": 240.640625,
+      "bias": -0.011709385719887146,
+      "case_mae_median": 0.02469244577102296,
+      "case_mae_p95": 5.098054123016253,
+      "worst_case": "new_wide_01",
+      "worst_case_mae": 12.892738342285156,
+      "paired_win_tie_loss": [
+        0,
+        31,
+        121
+      ],
+      "changed_rows_total": 425,
+      "max_changed_rows": 16
+    },
+    "E4_V": {
+      "n_cases": 152,
+      "mae": 0.3995953826542447,
+      "rmse_pooled": 1.3313812113385939,
+      "max_abs": 7.9921875,
+      "bias": 0.012493463914684741,
+      "case_mae_median": 0.02149570960846868,
+      "case_mae_p95": 2.744832611083984,
+      "worst_case": "new_wide_09",
+      "worst_case_mae": 3.24462890625,
+      "paired_win_tie_loss": [
+        0,
+        4,
+        148
+      ],
+      "changed_rows_total": 0,
+      "max_changed_rows": 0
+    },
+    "E4_QK": {
+      "n_cases": 152,
+      "mae": 0.4759747937594708,
+      "rmse_pooled": 7.671766874357734,
+      "max_abs": 240.640625,
+      "bias": 0.018753281970658543,
+      "case_mae_median": 0.02593225837068689,
+      "case_mae_p95": 5.098054123016253,
+      "worst_case": "new_wide_13",
+      "worst_case_mae": 12.139962380660117,
+      "paired_win_tie_loss": [
+        0,
+        31,
+        121
+      ],
+      "changed_rows_total": 424,
+      "max_changed_rows": 16
+    },
+    "E4_QKV": {
+      "n_cases": 152,
+      "mae": 0.8589962163482836,
+      "rmse_pooled": 7.808655923940413,
+      "max_abs": 236.16796875,
+      "bias": 0.03415822641989835,
+      "case_mae_median": 0.046426782528905544,
+      "case_mae_p95": 7.530978393588444,
+      "worst_case": "new_wide_13",
+      "worst_case_mae": 14.135228686807213,
+      "paired_win_tie_loss": [
+        0,
+        4,
+        148
+      ],
+      "changed_rows_total": 424,
+      "max_changed_rows": 16
+    },
+    "E5_Q": {
+      "n_cases": 152,
+      "mae": 0.4636842822417295,
+      "rmse_pooled": 7.686677948751678,
+      "max_abs": 252.3125,
+      "bias": -0.03920560278943419,
+      "case_mae_median": 0.003220528997225143,
+      "case_mae_p95": 0.12804892437415755,
+      "worst_case": "new_wide_01",
+      "worst_case_mae": 12.892738342285156,
+      "paired_win_tie_loss": [
+        0,
+        35,
+        117
+      ],
+      "changed_rows_total": 81,
+      "max_changed_rows": 3
+    },
+    "E5_K": {
+      "n_cases": 152,
+      "mae": 0.9054623003102975,
+      "rmse_pooled": 10.682733507789877,
+      "max_abs": 249.10546875,
+      "bias": -0.020832346881979623,
+      "case_mae_median": 0.03637445340789233,
+      "case_mae_p95": 5.988564682006832,
+      "worst_case": "new_wide_04",
+      "worst_case_mae": 20.441207885742188,
+      "paired_win_tie_loss": [
+        0,
+        27,
+        125
+      ],
+      "changed_rows_total": 548,
+      "max_changed_rows": 16
+    },
+    "E5_V": {
+      "n_cases": 152,
+      "mae": 0.7902562420862773,
+      "rmse_pooled": 2.624558907107899,
+      "max_abs": 15.99609375,
+      "bias": -0.00816754381343511,
+      "case_mae_median": 0.041297004652472116,
+      "case_mae_p95": 5.436857223510739,
+      "worst_case": "new_wide_09",
+      "worst_case_mae": 6.078125,
+      "paired_win_tie_loss": [
+        0,
+        4,
+        148
+      ],
+      "changed_rows_total": 0,
+      "max_changed_rows": 0
+    },
+    "E5_QK": {
+      "n_cases": 152,
+      "mae": 1.2278536328862308,
+      "rmse_pooled": 12.431098303848609,
+      "max_abs": 252.3125,
+      "bias": -0.06663309188361312,
+      "case_mae_median": 0.040575638612002154,
+      "case_mae_p95": 10.852784729003906,
+      "worst_case": "new_wide_15",
+      "worst_case_mae": 23.994720458984375,
+      "paired_win_tie_loss": [
+        0,
+        25,
+        127
+      ],
+      "changed_rows_total": 566,
+      "max_changed_rows": 16
+    },
+    "E5_QKV": {
+      "n_cases": 152,
+      "mae": 1.9393378244500803,
+      "rmse_pooled": 12.729701476762438,
+      "max_abs": 253.27734375,
+      "bias": -0.07858140382742496,
+      "case_mae_median": 0.07861328124999956,
+      "case_mae_p95": 15.969951629638672,
+      "worst_case": "new_wide_15",
+      "worst_case_mae": 27.597198486328125,
+      "paired_win_tie_loss": [
+        0,
+        4,
+        148
+      ],
+      "changed_rows_total": 566,
+      "max_changed_rows": 16
+    }
+  },
+  "note": "Model/config/RTL interface frozen on old 152 only; fresh 48 is visible holdout, not blind. No post-fresh config changes allowed."
+}

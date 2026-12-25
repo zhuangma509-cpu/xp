@@ -1,0 +1,51 @@
+# Phase 5 compact excerpt; source_project_relative_path=phase36/rtl/phase35/opt_sm.v
+# source_sha256=909f0eadf0711266b4b1fcba8c2859fd7c977cec5f2a1d8f0c062ecb4f65112d; extracted_ranges=[(28, 55), (100, 106), (165, 175)]; original file unchanged
+# --- phase36/rtl/phase35/opt_sm.v:28-55 ---
+28:     output wire [36:0]  old,
+29:     output wire [36:0]  fin,
+30:     output wire [15:0]  alpha,
+31:     output wire         bypass,
+32:     output wire [18:0]  denom,
+33:     output wire [127:0] weights,
+34:     output reg  [15:0]  dbg_go_count,
+35:     output reg  [15:0]  dbg_exp_batches,
+36:     output reg  [15:0]  dbg_alpha_batches,
+37:     output reg  [15:0]  dbg_p_batches,
+38:     output reg  [15:0]  dbg_valid_batches
+39: );
+40:     function [36:0] mx(input [36:0] a, input [36:0] b);
+41:     begin
+42:         mx = (a > b) ? a : b;
+43:     end
+44:     endfunction
+45: 
+46:     // Max reduction tree + history maxima.
+47:     reg [36:0] pairs [0:3];
+48:     reg [36:0] halves [0:1];
+49:     reg [36:0] localmax;
+50:     reg [36:0] m0 [0:7];
+51:     reg [36:0] mf [0:7];
+52:     reg [2:0]  mr [0:2];
+53:     reg [2:0]  mv;
+54:     reg [7:0]  mask;
+55:     integer i;
+# --- phase36/rtl/phase35/opt_sm.v:100-106 ---
+100:     wire [127:0] result;
+101:     reg [127:0] av, pr;
+102:     reg [18:0]  ps;
+103:     reg         tag_qb, tag_kv;
+104:     wire ce = !valid || accept;
+105:     assign ready = (&mask) && !count[3] && (count[2:0] == 3'd0) && !(|live);
+106:     wire go = start && ready;
+# --- phase36/rtl/phase35/opt_sm.v:165-175 ---
+165:             for (a = 0; a < 8; a = a + 1)
+166:                 dif[37*a +: 37] <= go ? (mf[a] - m0[a]) : (mf[rd] - sd[37*a +: 37]);
+167:             if (live[4]) begin
+168:                 if (meta[4][3])
+169:                     av <= result;
+170:                 else begin
+171:                     pr <= result;
+172:                     ps <= sum8(result);
+173:                 end
+174:             end
+175:         end

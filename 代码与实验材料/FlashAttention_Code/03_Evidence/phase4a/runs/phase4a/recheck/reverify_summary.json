@@ -1,0 +1,106 @@
+{
+  "seed": 20261222,
+  "build_id": "p36-joint-590ef4d17082",
+  "started": "2026-12-22T13:39:10+08:00",
+  "ended": "2026-12-22T13:41:48+08:00",
+  "duration_s": 157.928,
+  "tools": {
+    "python": "3.13.16 (tags/v3.13.16:cbc944f, Sep 30 2026, 19:17:50) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.5.4",
+    "matplotlib": "3.11.2",
+    "iverilog_yosys": {
+      "rc": 0,
+      "text": "Icarus Verilog version 12.0 (stable) ()\nYosys 0.33 (git sha1 2584903a060)\nUnable to get version from \"/usr/lib/x86_64-linux-gnu/ivl/ivlpp -V\"\nUnable to get version from \"/usr/lib/x86_64-linux-gnu/ivl/ivl -V -C\"/tmp/ivrlh6605ab51\" -C\"/usr/lib/x86_64-linux-gnu/ivl/vvp.conf\"\""
+    },
+    "xsim": {
+      "rc": 0,
+      "text": "Vivado Simulator 2018.1"
+    },
+    "vivado": {
+      "rc": 0,
+      "text": "Vivado v2018.1 (64-bit)"
+    }
+  },
+  "params": {
+    "log_dir": "runs/phase4a/recheck",
+    "named": true,
+    "cmd": "reverify"
+  },
+  "result": {
+    "ok": true,
+    "full_ok": true,
+    "check4a_ok": true,
+    "quantizer_ok": true,
+    "dot_ok": true,
+    "joint_mix660_sample_lut_ok": true,
+    "joint_k6_edge_k_lsb_base2_ok": true,
+    "checker_line": "OK 13984 rows, 304 exact references, output hashes, paired errors and MIX444 control",
+    "steps": [
+      {
+        "stem": "full",
+        "script": "scripts/phase4a/software4a.py",
+        "args": [
+          "full"
+        ],
+        "rc": 0,
+        "duration_s": 17.455,
+        "log": "runs/phase4a/recheck/full.log"
+      },
+      {
+        "stem": "check4a",
+        "script": "qa4a/check4a.py",
+        "args": [
+          "."
+        ],
+        "rc": 0,
+        "duration_s": 3.291,
+        "log": "runs/phase4a/recheck/check4a.log"
+      },
+      {
+        "stem": "quantizer_input_qkv8_4_rne",
+        "script": "scripts/phase4a/quant4a.py",
+        "args": [
+          "--only",
+          "input_qkv8_4_rne"
+        ],
+        "rc": 0,
+        "duration_s": 37.025,
+        "log": "runs/phase4a/recheck/quantizer_input_qkv8_4_rne.log"
+      },
+      {
+        "stem": "dot_qkv0",
+        "script": "scripts/phase4a/dot4a.py",
+        "args": [
+          "--only",
+          "QKV0"
+        ],
+        "rc": 0,
+        "duration_s": 41.239,
+        "log": "runs/phase4a/recheck/dot_qkv0.log"
+      },
+      {
+        "stem": "joint_xsim_normal_MIX660_sample_e0",
+        "script": "scripts/phase4a/rtl4a.py",
+        "args": [
+          "--only",
+          "joint_xsim_normal_MIX660_sample_e0"
+        ],
+        "rc": 0,
+        "duration_s": 43.553,
+        "log": "runs/phase4a/recheck/joint_xsim_normal_MIX660_sample_e0.log"
+      },
+      {
+        "stem": "joint_icarus_normal_K6_edge_k_lsb_e1",
+        "script": "scripts/phase4a/rtl4a.py",
+        "args": [
+          "--only",
+          "joint_icarus_normal_K6_edge_k_lsb_e1"
+        ],
+        "rc": 0,
+        "duration_s": 10.342,
+        "log": "runs/phase4a/recheck/joint_icarus_normal_K6_edge_k_lsb_e1.log"
+      }
+    ],
+    "boundary_note": "Fresh short-path extract recheck: full 13984-row software matrix, one quantizer unit format, one narrow dot version, one MIX660 LUT joint XSim row, one edge_k_lsb K6 BASE2 joint Icarus normal row."
+  }
+}

@@ -1,0 +1,82 @@
+# Phase 5 compact excerpt; source_project_relative_path=phase36/rtl/phase35/p3_backend_sched.v
+# source_sha256=c125379454fdec06dfe976e20d2b61320a9f8a23e2093a99c63c374216768aa2; extracted_ranges=[(100, 118), (138, 178), (408, 424)]; original file unchanged
+# --- phase36/rtl/phase35/p3_backend_sched.v:100-118 ---
+100: );
+101:     localparam integer FIFO_DEPTH = 16;
+102:     localparam [1:0] M_D = 2'd0, M_U = 2'd1, M_EST = 2'd2, M_CORR = 2'd3;
+103:     localparam [1:0] J_HIST = 2'd0, J_EST = 2'd1, J_CORR = 2'd2;
+104: 
+105:     reg cur_qb;
+106: 
+107:     // ------------------------------------------------------------------
+108:     // Per-group arrays: D1, D2, A, D, R.
+109:     // ------------------------------------------------------------------
+110:     reg [18:0] d1_arr [0:7];
+111:     reg [18:0] d2_arr [0:7];
+112:     reg [15:0] a_arr  [0:7];
+113:     reg [20:0] d_arr  [0:7];
+114:     reg [20:0] r_arr  [0:7];
+115:     reg [7:0]  d1_set;
+116:     reg [7:0]  d2_set;
+117: 
+118:     reg [8*19-1:0] d1_pack, d2_pack;
+# --- phase36/rtl/phase35/p3_backend_sched.v:138-178 ---
+138:     // U RAM (32 x 280) synchronous read, separate write port.
+139:     // ------------------------------------------------------------------
+140:     reg [8*35-1:0] u_mem [0:31];
+141:     reg            u_re;
+142:     reg [4:0]      u_raddr;
+143:     reg [8*35-1:0] u_rdata;
+144:     reg            u_we;
+145:     reg [4:0]      u_waddr;
+146:     reg [8*35-1:0] u_wdata;
+147: 
+148:     always @(posedge clk) begin
+149:         if (u_re)
+150:             u_rdata <= u_mem[u_raddr];
+151:     end
+152:     always @(posedge clk) begin
+153:         if (u_we)
+154:             u_mem[u_waddr] <= u_wdata;
+155:     end
+156: 
+157:     // ------------------------------------------------------------------
+158:     // History and estimate storage.
+159:     // ------------------------------------------------------------------
+160:     reg [8*35-1:0] hist_mem [0:7];
+161:     reg [7:0]      hist_valid;
+162:     reg [1:0]      hist_f_arr [0:7];
+163:     reg            hist_qb_arr [0:7];
+164:     reg [8*21-1:0] est_mem [0:7];
+165:     reg [7:0]      est_valid;
+166:     reg [1:0]      est_f_arr [0:7];
+167: 
+168:     // ------------------------------------------------------------------
+169:     // Output FIFO (16 deep).
+170:     // ------------------------------------------------------------------
+171:     reg [127:0] fifo_o   [0:FIFO_DEPTH-1];
+172:     reg         fifo_qb  [0:FIFO_DEPTH-1];
+173:     reg [1:0]   fifo_f   [0:FIFO_DEPTH-1];
+174:     reg [2:0]   fifo_row [0:FIFO_DEPTH-1];
+175:     reg [3:0]   fifo_rd, fifo_wr;
+176:     reg [4:0]   fifo_count;
+177:     reg [4:0]   fifo_peak;
+178:     reg [4:0]   corr_inflight;
+# --- phase36/rtl/phase35/p3_backend_sched.v:408-424 ---
+408: 
+409:     reg [8*35-1:0] pv_merge_u;
+410:     reg            pv_overflow;
+411:     reg [35:0]     sum36;
+412:     integer         pj, jw;
+413:     always @* begin
+414:         pv_merge_u = {8*35{1'b0}};
+415:         pv_overflow = 1'b0;
+416:         sum36 = 36'd0;
+417:         for (pj = 0; pj < 8; pj = pj + 1) begin
+418:             sum36 = {1'b0, hist_mem[pv_row][pj*35 +: 35]} +
+419:                     {1'b0, pv_data[pj*37 +: 35]};
+420:             if (sum36[35] || (pv_data[pj*37+36] || pv_data[pj*37+35]))
+421:                 pv_overflow = 1'b1;
+422:             pv_merge_u[pj*35 +: 35] = sum36[34:0];
+423:         end
+424:     end

@@ -1,0 +1,155 @@
+{
+  "old_root": "outside_package_preserved_4A_tree",
+  "old_zip": {
+    "name": "FlashAttention_Phase4A_Review.zip",
+    "sha256": "2b974e0541bc9bfc4682e49e8c878fd4663b2ed528ffd6db36476961f4a9c431",
+    "present": true,
+    "note": "preserved read-only; not modified"
+  },
+  "metric_definitions": {
+    "source": "scripts/phase4a/analysis4a.py lines 20-25,56-67; scripts/phase4a/software4a.py lines 56-67",
+    "mae": "mean(|O_cfg/256 - O64|), O64 = Float64 S=QK^T, row max subtract, natural exp normalize, @V",
+    "delta_mae": "mean(|(O_cfg - O_REF_same_Exp)/256|), Oref = same Exp backend with no input quantization"
+  },
+  "GUARD_U11": {
+    "E1_full": {
+      "mae": "1.684435689014273e+00",
+      "delta_mae": "1.683760793585526e+00",
+      "site_sat": "1024",
+      "site_elems": "77824",
+      "changed": "1024",
+      "sat_u": "1024"
+    },
+    "E0_full": {
+      "mae": "1.684850422901674e+00",
+      "delta_mae": "1.683760793585526e+00",
+      "site_sat": "1024",
+      "site_elems": "77824",
+      "changed": "1024",
+      "sat_u": "1024"
+    },
+    "path": "reports/summary4a.csv config=GUARD_U11 scope=full exp=1 mode=base2",
+    "checked": "E1 full MAE=1.684435689014273, site_sat=1024; E0 full MAE=1.684850422901674, site_sat=1024"
+  },
+  "formats_Q6_K6_V6": {
+    "Q6": {
+      "config": "Q6",
+      "site": "Q",
+      "int_bits": "8",
+      "frac_bits": "6",
+      "rounding": "rne"
+    },
+    "K6": {
+      "config": "K6",
+      "site": "K",
+      "int_bits": "8",
+      "frac_bits": "6",
+      "rounding": "rne"
+    },
+    "V6": {
+      "config": "V6",
+      "site": "V",
+      "int_bits": "8",
+      "frac_bits": "6",
+      "rounding": "rne"
+    }
+  },
+  "wide_E0": {
+    "Q6_score": {
+      "n_cases": "20",
+      "n_rows": "320",
+      "s_changed_elems": "5120",
+      "s_elems": "5120",
+      "max_set_changed_rows": "0",
+      "orig_max_displaced_count": "0",
+      "unique_to_tie_count": "0",
+      "pair_order_flips": "1"
+    },
+    "K6_score": {
+      "n_cases": "20",
+      "n_rows": "320",
+      "s_changed_elems": "5120",
+      "s_elems": "5120",
+      "max_set_changed_rows": "0",
+      "orig_max_displaced_count": "0",
+      "unique_to_tie_count": "0",
+      "pair_order_flips": "0"
+    },
+    "outputs": {
+      "Q6": {
+        "changed": "0",
+        "changed_rate": "0.000000000000000e+00",
+        "mae": "1.016093945094276e-11",
+        "delta_mae": "0.000000000000000e+00"
+      },
+      "K6": {
+        "changed": "0",
+        "changed_rate": "0.000000000000000e+00",
+        "mae": "1.016093945094276e-11",
+        "delta_mae": "0.000000000000000e+00"
+      },
+      "V6": {
+        "changed": "7589",
+        "changed_rate": "7.411132812500000e-01",
+        "mae": "3.862762456120267e-03",
+        "delta_mae": "3.862762451171875e-03"
+      },
+      "QKV6": {
+        "changed": "7589",
+        "changed_rate": "7.411132812500000e-01",
+        "mae": "3.862762456120267e-03",
+        "delta_mae": "3.862762451171875e-03"
+      }
+    },
+    "paths": [
+      "reports/score_stats.csv exp=0 scope=wide config=Q6/K6",
+      "reports/summary4a.csv exp=0 scope=wide config=Q6/K6/V6/QKV6"
+    ]
+  },
+  "ranges": {
+    "S_max_real_old152": 2097088.00048828,
+    "U_max_real_old152": 4095.9375,
+    "E4M3FN_max_finite": 448.0,
+    "E5M2_max_finite": 57344.0,
+    "E5M2_covers_U": true,
+    "E5M2_covers_raw_S": false,
+    "path": "reports/range_stats.csv exp=0 scope=full tensor=S/U"
+  },
+  "rounding_wording": {
+    "old_review_line": "reports/review.md:131 says 理想四舍五入码差",
+    "correct_term": "RNE (round-to-nearest-even)",
+    "code_evidence": [
+      "model/phase4a/model4a.py rne_int/rne_np/quantize_np/quantize_int",
+      "scripts/phase4a/exp4a.py rne_float_code"
+    ]
+  },
+  "quantizer_rows": {
+    "count": 27,
+    "all_status": [
+      "PASS"
+    ],
+    "sim_set": [
+      "icarus"
+    ],
+    "xsim_rows": [
+      "input_qkv8_4_rne",
+      "input_range2_uq2_6_rne",
+      "pa_uq1_7_rne",
+      "guard_d4_16_rne"
+    ],
+    "small_sweep_count": 9,
+    "words_values": [
+      "NA"
+    ],
+    "old_csv_bugs": [
+      "sim empty",
+      "words contains config name",
+      "expected_summary src=.->dst=. from wrong key",
+      "expected_digest contains config name",
+      "actual_summary only Icarus",
+      "no vector count column"
+    ],
+    "corrected_csv": "reports/rtl4a.csv",
+    "raw_verification": "every row checked against iverilog_compile.log, iverilog_sim.log, result.json, meta.json, build/nvec.txt, meta sha256, and xsim.log when present"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "test": "enc8_to_tile4_sample0_direct",
+  "simulator": "XSim 2018.1",
+  "sample": "sample",
+  "case_index": 0,
+  "mode": "direct",
+  "flow": "actual enc8 encode 1024 raw codes -> TB byte buffers -> tile4 16 blocks x 32 beats",
+  "pass_in_log": false,
+  "valid_rows": 64,
+  "scores_checked": 256,
+  "expected_scores": 256,
+  "values_match_independent_model": false,
+  "rc": 0,
+  "inputs_sha256": {
+    "raw_qk.txt": "12db72f7210798187c146649d3e0114937cf51fd598ff351b8fd9b9325f4b7a0",
+    "expected_codes.txt": "52bfcb2dedce25c427a5e3ca124bb544a56927f543c285665b1c090bff539b03",
+    "expected_scores.txt": "74a95bd99f73dfec3ec36f8889371480f5139e74cc339876e4a32483903d2c44"
+  },
+  "trace_sha256": "74e330ac09ed912c0cf6c03377c4e019bb9144add95dc28f83bdedb209b1f3ee",
+  "rtl_sha256": {
+    "rtl/fp8.v": "d8f5c31cc32b25b378bddf04795cb7c9dace7ad2dd00153d86c4305385b50c22",
+    "rtl/tile.v": "cbd853e0fd1568bee051c75fb45b9e3241ae81ad15ce5f642a28d38131b88b19"
+  },
+  "tb_sha256": "651fea15bff7bf51285c80df0186586d6168d9392e63fcadedb42e54b081d911",
+  "wave_files": [
+    "sim_tb.wdb"
+  ],
+  "wave_sha256": {
+    "sim_tb.wdb": "37e71b2c34dca851313b71cb95b61e45f23f863a6731e253fbe18e64faad7e31"
+  },
+  "log_snippet": [
+    "ENC_PHASE PASS count=1024 first_code=3a last_code=39 errors=0",
+    "MISMATCH block=0 row=0 col=0 exp=00000477680 act=0000045e680",
+    "MISMATCH block=0 row=0 col=1 exp=00000504f80 act=000004f8780",
+    "MISMATCH block=0 row=0 col=2 exp=00000505920 act=000004e6520",
+    "MISMATCH block=0 row=0 col=3 exp=000004b6c00 act=00000470c00",
+    "MISMATCH block=0 row=1 col=0 exp=000004719d4 act=000004b29d4",
+    "MISMATCH block=0 row=1 col=1 exp=000004eaf00 act=00000507b00",
+    "MISMATCH block=0 row=1 col=2 exp=00000458880 act=0000045ec80",
+    "MISMATCH block=0 row=1 col=3 exp=000005525f0 act=0000055d5f0",
+    "MISMATCH block=0 row=2 col=0 exp=000004c1e80 act=000004b6e80"
+  ]
+}

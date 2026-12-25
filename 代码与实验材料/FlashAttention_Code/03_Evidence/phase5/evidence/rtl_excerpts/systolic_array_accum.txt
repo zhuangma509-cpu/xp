@@ -1,0 +1,52 @@
+# Phase 5 compact excerpt; source_project_relative_path=phase36/rtl/phase2/systolic_array.v
+# source_sha256=67fb911c3c2afc479644f80f7b307eb65d9fea49de6dfbfc067f3b6826b97aa9; extracted_ranges=[(22, 36), (190, 200), (208, 228)]; original file unchanged
+# --- phase36/rtl/phase2/systolic_array.v:22-36 ---
+22:     // 8-row result export
+23:     output wire         row_valid,
+24:     input  wire         row_ready,
+25:     output reg  [2:0]   row_index,
+26:     output wire [295:0] row_data,     // lane j at [j*37 +: 37]
+27:     output wire         out_op,
+28:     output wire         out_q_id,
+29:     output wire         out_kv_id,
+30:     output wire [1:0]   out_f,
+31:     output wire         busy,
+32:     output wire [15:0]  dbg_run_cycles,
+33:     output wire [5:0]   dbg_inputs_accepted,
+34:     output wire [383:0] dbg_mac_counts
+35: );
+36:     localparam S_IDLE = 2'd0, S_WAIT = 2'd1, S_RUN = 2'd2, S_OUT = 2'd3;
+# --- phase36/rtl/phase2/systolic_array.v:190-200 ---
+190:                 pe u_pe (
+191:                     .clk(clk), .rst_n(rst_n), .clear(clear_pipe), .advance(advance),
+192:                     .a_in_valid(a_v_in), .a_in_data(a_d_in),
+193:                     .b_in_valid(b_v_in), .b_in_data(b_d_in),
+194:                     .a_out_valid(a_v_bus[IDX]), .a_out_data(a_d_bus[IDX*16 +: 16]),
+195:                     .b_out_valid(b_v_bus[IDX]), .b_out_data(b_d_bus[IDX*16 +: 16]),
+196:                     .c_out(c_bus[IDX*37 +: 37]),
+197:                     .dbg_mac_count(mac_counts_bus[IDX*6 +: 6])
+198:                 );
+199:             end
+200:         end
+# --- phase36/rtl/phase2/systolic_array.v:208-228 ---
+208:     assign dbg_run_cycles = run_cycles;
+209:     assign dbg_inputs_accepted = accepted;
+210:     assign dbg_mac_counts = mac_counts_bus;
+211: 
+212:     reg [295:0] row_data_r;
+213:     integer k;
+214:     always @* begin
+215:         row_data_r = 296'd0;
+216:         case (row_index)
+217:             3'd0: for (k = 0; k < 8; k = k + 1) row_data_r[k*37 +: 37] = c_bus[(0*8+k)*37 +: 37];
+218:             3'd1: for (k = 0; k < 8; k = k + 1) row_data_r[k*37 +: 37] = c_bus[(1*8+k)*37 +: 37];
+219:             3'd2: for (k = 0; k < 8; k = k + 1) row_data_r[k*37 +: 37] = c_bus[(2*8+k)*37 +: 37];
+220:             3'd3: for (k = 0; k < 8; k = k + 1) row_data_r[k*37 +: 37] = c_bus[(3*8+k)*37 +: 37];
+221:             3'd4: for (k = 0; k < 8; k = k + 1) row_data_r[k*37 +: 37] = c_bus[(4*8+k)*37 +: 37];
+222:             3'd5: for (k = 0; k < 8; k = k + 1) row_data_r[k*37 +: 37] = c_bus[(5*8+k)*37 +: 37];
+223:             3'd6: for (k = 0; k < 8; k = k + 1) row_data_r[k*37 +: 37] = c_bus[(6*8+k)*37 +: 37];
+224:             3'd7: for (k = 0; k < 8; k = k + 1) row_data_r[k*37 +: 37] = c_bus[(7*8+k)*37 +: 37];
+225:         endcase
+226:     end
+227:     assign row_data = row_data_r;
+228: endmodule

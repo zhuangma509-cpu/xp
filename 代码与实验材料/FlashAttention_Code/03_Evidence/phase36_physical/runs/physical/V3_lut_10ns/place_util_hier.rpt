@@ -1,0 +1,154 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2018.1 (win64) Build 2188600 Wed Apr  4 18:40:38 MDT 2018
+| Date         : Mon Dec 21 13:56:16 2026
+| Host         : LAPTOP-VB5LG4O6 running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file place_util_hier.rpt
+| Design       : flash_attention_top
+| Device       : 7a35tcpg236-1
+| Design State : Fully Placed
+------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------------------+-------------------------------+------------+------------+---------+------+-------+--------+--------+--------------+
+|               Instance              |             Module            | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP48 Blocks |
++-------------------------------------+-------------------------------+------------+------------+---------+------+-------+--------+--------+--------------+
+| flash_attention_top                 |                         (top) |      14647 |      14251 |     264 |  132 | 24015 |      4 |      0 |           80 |
+|   u_core                            |          flash_attention_core |      14647 |      14251 |     264 |  132 | 24015 |      4 |      0 |           80 |
+|     (u_core)                        |          flash_attention_core |       2023 |       2023 |       0 |    0 |  3051 |      0 |      0 |            0 |
+|     u_array                         |                systolic_array |       3200 |       3072 |       0 |  128 |  4845 |      0 |      0 |           64 |
+|       (u_array)                     |                systolic_array |        648 |        648 |       0 |    0 |    34 |      0 |      0 |            0 |
+|       g_row[0].g_col[0].u_pe        |                         pe__1 |         38 |         38 |       0 |    0 |    70 |      0 |      0 |            1 |
+|       g_row[0].g_col[1].u_pe        |                         pe__2 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[0].g_col[2].u_pe        |                         pe__3 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[0].g_col[3].u_pe        |                         pe__4 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[0].g_col[4].u_pe        |                         pe__5 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[0].g_col[5].u_pe        |                         pe__6 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[0].g_col[6].u_pe        |                         pe__7 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[0].g_col[7].u_pe        |                         pe__8 |         30 |         30 |       0 |    0 |    54 |      0 |      0 |            1 |
+|       g_row[1].g_col[0].u_pe        |                         pe__9 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[1].g_col[1].u_pe        |                        pe__10 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[1].g_col[2].u_pe        |                        pe__11 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[1].g_col[3].u_pe        |                        pe__12 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[1].g_col[4].u_pe        |                        pe__13 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[1].g_col[5].u_pe        |                        pe__14 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[1].g_col[6].u_pe        |                        pe__15 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[1].g_col[7].u_pe        |                        pe__16 |         30 |         30 |       0 |    0 |    54 |      0 |      0 |            1 |
+|       g_row[2].g_col[0].u_pe        |                        pe__17 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[2].g_col[1].u_pe        |                        pe__18 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[2].g_col[2].u_pe        |                        pe__19 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[2].g_col[3].u_pe        |                        pe__20 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[2].g_col[4].u_pe        |                        pe__21 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[2].g_col[5].u_pe        |                        pe__22 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[2].g_col[6].u_pe        |                        pe__23 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[2].g_col[7].u_pe        |                        pe__24 |         30 |         30 |       0 |    0 |    54 |      0 |      0 |            1 |
+|       g_row[3].g_col[0].u_pe        |                        pe__25 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[3].g_col[1].u_pe        |                        pe__26 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[3].g_col[2].u_pe        |                        pe__27 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[3].g_col[3].u_pe        |                        pe__28 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[3].g_col[4].u_pe        |                        pe__29 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[3].g_col[5].u_pe        |                        pe__30 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[3].g_col[6].u_pe        |                        pe__31 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[3].g_col[7].u_pe        |                        pe__32 |         30 |         30 |       0 |    0 |    54 |      0 |      0 |            1 |
+|       g_row[4].g_col[0].u_pe        |                        pe__33 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[4].g_col[1].u_pe        |                        pe__34 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[4].g_col[2].u_pe        |                        pe__35 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[4].g_col[3].u_pe        |                        pe__36 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[4].g_col[4].u_pe        |                        pe__37 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[4].g_col[5].u_pe        |                        pe__38 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[4].g_col[6].u_pe        |                        pe__39 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[4].g_col[7].u_pe        |                        pe__40 |         30 |         30 |       0 |    0 |    54 |      0 |      0 |            1 |
+|       g_row[5].g_col[0].u_pe        |                        pe__41 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[5].g_col[1].u_pe        |                        pe__42 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[5].g_col[2].u_pe        |                        pe__43 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[5].g_col[3].u_pe        |                        pe__44 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[5].g_col[4].u_pe        |                        pe__45 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[5].g_col[5].u_pe        |                        pe__46 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[5].g_col[6].u_pe        |                        pe__47 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[5].g_col[7].u_pe        |                        pe__48 |         30 |         30 |       0 |    0 |    54 |      0 |      0 |            1 |
+|       g_row[6].g_col[0].u_pe        |                        pe__49 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[6].g_col[1].u_pe        |                        pe__50 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[6].g_col[2].u_pe        |                        pe__51 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[6].g_col[3].u_pe        |                        pe__52 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[6].g_col[4].u_pe        |                        pe__53 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[6].g_col[5].u_pe        |                        pe__54 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[6].g_col[6].u_pe        |                        pe__55 |         38 |         38 |       0 |    0 |    71 |      0 |      0 |            1 |
+|       g_row[6].g_col[7].u_pe        |                        pe__56 |         30 |         30 |       0 |    0 |    54 |      0 |      0 |            1 |
+|       g_row[7].g_col[0].u_pe        |                        pe__57 |         30 |         30 |       0 |    0 |    54 |      0 |      0 |            1 |
+|       g_row[7].g_col[1].u_pe        |                        pe__58 |         30 |         30 |       0 |    0 |    54 |      0 |      0 |            1 |
+|       g_row[7].g_col[2].u_pe        |                        pe__59 |         30 |         30 |       0 |    0 |    54 |      0 |      0 |            1 |
+|       g_row[7].g_col[3].u_pe        |                        pe__60 |         30 |         30 |       0 |    0 |    54 |      0 |      0 |            1 |
+|       g_row[7].g_col[4].u_pe        |                        pe__61 |         30 |         30 |       0 |    0 |    54 |      0 |      0 |            1 |
+|       g_row[7].g_col[5].u_pe        |                        pe__62 |         30 |         30 |       0 |    0 |    54 |      0 |      0 |            1 |
+|       g_row[7].g_col[6].u_pe        |                        pe__63 |         30 |         30 |       0 |    0 |    54 |      0 |      0 |            1 |
+|       g_row[7].g_col[7].u_pe        |                            pe |         20 |         20 |       0 |    0 |    37 |      0 |      0 |            1 |
+|       g_skew_col[1].pipe.u_col_pipe |                    delay_pipe |          2 |          2 |       0 |    0 |    17 |      0 |      0 |            0 |
+|       g_skew_col[2].pipe.u_col_pipe |    delay_pipe__parameterized0 |          3 |          3 |       0 |    0 |    34 |      0 |      0 |            0 |
+|       g_skew_col[3].pipe.u_col_pipe |    delay_pipe__parameterized1 |          4 |          4 |       0 |    0 |    51 |      0 |      0 |            0 |
+|       g_skew_col[4].pipe.u_col_pipe |    delay_pipe__parameterized2 |         28 |         12 |       0 |   16 |    39 |      0 |      0 |            0 |
+|       g_skew_col[5].pipe.u_col_pipe |    delay_pipe__parameterized3 |         29 |         13 |       0 |   16 |    41 |      0 |      0 |            0 |
+|       g_skew_col[6].pipe.u_col_pipe |    delay_pipe__parameterized4 |         29 |         13 |       0 |   16 |    43 |      0 |      0 |            0 |
+|       g_skew_col[7].pipe.u_col_pipe |    delay_pipe__parameterized5 |         30 |         14 |       0 |   16 |    45 |      0 |      0 |            0 |
+|       g_skew_row[1].pipe.u_row_pipe |                 delay_pipe__1 |          2 |          2 |       0 |    0 |    17 |      0 |      0 |            0 |
+|       g_skew_row[2].pipe.u_row_pipe | delay_pipe__parameterized0__1 |          3 |          3 |       0 |    0 |    34 |      0 |      0 |            0 |
+|       g_skew_row[3].pipe.u_row_pipe | delay_pipe__parameterized1__1 |          4 |          4 |       0 |    0 |    51 |      0 |      0 |            0 |
+|       g_skew_row[4].pipe.u_row_pipe | delay_pipe__parameterized2__1 |         28 |         12 |       0 |   16 |    39 |      0 |      0 |            0 |
+|       g_skew_row[5].pipe.u_row_pipe | delay_pipe__parameterized3__1 |         29 |         13 |       0 |   16 |    41 |      0 |      0 |            0 |
+|       g_skew_row[6].pipe.u_row_pipe | delay_pipe__parameterized4__1 |         29 |         13 |       0 |   16 |    43 |      0 |      0 |            0 |
+|       g_skew_row[7].pipe.u_row_pipe | delay_pipe__parameterized5__1 |         30 |         14 |       0 |   16 |    45 |      0 |      0 |            0 |
+|     u_backend                       |                    p3_backend |       6435 |       6435 |       0 |    0 | 13012 |      4 |      0 |           16 |
+|       (u_backend)                   |                    p3_backend |       2984 |       2984 |       0 |    0 |  6683 |      4 |      0 |            0 |
+|       u_inv                         |               p3_inverse_dual |        558 |        558 |       0 |    0 |   576 |      0 |      0 |            0 |
+|         (u_inv)                     |               p3_inverse_dual |        312 |        312 |       0 |    0 |   351 |      0 |      0 |            0 |
+|         u_even                      |                p3_inv_unit__1 |        123 |        123 |       0 |    0 |   112 |      0 |      0 |            0 |
+|         u_odd                       |                   p3_inv_unit |        123 |        123 |       0 |    0 |   113 |      0 |      0 |            0 |
+|       u_vpu                         |                        p3_vpu |       2893 |       2893 |       0 |    0 |  5753 |      0 |      0 |           16 |
+|         (u_vpu)                     |                        p3_vpu |       2557 |       2557 |       0 |    0 |  4529 |      0 |      0 |            0 |
+|         g_mul[0].u_mul              |                   p3_mul35__1 |         42 |         42 |       0 |    0 |   153 |      0 |      0 |            2 |
+|         g_mul[1].u_mul              |                   p3_mul35__2 |         42 |         42 |       0 |    0 |   153 |      0 |      0 |            2 |
+|         g_mul[2].u_mul              |                   p3_mul35__3 |         42 |         42 |       0 |    0 |   153 |      0 |      0 |            2 |
+|         g_mul[3].u_mul              |                      p3_mul35 |         42 |         42 |       0 |    0 |   153 |      0 |      0 |            2 |
+|         g_mul[4].u_mul              |                   p3_mul35__4 |         42 |         42 |       0 |    0 |   153 |      0 |      0 |            2 |
+|         g_mul[5].u_mul              |                   p3_mul35__5 |         42 |         42 |       0 |    0 |   153 |      0 |      0 |            2 |
+|         g_mul[6].u_mul              |                   p3_mul35__6 |         42 |         42 |       0 |    0 |   153 |      0 |      0 |            2 |
+|         g_mul[7].u_mul              |                   p3_mul35__7 |         42 |         42 |       0 |    0 |   153 |      0 |      0 |            2 |
+|     u_loader                        |                 phase2_loader |        794 |        530 |     264 |    0 |    52 |      0 |      0 |            0 |
+|     u_pcache                        |                       p_cache |        418 |        418 |       0 |    0 |  1036 |      0 |      0 |            0 |
+|     u_softmax                       |                        opt_sm |       1778 |       1774 |       0 |    4 |  2019 |      0 |      0 |            0 |
+|       (u_softmax)                   |                        opt_sm |        970 |        966 |       0 |    4 |  1467 |      0 |      0 |            0 |
+|       g_lane[0].u_lane              |               opt_exp_lane__1 |        101 |        101 |       0 |    0 |    69 |      0 |      0 |            0 |
+|         (g_lane[0].u_lane)          |               opt_exp_lane__1 |         46 |         46 |       0 |    0 |    69 |      0 |      0 |            0 |
+|         lut.rom                     |                exp_rom_lut__1 |         55 |         55 |       0 |    0 |     0 |      0 |      0 |            0 |
+|       g_lane[1].u_lane              |               opt_exp_lane__2 |        101 |        101 |       0 |    0 |    69 |      0 |      0 |            0 |
+|         (g_lane[1].u_lane)          |               opt_exp_lane__2 |         46 |         46 |       0 |    0 |    69 |      0 |      0 |            0 |
+|         lut.rom                     |                exp_rom_lut__2 |         55 |         55 |       0 |    0 |     0 |      0 |      0 |            0 |
+|       g_lane[2].u_lane              |               opt_exp_lane__3 |        101 |        101 |       0 |    0 |    69 |      0 |      0 |            0 |
+|         (g_lane[2].u_lane)          |               opt_exp_lane__3 |         46 |         46 |       0 |    0 |    69 |      0 |      0 |            0 |
+|         lut.rom                     |                exp_rom_lut__3 |         55 |         55 |       0 |    0 |     0 |      0 |      0 |            0 |
+|       g_lane[3].u_lane              |               opt_exp_lane__4 |        101 |        101 |       0 |    0 |    69 |      0 |      0 |            0 |
+|         (g_lane[3].u_lane)          |               opt_exp_lane__4 |         46 |         46 |       0 |    0 |    69 |      0 |      0 |            0 |
+|         lut.rom                     |                exp_rom_lut__4 |         55 |         55 |       0 |    0 |     0 |      0 |      0 |            0 |
+|       g_lane[4].u_lane              |               opt_exp_lane__5 |        101 |        101 |       0 |    0 |    69 |      0 |      0 |            0 |
+|         (g_lane[4].u_lane)          |               opt_exp_lane__5 |         46 |         46 |       0 |    0 |    69 |      0 |      0 |            0 |
+|         lut.rom                     |                exp_rom_lut__5 |         55 |         55 |       0 |    0 |     0 |      0 |      0 |            0 |
+|       g_lane[5].u_lane              |               opt_exp_lane__6 |        101 |        101 |       0 |    0 |    69 |      0 |      0 |            0 |
+|         (g_lane[5].u_lane)          |               opt_exp_lane__6 |         46 |         46 |       0 |    0 |    69 |      0 |      0 |            0 |
+|         lut.rom                     |                exp_rom_lut__6 |         55 |         55 |       0 |    0 |     0 |      0 |      0 |            0 |
+|       g_lane[6].u_lane              |               opt_exp_lane__7 |        101 |        101 |       0 |    0 |    69 |      0 |      0 |            0 |
+|         (g_lane[6].u_lane)          |               opt_exp_lane__7 |         46 |         46 |       0 |    0 |    69 |      0 |      0 |            0 |
+|         lut.rom                     |                exp_rom_lut__7 |         55 |         55 |       0 |    0 |     0 |      0 |      0 |            0 |
+|       g_lane[7].u_lane              |                  opt_exp_lane |        101 |        101 |       0 |    0 |    69 |      0 |      0 |            0 |
+|         (g_lane[7].u_lane)          |                  opt_exp_lane |         46 |         46 |       0 |    0 |    69 |      0 |      0 |            0 |
+|         lut.rom                     |                   exp_rom_lut |         55 |         55 |       0 |    0 |     0 |      0 |      0 |            0 |
++-------------------------------------+-------------------------------+------------+------------+---------+------+-------+--------+--------+--------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

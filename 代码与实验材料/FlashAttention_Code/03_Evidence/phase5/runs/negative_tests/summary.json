@@ -1,0 +1,74 @@
+{
+  "all_negative_tests_ok": true,
+  "original_results_untouched": true,
+  "tests": [
+    {
+      "test": "neg_01_bus_beat",
+      "expected_gate": "G2",
+      "mutation": "evidence/traces/existing/V4-RH_icarus_sample_e0p1c1_normal/bus_trace.csv cycle20 en ff->00",
+      "rc": 1,
+      "observed_fail_line": "[FAIL] G2_trace_ledger first_error=VErr: V4-RH_e0p1c1_normal cycle 20 flag bus_active: stored=1 recomputed=0",
+      "observed_gate": "G2_trace_ledger",
+      "ok": true
+    },
+    {
+      "test": "neg_02_sm_score",
+      "expected_gate": "G3",
+      "mutation": "evidence/traces/existing/.../trace.txt first SM P score token[14]->7fff (sum token unchanged)",
+      "rc": 1,
+      "observed_fail_line": "[FAIL] G3_softmax first_error=VErr: SM P row sum vs dblock mismatch evidence/traces/existing/V4-RH_icarus_sample_e0p1c1_normal/trace.txt",
+      "observed_gate": "G3_softmax",
+      "ok": true
+    },
+    {
+      "test": "neg_03_4c_score",
+      "expected_gate": "G1",
+      "mutation": "results/4c_row_diagnostics.csv case172 row7 E4-direct score_08 +1.0",
+      "rc": 1,
+      "observed_fail_line": "[FAIL] G1_4c_closeout first_error=VErr: diagnostic float mismatch row10 score_08: 624740.0 vs 624741.0",
+      "observed_gate": "G1_4c_closeout",
+      "ok": true
+    },
+    {
+      "test": "neg_04_event_double_occupy",
+      "expected_gate": "G5",
+      "mutation": "results/schedule_events.csv SCHED_S8_constrained_prefetch_pipeline_M8 PV_qb0_kb0_f1 start 183->180 (array double occupancy)",
+      "rc": 1,
+      "observed_fail_line": "[FAIL] G5_scheduling first_error=VErr: SCHED_S8_constrained_prefetch_pipeline_M8 resource shared_array overlap PV_qb0_kb0_f0 148-182 vs PV_qb0_kb0_f1 180-211",
+      "observed_gate": "G5_scheduling",
+      "ok": true
+    },
+    {
+      "test": "neg_05_tamper_final_csv_number",
+      "expected_gate": "G3",
+      "mutation": "results/exp_comparison.csv ACC_MODE_FINAL_LUT_sample MAE *1.01",
+      "rc": 1,
+      "observed_fail_line": "[FAIL] G3_softmax first_error=VErr: ACC_MODE_FINAL_LUT_sample MAE: 0.0027482568525157053 vs 2.721046388629411e-03",
+      "observed_gate": "G3_softmax",
+      "ok": true
+    },
+    {
+      "test": "neg_06_manifest_tamper",
+      "expected_gate": "G0",
+      "mutation": "README.md appended after valid manifest generated (manifest hash mismatch)",
+      "rc": 1,
+      "observed_fail_line": "[FAIL] G0_baseline_protection first_error=VErr: manifest hash mismatch: ['README.md']",
+      "observed_gate": "G0_baseline_protection",
+      "ok": true
+    }
+  ],
+  "protected_hashes_before": {
+    "results\\exp_comparison.csv": "c3442d1daa8e02c51908b7da720dde7bd3d56f28d284bbcfa25056f7ca48359e",
+    "results\\4c_row_diagnostics.csv": "13d4efae4cf57fa214e36e30511137253101971eccbde942a3e83ab571c1880b",
+    "results\\schedule_events.csv": "5ee1c238eecf9f2b6a8fd85164567f852b4be89cabcdece095aa55604f2279e7",
+    "evidence\\traces\\existing\\V4-RH_icarus_sample_e0p1c1_normal\\bus_trace.csv": "d1933927d144035c2f13d8bf371a5c9f16724c582fdd930db074b513d0e0e197",
+    "evidence\\traces\\existing\\V4-RH_icarus_sample_e0p1c1_normal\\trace.txt": "474725329ee0d2c1c9d9b801111ea670ef3920b2ae27252a18766d571a864928"
+  },
+  "protected_hashes_after": {
+    "results\\exp_comparison.csv": "c3442d1daa8e02c51908b7da720dde7bd3d56f28d284bbcfa25056f7ca48359e",
+    "results\\4c_row_diagnostics.csv": "13d4efae4cf57fa214e36e30511137253101971eccbde942a3e83ab571c1880b",
+    "results\\schedule_events.csv": "5ee1c238eecf9f2b6a8fd85164567f852b4be89cabcdece095aa55604f2279e7",
+    "evidence\\traces\\existing\\V4-RH_icarus_sample_e0p1c1_normal\\bus_trace.csv": "d1933927d144035c2f13d8bf371a5c9f16724c582fdd930db074b513d0e0e197",
+    "evidence\\traces\\existing\\V4-RH_icarus_sample_e0p1c1_normal\\trace.txt": "474725329ee0d2c1c9d9b801111ea670ef3920b2ae27252a18766d571a864928"
+  }
+}

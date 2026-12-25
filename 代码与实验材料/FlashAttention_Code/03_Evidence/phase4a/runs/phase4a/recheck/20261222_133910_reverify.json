@@ -1,0 +1,213 @@
+{
+  "command": "reverify",
+  "argv": [
+    "scripts/phase4a/fa4a.py",
+    "--log-dir",
+    "runs/phase4a/recheck",
+    "--named",
+    "reverify"
+  ],
+  "args_relative": [
+    "scripts/phase4a/fa4a.py",
+    "--log-dir",
+    "runs/phase4a/recheck",
+    "--named",
+    "reverify"
+  ],
+  "params": {
+    "log_dir": "runs/phase4a/recheck",
+    "named": true,
+    "cmd": "reverify"
+  },
+  "seed": 20261222,
+  "build_id": "p36-joint-590ef4d17082",
+  "model_sha256": "3811e7da3100e70560c11ff65623ce6cfd4d76db6dff2d23850d9c91e43430b3",
+  "tools": {
+    "python": "3.13.16 (tags/v3.13.16:cbc944f, Sep 30 2026, 19:17:50) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.5.4",
+    "matplotlib": "3.11.2",
+    "iverilog_yosys": {
+      "rc": 0,
+      "text": "Icarus Verilog version 12.0 (stable) ()\nYosys 0.33 (git sha1 2584903a060)\nUnable to get version from \"/usr/lib/x86_64-linux-gnu/ivl/ivlpp -V\"\nUnable to get version from \"/usr/lib/x86_64-linux-gnu/ivl/ivl -V -C\"/tmp/ivrlh6605ab51\" -C\"/usr/lib/x86_64-linux-gnu/ivl/vvp.conf\"\""
+    },
+    "xsim": {
+      "rc": 0,
+      "text": "Vivado Simulator 2018.1"
+    },
+    "vivado": {
+      "rc": 0,
+      "text": "Vivado v2018.1 (64-bit)"
+    }
+  },
+  "started": "2026-12-22T13:39:10+08:00",
+  "ended": "2026-12-22T13:41:48+08:00",
+  "duration_s": 157.932,
+  "rc": 0,
+  "children": [
+    {
+      "stem": "full",
+      "display": "python scripts/phase4a/software4a.py full",
+      "argv": [
+        "scripts/phase4a/software4a.py",
+        "full"
+      ],
+      "script": "scripts/phase4a/software4a.py",
+      "script_sha256": "08ccf35a7918b2bb835f120b2811ba0555d32cd4e7414edebc8cfdff9e6eccbc",
+      "timeout_s": 1800,
+      "rc": 0,
+      "duration_s": 17.455,
+      "started": "2026-12-22T13:39:33+08:00"
+    },
+    {
+      "stem": "check4a",
+      "display": "python qa4a/check4a.py .",
+      "argv": [
+        "qa4a/check4a.py",
+        "."
+      ],
+      "script": "qa4a/check4a.py",
+      "script_sha256": "9c73e2b20750d3bbfe10166bb62d189ccdaaf021d73dedc3d1784038b7c7896f",
+      "timeout_s": 600,
+      "rc": 0,
+      "duration_s": 3.291,
+      "started": "2026-12-22T13:39:36+08:00"
+    },
+    {
+      "stem": "quantizer_input_qkv8_4_rne",
+      "display": "python scripts/phase4a/quant4a.py --only input_qkv8_4_rne",
+      "argv": [
+        "scripts/phase4a/quant4a.py",
+        "--only",
+        "input_qkv8_4_rne"
+      ],
+      "script": "scripts/phase4a/quant4a.py",
+      "script_sha256": "de4f3acccbce73d0dd6f70a43308af8e3c1ef13fdb2281af8f88749fdeb4ca8f",
+      "timeout_s": 900,
+      "rc": 0,
+      "duration_s": 37.025,
+      "started": "2026-12-22T13:40:13+08:00"
+    },
+    {
+      "stem": "dot_qkv0",
+      "display": "python scripts/phase4a/dot4a.py --only QKV0",
+      "argv": [
+        "scripts/phase4a/dot4a.py",
+        "--only",
+        "QKV0"
+      ],
+      "script": "scripts/phase4a/dot4a.py",
+      "script_sha256": "93aff30f586f68da67b6ca8187c697206f18df69d554f8346881d2ed0f6f7e37",
+      "timeout_s": 1200,
+      "rc": 0,
+      "duration_s": 41.239,
+      "started": "2026-12-22T13:40:54+08:00"
+    },
+    {
+      "stem": "joint_xsim_normal_MIX660_sample_e0",
+      "display": "python scripts/phase4a/rtl4a.py --only joint_xsim_normal_MIX660_sample_e0",
+      "argv": [
+        "scripts/phase4a/rtl4a.py",
+        "--only",
+        "joint_xsim_normal_MIX660_sample_e0"
+      ],
+      "script": "scripts/phase4a/rtl4a.py",
+      "script_sha256": "b8ad0822436bdcdaab238bba680e79c35e3c27c47807259ec396434c57b743c3",
+      "timeout_s": 1800,
+      "rc": 0,
+      "duration_s": 43.553,
+      "started": "2026-12-22T13:41:38+08:00"
+    },
+    {
+      "stem": "joint_icarus_normal_K6_edge_k_lsb_e1",
+      "display": "python scripts/phase4a/rtl4a.py --only joint_icarus_normal_K6_edge_k_lsb_e1",
+      "argv": [
+        "scripts/phase4a/rtl4a.py",
+        "--only",
+        "joint_icarus_normal_K6_edge_k_lsb_e1"
+      ],
+      "script": "scripts/phase4a/rtl4a.py",
+      "script_sha256": "b8ad0822436bdcdaab238bba680e79c35e3c27c47807259ec396434c57b743c3",
+      "timeout_s": 1800,
+      "rc": 0,
+      "duration_s": 10.342,
+      "started": "2026-12-22T13:41:48+08:00"
+    }
+  ],
+  "result": {
+    "ok": true,
+    "full_ok": true,
+    "check4a_ok": true,
+    "quantizer_ok": true,
+    "dot_ok": true,
+    "joint_mix660_sample_lut_ok": true,
+    "joint_k6_edge_k_lsb_base2_ok": true,
+    "checker_line": "OK 13984 rows, 304 exact references, output hashes, paired errors and MIX444 control",
+    "steps": [
+      {
+        "stem": "full",
+        "script": "scripts/phase4a/software4a.py",
+        "args": [
+          "full"
+        ],
+        "rc": 0,
+        "duration_s": 17.455,
+        "log": "runs/phase4a/recheck/full.log"
+      },
+      {
+        "stem": "check4a",
+        "script": "qa4a/check4a.py",
+        "args": [
+          "."
+        ],
+        "rc": 0,
+        "duration_s": 3.291,
+        "log": "runs/phase4a/recheck/check4a.log"
+      },
+      {
+        "stem": "quantizer_input_qkv8_4_rne",
+        "script": "scripts/phase4a/quant4a.py",
+        "args": [
+          "--only",
+          "input_qkv8_4_rne"
+        ],
+        "rc": 0,
+        "duration_s": 37.025,
+        "log": "runs/phase4a/recheck/quantizer_input_qkv8_4_rne.log"
+      },
+      {
+        "stem": "dot_qkv0",
+        "script": "scripts/phase4a/dot4a.py",
+        "args": [
+          "--only",
+          "QKV0"
+        ],
+        "rc": 0,
+        "duration_s": 41.239,
+        "log": "runs/phase4a/recheck/dot_qkv0.log"
+      },
+      {
+        "stem": "joint_xsim_normal_MIX660_sample_e0",
+        "script": "scripts/phase4a/rtl4a.py",
+        "args": [
+          "--only",
+          "joint_xsim_normal_MIX660_sample_e0"
+        ],
+        "rc": 0,
+        "duration_s": 43.553,
+        "log": "runs/phase4a/recheck/joint_xsim_normal_MIX660_sample_e0.log"
+      },
+      {
+        "stem": "joint_icarus_normal_K6_edge_k_lsb_e1",
+        "script": "scripts/phase4a/rtl4a.py",
+        "args": [
+          "--only",
+          "joint_icarus_normal_K6_edge_k_lsb_e1"
+        ],
+        "rc": 0,
+        "duration_s": 10.342,
+        "log": "runs/phase4a/recheck/joint_icarus_normal_K6_edge_k_lsb_e1.log"
+      }
+    ],
+    "boundary_note": "Fresh short-path extract recheck: full 13984-row software matrix, one quantizer unit format, one narrow dot version, one MIX660 LUT joint XSim row, one edge_k_lsb K6 BASE2 joint Icarus normal row."
+  }
+}

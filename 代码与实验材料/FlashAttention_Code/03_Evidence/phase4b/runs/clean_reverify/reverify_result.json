@@ -1,0 +1,213 @@
+{
+  "schema": "phase4b_clean_reverify_v1",
+  "root": "p4b_cand",
+  "elapsed_s": 114.95,
+  "python_version": "3.13.16",
+  "manifest": null,
+  "steps": [
+    {
+      "name": "01_software_matrix",
+      "cmd": [
+        "python",
+        "-X",
+        "utf8",
+        "scripts/matrix4b.py",
+        "full"
+      ],
+      "rc": 0,
+      "elapsed_s": 2.452,
+      "log": "runs/clean_reverify/01_software_matrix.log",
+      "stdout_tail": [
+        "  \"mode\": \"full\",",
+        "  \"rows\": 3000,",
+        "  \"freeze_sha\": \"5725d15a0332cfff54c5bcc0195571a3a13e6fddb831a08f0b37469f802ecc80\",",
+        "  \"elapsed_s\": 1.6",
+        "}"
+      ]
+    },
+    {
+      "name": "02_icarus_enc8",
+      "cmd": [
+        "python",
+        "-X",
+        "utf8",
+        "scripts/phase4b/enc_driver.py"
+      ],
+      "rc": 0,
+      "elapsed_s": 14.167,
+      "log": "runs/clean_reverify/02_icarus_enc8.log",
+      "stdout_tail": [
+        "  \"exhaustive_mismatches\": 0,",
+        "  \"sequences_mismatches\": 0,",
+        "  \"tb_sha256\": \"72e81555f0c44161b310d518b98d23f80b8d24aa20d46a4cd44bd5b2997853dd\",",
+        "  \"rtl_sha256\": \"d8f5c31cc32b25b378bddf04795cb7c9dace7ad2dd00153d86c4305385b50c22\"",
+        "}"
+      ]
+    },
+    {
+      "name": "03_icarus_ctrl",
+      "cmd": [
+        "python",
+        "-X",
+        "utf8",
+        "scripts/phase4b/ctrl_driver.py"
+      ],
+      "rc": 0,
+      "elapsed_s": 4.594,
+      "log": "runs/clean_reverify/03_icarus_ctrl.log",
+      "stdout_tail": [
+        "PASS dot0_ctrl: PASS dot_ctrl mode=0 directed_outputs=22 checks=890 outputs=22 errors=0",
+        "PASS dot1_ctrl: PASS dot_ctrl mode=1 directed_outputs=22 checks=890 outputs=22 errors=0",
+        "PASS dot2_ctrl: PASS dot_ctrl mode=2 directed_outputs=22 checks=890 outputs=22 errors=0",
+        "PASS tile4_ctrl: PASS tile_ctrl N=4 rows_checked=29 edges=333 errors=0",
+        "PASS tile8_ctrl: PASS tile_ctrl N=8 rows_checked=57 edges=357 errors=0"
+      ]
+    },
+    {
+      "name": "04_combo_subset",
+      "cmd": [
+        "python",
+        "-X",
+        "utf8",
+        "scripts/phase4b/combo_driver.py",
+        "--sims",
+        "icarus,xsim",
+        "--modules",
+        "dot1,tile4",
+        "--samples",
+        "sample,fresh_near_00",
+        "--modes",
+        "direct,mid",
+        "--paces",
+        "0"
+      ],
+      "rc": 0,
+      "elapsed_s": 92.005,
+      "log": "runs/clean_reverify/04_combo_subset.log",
+      "stdout_tail": [
+        "  \"runs\": 16,",
+        "  \"comparisons\": 8,",
+        "  \"all_runs_pass\": true,",
+        "  \"all_icarus_xsim_match\": true",
+        "}"
+      ]
+    },
+    {
+      "name": "05_official_checker",
+      "cmd": [
+        "python",
+        "-X",
+        "utf8",
+        "handoff/qa4b/check.py",
+        "results"
+      ],
+      "rc": 0,
+      "elapsed_s": 1.545,
+      "log": "runs/clean_reverify/05_official_checker.log",
+      "stdout_tail": [
+        "handoff hashes PASS",
+        "exact arrays PASS 10",
+        "3000 paired metrics PASS. Raw simulation logs and P&R require separate review."
+      ]
+    }
+  ],
+  "digests_before": {
+    "results/matrix.csv": "36b956a7ca270409729aac5f64c9d8268aa6c781a512d516122896794ede450f",
+    "results/encE4.npy": "0f869221f0ee1d2448c3b129f3d1b481d52a664df83cf2e77ad442a84a7f8455",
+    "results/encE5.npy": "2a9533deea5301a4953a81f1ef09328b0bffd0c35bad0ec839ec197986151e37",
+    "results/codes.npy": "08d46d46a6e3c5cc439cccb7bfeb4f8c98dd073b4b903c2a99df220caad22346",
+    "results/mid.npy": "0abe30e0c9f0887e6d06c7a6d7dc11f4a55a3234bba0b85dbd234f8426d09865",
+    "results/model.npy": "6eef693f532d4ac128da4f823e51e1110552d2afb92e22bdbbff2f88eb338256",
+    "results/dot1.npy": "6eef693f532d4ac128da4f823e51e1110552d2afb92e22bdbbff2f88eb338256",
+    "results/tile4.npy": "6eef693f532d4ac128da4f823e51e1110552d2afb92e22bdbbff2f88eb338256",
+    "reports/freeze.json": "5725d15a0332cfff54c5bcc0195571a3a13e6fddb831a08f0b37469f802ecc80"
+  },
+  "digests_after": {
+    "results/matrix.csv": "36b956a7ca270409729aac5f64c9d8268aa6c781a512d516122896794ede450f",
+    "results/encE4.npy": "0f869221f0ee1d2448c3b129f3d1b481d52a664df83cf2e77ad442a84a7f8455",
+    "results/encE5.npy": "2a9533deea5301a4953a81f1ef09328b0bffd0c35bad0ec839ec197986151e37",
+    "results/codes.npy": "08d46d46a6e3c5cc439cccb7bfeb4f8c98dd073b4b903c2a99df220caad22346",
+    "results/mid.npy": "0abe30e0c9f0887e6d06c7a6d7dc11f4a55a3234bba0b85dbd234f8426d09865",
+    "results/model.npy": "6eef693f532d4ac128da4f823e51e1110552d2afb92e22bdbbff2f88eb338256",
+    "results/dot1.npy": "6eef693f532d4ac128da4f823e51e1110552d2afb92e22bdbbff2f88eb338256",
+    "results/tile4.npy": "6eef693f532d4ac128da4f823e51e1110552d2afb92e22bdbbff2f88eb338256",
+    "reports/freeze.json": "5725d15a0332cfff54c5bcc0195571a3a13e6fddb831a08f0b37469f802ecc80"
+  },
+  "digests_compare": {
+    "results/matrix.csv": {
+      "before": "36b956a7ca270409729aac5f64c9d8268aa6c781a512d516122896794ede450f",
+      "after": "36b956a7ca270409729aac5f64c9d8268aa6c781a512d516122896794ede450f",
+      "match": true,
+      "source": "rebuilt"
+    },
+    "results/encE4.npy": {
+      "before": "0f869221f0ee1d2448c3b129f3d1b481d52a664df83cf2e77ad442a84a7f8455",
+      "after": "0f869221f0ee1d2448c3b129f3d1b481d52a664df83cf2e77ad442a84a7f8455",
+      "match": true,
+      "source": "rebuilt"
+    },
+    "results/encE5.npy": {
+      "before": "2a9533deea5301a4953a81f1ef09328b0bffd0c35bad0ec839ec197986151e37",
+      "after": "2a9533deea5301a4953a81f1ef09328b0bffd0c35bad0ec839ec197986151e37",
+      "match": true,
+      "source": "rebuilt"
+    },
+    "results/codes.npy": {
+      "before": "08d46d46a6e3c5cc439cccb7bfeb4f8c98dd073b4b903c2a99df220caad22346",
+      "after": "08d46d46a6e3c5cc439cccb7bfeb4f8c98dd073b4b903c2a99df220caad22346",
+      "match": true,
+      "source": "rebuilt"
+    },
+    "results/mid.npy": {
+      "before": "0abe30e0c9f0887e6d06c7a6d7dc11f4a55a3234bba0b85dbd234f8426d09865",
+      "after": "0abe30e0c9f0887e6d06c7a6d7dc11f4a55a3234bba0b85dbd234f8426d09865",
+      "match": true,
+      "source": "rebuilt"
+    },
+    "results/model.npy": {
+      "before": "6eef693f532d4ac128da4f823e51e1110552d2afb92e22bdbbff2f88eb338256",
+      "after": "6eef693f532d4ac128da4f823e51e1110552d2afb92e22bdbbff2f88eb338256",
+      "match": true,
+      "source": "reused_untouched_or_rebuilt_identical"
+    },
+    "results/dot1.npy": {
+      "before": "6eef693f532d4ac128da4f823e51e1110552d2afb92e22bdbbff2f88eb338256",
+      "after": "6eef693f532d4ac128da4f823e51e1110552d2afb92e22bdbbff2f88eb338256",
+      "match": true,
+      "source": "reused_untouched_or_rebuilt_identical"
+    },
+    "results/tile4.npy": {
+      "before": "6eef693f532d4ac128da4f823e51e1110552d2afb92e22bdbbff2f88eb338256",
+      "after": "6eef693f532d4ac128da4f823e51e1110552d2afb92e22bdbbff2f88eb338256",
+      "match": true,
+      "source": "reused_untouched_or_rebuilt_identical"
+    },
+    "reports/freeze.json": {
+      "before": "5725d15a0332cfff54c5bcc0195571a3a13e6fddb831a08f0b37469f802ecc80",
+      "after": "5725d15a0332cfff54c5bcc0195571a3a13e6fddb831a08f0b37469f802ecc80",
+      "match": true,
+      "source": "reused_untouched_or_rebuilt_identical"
+    }
+  },
+  "combo_subset": {
+    "subset_runs": 16,
+    "subset_comparisons": 8,
+    "all_runs_pass": true,
+    "all_icarus_xsim_match": true,
+    "note": "subset only; full 100 logical combo tests remain in reports/xsim_combos.json from package evidence (restored after subset run)"
+  },
+  "ok": true,
+  "rebuilt_items": [
+    "software matrix 3000 rows",
+    "Icarus enc8 65536 raw codes",
+    "Icarus enc8 200x3x16x32 sequences",
+    "Icarus dot0/1/2+tile4/8 directed controls",
+    "Icarus+XSim combo subset dot1/tile4 sample+fresh_near_00 direct+mid pace0"
+  ],
+  "reused_items": [
+    "full 100 logical combo evidence in reports/xsim_combos.json",
+    "all Vivado synthesis/implementation reports in runs/vivado/",
+    "results/dot0/1/2.npy, model.npy, tile4/8.npy, encE4.npy from package evidence unless rebuilt here"
+  ],
+  "note": "Pre-rebuild digests were recorded (manifest missing in the pre-manifest staging tree) and rebuilt digests match the package originals. Subset combo reports are saved under runs/clean_reverify/subset_xsim_combos.*; the shipped full 100-test reports/xsim_combos.* are restored after the subset run."
+}

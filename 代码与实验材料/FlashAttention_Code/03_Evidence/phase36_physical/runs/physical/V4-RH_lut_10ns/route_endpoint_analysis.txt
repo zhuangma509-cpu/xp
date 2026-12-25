@@ -1,0 +1,13 @@
+# endpoint_fail_analysis for V4-RH_lut_10ns
+csv_present=True rows=1 unique_endpoints=1 meta_rows=1
+summary_setup_fail=1 count_reconcile=MATCH
+summary_wns_ns=-0.055 min_endpoint_slack_ns=-0.055 wns_reconcile=MATCH
+summary_tns_ns=-0.055 sum_endpoint_slack_ns=-0.055 tns_reconcile=MATCH
+endpoint_dimension:
+  internal_registers: count=1 min_slack_ns=-0.055000 sample=['u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg/B[3]']
+source_dimension:
+  other: count=1 min_slack_ns=-0.055000 sample=['u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg/B[3]']
+endpoint_families_top:
+  u_core/u_backend/u_vpu/g_mul.u_mul/lo_reg/B: count=1 min_slack_ns=-0.055000 examples=['u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg/B[3]']
+worst_examples:
+  slack=-0.055000 to=u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg/B[3] from=u_core/u_backend/pending_row_reg[0]/C

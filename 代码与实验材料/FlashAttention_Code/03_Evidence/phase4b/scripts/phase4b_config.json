@@ -1,0 +1,31 @@
+{
+  "phase": "4B",
+  "geometry": {"rows": 16, "cols": 16, "features": 32},
+  "formats": {
+    "main": "E4M3FN",
+    "control": "E5M2",
+    "rounding": "RNE",
+    "e4m3fn": {"sign": 1, "exp": 4, "frac": 3, "bias": 7, "max_finite": 448, "nan_codes": [127, 255]},
+    "e5m2": {"sign": 1, "exp": 5, "frac": 2, "bias": 15, "inf_exp": 31}
+  },
+  "configs": ["REF", "U8", "U6", "U4", "U2", "E4_Q", "E4_K", "E4_V", "E4_QK", "E4_QKV", "E5_Q", "E5_K", "E5_V", "E5_QK", "E5_QKV"],
+  "fixed_point_rule": "UQ(I).(8-I), step=2^(I-8), RNE on x/step, clip code to 0..255, multiply step",
+  "attention_backend": "Float64 QK^T, row max subtraction, natural exp normalization, P@V; no scale/mask/random scaling/block norm; output real unquantized",
+  "changed_rows_definition": "16 rows per case; max-score index set computed with exact ties preserved (s == row max); row counted if index set differs from REF",
+  "rtl_interface": {
+    "enc8": {"ports": ["clk", "rst_n", "in_valid", "x[15:0]", "out_valid", "code[7:0]"], "latency": 1, "format": "E4M3FN nonnegative UQ8.8 RNE"},
+    "dot8": {"ports": ["clk", "rst_n", "in_valid", "a[7:0]", "b[7:0]", "out_valid", "invalid", "sum[41:0]"], "params": "MODE=0/1/2", "terms": 32, "latency": "32nd accepted beat t -> out_valid at t+3; first output cycle 34 zero-based continuous"},
+    "tile": {"ports": ["clk", "rst_n", "in_valid", "q[8*N-1:0]", "k[8*N-1:0]", "row_valid", "row_id[2:0]", "row_sum[42*N-1:0]", "row_err[N-1:0]"], "params": "N=4/8", "latency": "32nd input edge t -> first row t+4, N consecutive rows"},
+    "dot32_4a_fixed_control": {"source": "handoff/prototype/dot32_4a.v", "configs": [{"name": "dot_ref", "W": 16, "SUM_F": 16, "SHIFT": 0}, {"name": "dot_qkv0", "W": 8, "SUM_F": 0, "SHIFT": 16}]}
+  },
+  "selection_hypotheses": {
+    "headline": "E4M3FN input + exact wide accumulation + staged-shift dot + 4x4 QK array",
+    "e5m2_role": "software comparison only",
+    "tile8_role": "functional verification and capacity-physics attempt; not prerequisite for tile4 delivery",
+    "no_online_center_hardware": true,
+    "midpoint_offline_only": true,
+    "legacy_interface_bridge": "software-only check; no full-chip RTL integration claimed"
+  },
+  "dataset_order": {"old": "handoff/qa4b/qkv.npy + cases.csv (idx 0..151)", "fresh": "handoff/qa4b/fresh.npy + fresh.csv (idx 152..199)", "concat_order": "old then fresh"},
+  "metrics": {"reference": "Float64 REF", "error": "candidate - REF", "per_case_outputs": 512, "matrix_rows": 3000}
+}

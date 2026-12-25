@@ -1,0 +1,28 @@
+# version=V4-H top=tb_p36_backend_h defines=['P35_BLOCK_SM'] plusargs=
+# compile rc=0 duration_s=8.895
+# src rtl/phase2/pe.v sha256=ac288d38d2fda5e4a1a0fb54bb6555d4a17691b2e5989719a93392579ff5ff93
+# src rtl/phase2/delay_pipe.v sha256=701140fff4273ee52fedbcac6173023e309e96a6e9bf5def46cbeb1845f7bb23
+# src rtl/phase2/systolic_array.v sha256=67fb911c3c2afc479644f80f7b307eb65d9fea49de6dfbfc067f3b6826b97aa9
+# src rtl/phase2/exp_rom_lut.v sha256=91e426367b4c4294b72696614a75b73eaecbc2190b00be292124c197f57d29ab
+# src rtl/phase2/exp_rom_base2.v sha256=d60ba38bc73b791532b143db73fdda5a5033d5cd6a691d82d4309bf1c1fdfdad
+# src rtl/phase2/p_cache.v sha256=0c1d04ec7115d38c178005011f4e5de4b43a87ff8cdb6795a2268575da0e86a7
+# src rtl/phase35/phase2_loader_ram.v sha256=b9ff7e655f877f648070aa65d7bb79b024c2c069ce4a9298094c0b2fd68784b0
+# src rtl/phase3/p3_mul35.v sha256=9c9bf6eb625cc1372d33bf394edf628687f88c4511c786140ff8f43ab22034a6
+# src rtl/phase3/p3_inv_unit.v sha256=3062f1376887d958e49c2f50cd35c6a2c0a5a51700f6f57ce3d7a32f594f957b
+# src rtl/phase3/p3_inverse_dual.v sha256=619be01e6f847d16b738c2e1c055b559e19e349bdd282ae56e0a69313b98c2ca
+# src rtl/phase3/p3_vpu.v sha256=bdcc07ab69536cf2d4c3f7dce1775ed5aa04f5701e7789586a57426f7eb76a2d
+# src rtl/phase36/p3_backend_sched.v sha256=06bc9956ff2cc36fcf0268ae8e9f112179d83462f9f47860f8c32226b7a1032b
+# src rtl/phase35/opt_exp_lane.v sha256=2c5441fa442b446a8e2e254ba8419784dbb2dadb6586448b083a0cfbb7196653
+# src rtl/phase35/opt_sm.v sha256=909f0eadf0711266b4b1fcba8c2859fd7c977cec5f2a1d8f0c062ecb4f65112d
+# src rtl/phase35/flash_attention_core_pipe.v sha256=15189a489ac9505620c403f2c351164a30707301d07acfb9c255344f1ca592db
+# src rtl/phase3/flash_attention_top.v sha256=70440f42c7c025a7bfda4e3b70ea06622f53a206220825ba3d3e32e680228b11
+# src verification/phase36/units/tb_p36_backend_h.sv sha256=952d44d73dbf8c4387a66a44753c4a6670a5cd9452cc1ca1624e86d61ada1fbc
+# === source: compile.log ===
+iverilog -g2012 -DP35_BLOCK_SM -s tb_p36_backend_h -o "/mnt/c/fa36pkg/A/runs/extra36/backend_h_V4-H/build/sim.vvp" "rtl/phase2/pe.v" "rtl/phase2/delay_pipe.v" "rtl/phase2/systolic_array.v" "rtl/phase2/exp_rom_lut.v" "rtl/phase2/exp_rom_base2.v" "rtl/phase2/p_cache.v" "rtl/phase35/phase2_loader_ram.v" "rtl/phase3/p3_mul35.v" "rtl/phase3/p3_inv_unit.v" "rtl/phase3/p3_inverse_dual.v" "rtl/phase3/p3_vpu.v" "rtl/phase36/p3_backend_sched.v" "rtl/phase35/opt_exp_lane.v" "rtl/phase35/opt_sm.v" "rtl/phase35/flash_attention_core_pipe.v" "rtl/phase3/flash_attention_top.v" "verification/phase36/units/tb_p36_backend_h.sv"
+
+# === source: sim.log ===
+cd "/mnt/c/fa36pkg/A/runs/extra36/backend_h_V4-H" && vvp "/mnt/c/fa36pkg/A/runs/extra36/backend_h_V4-H/build/sim.vvp" 
+PASS: tb_p36_backend_h checks=90 pushes=29 pops=25 errors=0 fixture=module_level_forced_vpu_corr_boundary corr_inflight_held_zero=1
+COVERAGE empty_to_nonempty=7 depth1_same_swap=1 depth2plus_same_swap=1 long_backpressure=1 full16_pop=2 full16_resume_push=1 rd15_to_0=1 wr15_to_0=1 last_pop=6 group_switch=4 reset_inflight=1 next_rd_head=18 bypass_head=8 head_direct_checks=75
+verification/phase36/units/tb_p36_backend_h.sv:408: $finish called at 1027000 (1ps)
+

@@ -1,0 +1,41 @@
+{
+  "note": "Hardware RTL/TB/constraint hashes frozen before Vivado synthesis; k_mid_pre.v updated once in the single permitted targeted timing-repair round (pipeline after frame-buffer read and encoder stages) after round-0 route failed setup WNS -5.457 ns. Reused 4B formal RTL hashes unchanged.",
+  "reused_from_4b": [
+    "rtl/fp8.v",
+    "rtl/tile.v"
+  ],
+  "new_in_4c": [
+    "rtl/k_mid_pre.v",
+    "rtl/k_direct4.v",
+    "rtl/synth4c_tops.v",
+    "tb/tb_k_mid_stream.v",
+    "tb/tb_k_mid_ctrl.v",
+    "tb/tb_k_mid_to_tile4.v",
+    "tb/tb_k_direct_stream.v"
+  ],
+  "hashes": {
+    "rtl/k_mid_pre.v": "a387991275083c92741413e3e7d9646c2303f3cce05fda23a3dd0788017db7f3",
+    "rtl/k_direct4.v": "8000d0c48a00611cf1c8c5a4f95f6e0227a3f8d19ed7f64392fd84c5bc116f96",
+    "rtl/synth4c_tops.v": "f40c0108c4665916bd66b9b403914ecc6fd7da8477dbdcbf72bfe7b509050724",
+    "rtl/fp8.v": "d8f5c31cc32b25b378bddf04795cb7c9dace7ad2dd00153d86c4305385b50c22",
+    "rtl/tile.v": "cbd853e0fd1568bee051c75fb45b9e3241ae81ad15ce5f642a28d38131b88b19",
+    "tb/tb_k_mid_stream.v": "0929d70eb69154756bfe7c8544250acc397f4b8036f1fe4b1c70293ba5753c3d",
+    "tb/tb_k_mid_ctrl.v": "b9f3342c72441e4cbe2407335379fa13d69c03c98be000e3ad3645715e793f4f",
+    "tb/tb_k_mid_to_tile4.v": "fbc9fb38378fce13b3401acc4362d9847c65e23b41174ca886cb8ce7935726c4",
+    "tb/tb_k_direct_stream.v": "00961b7f16bb62475fb1655667896e362b7587d0faf989ed14c45e756861f49b",
+    "constraints/phase4c_ooc.xdc": "155730a9ad36303a8c26134a0c196c2598573d493ea03c2c1aa2870af56ec1e8"
+  },
+  "simulation_tool": "Icarus Verilog 12.0 (WSL Ubuntu); XSim 2018.1",
+  "software_freeze_sha256": "581918256f9340b7337ceaba6f861628018ba8622b22b06cd94e41c48548dd18",
+  "repair_round1": {
+    "reason": "round0 route timing WNS -5.457 ns, TNS -185.139 ns, 148 setup failing endpoints; critical path rd_idx_reg -> distributed RAM read -> 18-bit subtract/abs -> E4M3FN encoder -> out_word_reg (15.432 ns, 22 levels)",
+    "change": "rtl/k_mid_pre.v only: added post-read register stage, abs/sign register stage, normalization+RNE decision register stage, final add/pack output register; same frame interface, same codes, latency and frame period increased (measured in runs/icarus/summary_icarus.json)",
+    "round0_rtl_sha256": "f5ac78ce0b49c38e2a385116c1e5693e6443155049f72494baa0b067fcadc8e4",
+    "round0_archive": "runs/vivado/repair_round0/k_mid_pre_timing_fail/",
+    "unchanged_4b_rtl": {
+      "rtl/fp8.v": "d8f5c31cc32b25b378bddf04795cb7c9dace7ad2dd00153d86c4305385b50c22",
+      "rtl/tile.v": "cbd853e0fd1568bee051c75fb45b9e3241ae81ad15ce5f642a28d38131b88b19"
+    },
+    "round0_failed": true
+  }
+}

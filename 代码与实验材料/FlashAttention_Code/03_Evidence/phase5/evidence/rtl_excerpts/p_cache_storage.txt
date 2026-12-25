@@ -1,0 +1,30 @@
+# Phase 5 compact excerpt; source_project_relative_path=phase36/rtl/phase2/p_cache.v
+# source_sha256=0c1d04ec7115d38c178005011f4e5de4b43a87ff8cdb6795a2268575da0e86a7; extracted_ranges=[(64, 90)]; original file unchanged
+# --- phase36/rtl/phase2/p_cache.v:64-90 ---
+64:                      C_RD_NOT_READING = 5'd9,
+65:                      C_RD_TAG = 5'd10;
+66: 
+67:     reg [1:0]  state_r;
+68:     reg [1:0]  tag_r;
+69:     reg [7:0]  row_valid_r;
+70:     reg [15:0] p_mem [0:63];
+71:     reg [7:0]  wr_count;
+72:     reg [7:0]  fill_count;
+73:     reg [15:0] use_count;
+74:     reg [15:0] rel_count;
+75:     reg [15:0] rd_count;
+76: 
+77:     assign fill_start_ready = (state_r == PS_IDLE);
+78:     assign wr_ready = (state_r == PS_FILL) && !row_valid_r[wr_row];
+79:     assign use_ready = (state_r == PS_READY) && (tag_r == use_tag);
+80:     assign rel_ready = (state_r == PS_READING) && (tag_r == rel_tag);
+81:     assign rd_ok = (state_r == PS_READING) && (tag_r == rd_tag);
+82: 
+83:     integer r;
+84:     reg [127:0] rd_data_c;
+85:     always @* begin
+86:         rd_data_c = 128'd0;
+87:         for (r = 0; r < 8; r = r + 1)
+88:             rd_data_c[r*16 +: 16] = p_mem[r*8 + {rd_col[2:0]}];
+89:     end
+90:     assign rd_data = (rd_req && rd_ok) ? rd_data_c : 128'd0;

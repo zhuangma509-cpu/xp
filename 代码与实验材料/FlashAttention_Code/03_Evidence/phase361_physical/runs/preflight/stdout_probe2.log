@@ -1,0 +1,61 @@
+
+****** Vivado v2018.1 (64-bit)
+  **** SW Build 2188600 on Wed Apr  4 18:40:38 MDT 2018
+  **** IP Build 2185939 on Wed Apr  4 20:55:05 MDT 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source C:/fa361/qa361/checkpoint_probe2.tcl
+# set_param general.maxThreads 4
+# open_checkpoint C:/fa361/input/V4-RH_lut_10ns/route.dcp
+Command: open_checkpoint C:/fa361/input/V4-RH_lut_10ns/route.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.052 . Memory (MB): peak = 240.957 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 2489 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 1 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2018.1
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+Reading XDEF placement.
+Reading placer database...
+Reading XDEF routing.
+Read XDEF File: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1309.012 ; gain = 26.832
+Restored from archive | CPU: 5.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1309.012 ; gain = 26.832
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 66 instances were transformed.
+  RAM32M => RAM32M (RAMD32, RAMD32, RAMD32, RAMD32, RAMD32, RAMD32, RAMS32, RAMS32): 66 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2018.1 (64-bit) build 2188600
+open_checkpoint: Time (s): cpu = 00:00:41 ; elapsed = 00:00:50 . Memory (MB): peak = 1309.012 ; gain = 1076.496
+# proc prop_safe {p} { if {[catch {set v [get_property $p [get_ports clk]]} e]} {return "ERR:$e"} else {return $v} }
+# puts "P361_PROBE before_hd=[prop_safe HD.CLK_SRC]"
+P361_PROBE before_hd=
+# puts "P361_PROBE port_props=[list_property [get_ports clk]]"
+P361_PROBE port_props=BOARD_PART_PIN BUFFER_TYPE BUS_DIRECTION BUS_NAME BUS_START BUS_STOP BUS_WIDTH CLASS CLOCK_BUFFER_TYPE DIFF_PAIR_PORT DIFF_PAIR_TYPE DIFF_TERM DIRECTION DIRECT_ENABLE DIRECT_RESET ESSENTIAL_CLASSIFICATION_VALUE EXTRACT_ENABLE EXTRACT_RESET HD.ASSIGNED_PPLOCS HD.CLK_SRC HD.PARTPIN_LOCS HD.PARTPIN_RANGE HD.PARTPIN_TIEOFF HD.TANDEM HOLD_SLACK IBUF_LOW_PWR INTERFACE IN_TERM IOB IOBANK IOSTANDARD IO_BUFFER_TYPE IS_GT_TERM IS_LOC_FIXED IS_REUSED KEEP_PRSHELL_DISCONNECT LOAD LOC LOGIC_VALUE NAME OFFCHIP_TERM OUT_TERM PACKAGE_PIN PIO_DIRECTION PULLTYPE SETUP_SLACK UNAVAILABLE_DURING_CALIBRATION UNCONNECTED USE_INTERNAL_VREF VCCAUX_IO X_IFC_LOGICAL_NAME
+# puts "P361_PROBE period=[get_property PERIOD [get_clocks clk]]"
+P361_PROBE period=10.000
+# puts "P361_PROBE max_inputs=[llength [get_ports -filter {DIRECTION == IN && NAME != clk}]] outputs=[llength [all_outputs]]"
+P361_PROBE max_inputs=174 outputs=227
+# if {[get_property HD.CLK_SRC [get_ports clk]] eq ""} {
+#     set_property HD.CLK_SRC BUFGCTRL_X0Y16 [get_ports clk]
+#     puts "P361_PROBE restored_hd=[get_property HD.CLK_SRC [get_ports clk]]"
+# }
+INFO: [Vivado 12-4761] HD.CLK_SRC property is set on port clk. The net connecting to the port drives either clock PIN or hierarchical black box. Use the create_clock constraint to create a clock on this port prior to setting HD.CLK_SRC. 
+P361_PROBE restored_hd=BUFGCTRL_X0Y16
+# puts "P361_PROBE after_hd=[get_property HD.CLK_SRC [get_ports clk]]"
+P361_PROBE after_hd=BUFGCTRL_X0Y16
+# report_timing_summary -delay_type min_max -max_paths 5 -report_unconstrained -file C:/fa361/work/preflight/timing_probe.rpt
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 4 CPUs
+report_timing_summary: Time (s): cpu = 00:00:26 ; elapsed = 00:00:09 . Memory (MB): peak = 1396.738 ; gain = 87.727
+# check_timing -verbose -file C:/fa361/work/preflight/check_probe.rpt
+# report_clocks -file C:/fa361/work/preflight/clocks_probe.rpt
+# close_design
+# exit 0
+INFO: [Common 17-206] Exiting Vivado at Tue Dec 22 10:20:08 2026...

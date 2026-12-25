@@ -1,0 +1,29 @@
+{
+  "phase": "sequences",
+  "n": 307200,
+  "compile": {
+    "cmd": "cd /mnt/c/fa4b/runs/icarus/enc8/sequences && iverilog -g2012 -o sim_enc8 /mnt/c/fa4b/tb/tb_enc8.v /mnt/c/fa4b/rtl/fp8.v",
+    "rc": 0,
+    "stdout": "",
+    "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000\ufffdhKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000\ufffdN\u0006tM\ufffdn\u007f\f\ufffdFO*g\\\ufffd\ufffdP0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN\ufffdv \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000\ufffdN\u0006t\u00020\n\u0000\n\u0000",
+    "elapsed_s": 0.548
+  },
+  "sim": {
+    "cmd": "cd /mnt/c/fa4b/runs/icarus/enc8/sequences && vvp sim_enc8 +N=307200 +IN=raw.txt +EXP=expected.txt +OUT=actual.txt",
+    "rc": 0,
+    "stdout": "WARNING: /mnt/c/fa4b/tb/tb_enc8.v:40: $readmemh(raw.txt): Not enough words in the file for the requested range [0:399999].\nWARNING: /mnt/c/fa4b/tb/tb_enc8.v:41: $readmemh(expected.txt): Not enough words in the file for the requested range [0:399999].\nPASS enc8 n=307200 checks=307200 outputs=307200 first_valid_edge=1 last_valid_edge=307200 latency=1 errors=0\n/mnt/c/fa4b/tb/tb_enc8.v:92: $finish called at 3072056000 (1ps)\n",
+    "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000\ufffdhKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000\ufffdN\u0006tM\ufffdn\u007f\f\ufffdFO*g\\\ufffd\ufffdP0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN\ufffdv \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000\ufffdN\u0006t\u00020\n\u0000\n\u0000",
+    "elapsed_s": 6.523
+  },
+  "inputs": [
+    "raw.txt",
+    "expected.txt"
+  ],
+  "input_sha256": {
+    "raw.txt": "b32f094ce953cd70edfa2aafd4a65dd44546765634be63838a7822a80304e5dc",
+    "expected.txt": "6dc5fdea3705ec4d8f549c15d811d3ae8a04ad6ce2ea7394020a9065ce56fc06"
+  },
+  "actual_sha256": "55b645f60d7acd517cbaa3314ab47ccf1b5a0da0f08903abe94d9d56a3e6946f",
+  "rtl_sha256": "d8f5c31cc32b25b378bddf04795cb7c9dace7ad2dd00153d86c4305385b50c22",
+  "tb_sha256": "72e81555f0c44161b310d518b98d23f80b8d24aa20d46a4cd44bd5b2997853dd"
+}

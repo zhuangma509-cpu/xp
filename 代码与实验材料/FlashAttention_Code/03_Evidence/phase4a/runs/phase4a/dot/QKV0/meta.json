@@ -1,0 +1,41 @@
+{
+  "version": {
+    "name": "QKV0",
+    "W": 8,
+    "SUM_F": 0,
+    "SHIFT": 16,
+    "frac": 0,
+    "model_config": "QKV0",
+    "wrapper": "tb_dot32_xsim_qkv0"
+  },
+  "cases": 152,
+  "dots_full": 38912,
+  "beats_full": 1245184,
+  "qkv_narrow_bits": 8,
+  "acc_width": 21,
+  "mult_pipeline_stages": 1,
+  "accumulator_stage": 1,
+  "II": 1,
+  "first_latency_edges": 33,
+  "first_latency_periods": 32,
+  "last_beat_to_out_valid_cycles": 1,
+  "expected_formula": "S_raw = (sum_{h=0..31} q_narrow[row,h] * k_narrow[key,h]) << SHIFT",
+  "model_crosscheck_all_cases": true,
+  "model_config": "QKV0",
+  "xsim_cases": [
+    "sample",
+    "max",
+    "edge_k_lsb"
+  ],
+  "build_sha256": {
+    "q_narrow.mem": "c2b22b7dc3dcef4031cdffb88203a2b5b60d75835843453be38ceb2d3c76e994",
+    "k_narrow.mem": "74660f3166d550b0e33701d1d1257d47fab28aab28509f59320ce183820bbc95",
+    "exp_s_raw.mem": "f0408da37f79bc90ad1230d2a6c8856ac751dce64be8009e8041c689d920b80b"
+  },
+  "xsim_build_sha256": {
+    "q_narrow.mem": "9f01e706a9c5aa804d337ae8e1bccdb798224561bbb1dc39616bf5ea509f7292",
+    "k_narrow.mem": "ac8d83ffc77cb37beddab186fb2ede6bcdc3dff7e66b1b212179d4c117e7a530",
+    "exp_s_raw.mem": "9f02aab4ee99ff2ecb07d053a9eba1cb31bba6fc8427d752df8075ec59f04c2d"
+  },
+  "input_sha256": "6bc6a20ac7562db7a7430ab81d9b84a0b1d1112327b4933b6a7f27ee17874c80"
+}

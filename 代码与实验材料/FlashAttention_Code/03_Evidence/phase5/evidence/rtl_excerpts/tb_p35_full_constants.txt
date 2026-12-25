@@ -1,0 +1,26 @@
+# Phase 5 compact excerpt; source_project_relative_path=phase36/verification/phase35/tb_p35_full.sv
+# source_sha256=bdce6e67b042e7346ead71ce796bcc1c2371006e6fe657e49d6dc168d17d9f0d; extracted_ranges=[(15, 27), (100, 108)]; original file unchanged
+# --- phase36/verification/phase35/tb_p35_full.sv:15-27 ---
+15:     parameter STRESS_DEFAULT = 0
+16: );
+17:     localparam integer LANES = 8;
+18:     localparam integer ADDR_W = 11;
+19:     localparam integer DATA_W = 16;
+20:     localparam integer MATRIX_WORDS = 512;
+21:     localparam integer SRAM_WORDS = 2048;
+22:     localparam integer MAX_CYCLES = 100000;
+23:     localparam [ADDR_W-1:0] Q_BASE = 11'd0;
+24:     localparam [ADDR_W-1:0] K_BASE = 11'd512;
+25:     localparam [ADDR_W-1:0] V_BASE = 11'd1024;
+26:     localparam [ADDR_W-1:0] OUT_BASE = 11'd1536;
+27: 
+# --- phase36/verification/phase35/tb_p35_full.sv:100-108 ---
+100:     wire tb_sm_start = dut.sm_in_valid;
+101:     wire tb_sm_ready = dut.sm_in_ready;
+102: `endif
+103: 
+104:     simple_sram_8port #(.DATA_W(DATA_W), .ADDR_W(ADDR_W), .DEPTH(SRAM_WORDS)) external_sram (
+105:         .clk(clk), .wr_mode(bus_wr_mode), .en(bus_en), .addr(bus_addr),
+106:         .wdata(bus_wdata), .rdata(sram_rdata)
+107:     );
+108: 

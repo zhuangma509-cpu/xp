@@ -1,0 +1,30 @@
+{
+  "format": {
+    "id": 2,
+    "name": "input_qkv8_4_rne",
+    "category": "input_uq8_8_full16",
+    "src_i": 8,
+    "src_f": 8,
+    "dst_i": 8,
+    "dst_f": 4,
+    "rne": 1,
+    "sweep": "full"
+  },
+  "nvec": 65536,
+  "vector_desc": "exhaustive 16-bit input 0..65535",
+  "sha256": {
+    "nvec.txt": "a64fd7d7336b2fed537d717124d71b3eecb3b9b585cae2054e94d2705e634255",
+    "x.mem": "f35d925aef1aba29432cb2deba3a6d5ef003616d108468129e2264fb032fecc4",
+    "exp_narrow.mem": "b45cb53d1cfd85f846b042dc6dbb4099bfe20a5ff1d07656be5468c5815d54f4",
+    "exp_backfill.mem": "c50c05899c8e0a5c27157575567ba56c2f369249bd731fa3244c61a99c9f884e",
+    "exp_sat.mem": "9ae90977d1cda3213fad55782665f96366ecda86204152faeff27351e5158001"
+  },
+  "independent_vectorized_crosscheck": true,
+  "one_exact_check": null,
+  "max_input_check": {
+    "x": 65535,
+    "narrow": 4095,
+    "backfill": 65520,
+    "sat": 1
+  }
+}

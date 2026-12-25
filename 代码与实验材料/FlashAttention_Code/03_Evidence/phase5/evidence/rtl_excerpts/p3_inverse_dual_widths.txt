@@ -1,0 +1,38 @@
+# Phase 5 compact excerpt; source_project_relative_path=phase36/rtl/phase3/p3_inverse_dual.v
+# source_sha256=619be01e6f847d16b738c2e1c055b559e19e349bdd282ae56e0a69313b98c2ca; extracted_ranges=[(1, 16), (75, 92)]; original file unchanged
+# --- phase36/rtl/phase3/p3_inverse_dual.v:1-16 ---
+1: `timescale 1ns/1ps
+2: // Phase-3 dual inverse controller: even rows 0,2,4,6 on unit A and odd
+3: // rows 1,3,5,7 on unit B.  r_valid is a sticky per-row completion mask for
+4: // the current transaction; r_out[row*21 +: 21] holds floor(2^36 / D[row]).
+5: module p3_inverse_dual (
+6:     input  wire             clk,
+7:     input  wire             rst_n,
+8:     input  wire             start,
+9:     output wire             start_ready,
+10:     input  wire             qb_in,
+11:     input  wire [8*21-1:0]  d_in,
+12:     input  wire             accept_en,
+13:     output wire             busy,
+14:     output reg  [7:0]       r_valid,
+15:     output reg  [8*21-1:0]  r_out,
+16:     output reg              dbg_done_valid,
+# --- phase36/rtl/phase3/p3_inverse_dual.v:75-92 ---
+75:     wire odd_fire  = odd_out_valid && accept_en;
+76: 
+77:     // Next r_valid / r_out including this edge's accepted results.
+78:     reg [7:0] r_valid_next;
+79:     reg [8*21-1:0] r_out_next;
+80:     always @* begin
+81:         r_valid_next = r_valid;
+82:         r_out_next = r_out;
+83:         if (even_fire) begin
+84:             r_valid_next[even_tag_row] = 1'b1;
+85:             r_out_next[even_tag_row*21 +: 21] = even_q;
+86:         end
+87:         if (odd_fire) begin
+88:             r_valid_next[odd_tag_row] = 1'b1;
+89:             r_out_next[odd_tag_row*21 +: 21] = odd_q;
+90:         end
+91:     end
+92: 

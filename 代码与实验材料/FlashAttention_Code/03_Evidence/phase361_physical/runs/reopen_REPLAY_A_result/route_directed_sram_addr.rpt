@@ -1,0 +1,572 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2018.1 (win64) Build 2188600 Wed Apr  4 18:40:38 MDT 2018
+| Date         : Tue Dec 22 10:56:08 2026
+| Host         : LAPTOP-VB5LG4O6 running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type max -to [get_ports -quiet sram_addr*] -max_paths 10 -sort_by slack -input_pins -file route_directed_sram_addr.rpt
+| Design       : flash_attention_top
+| Device       : 7a35t-cpg236
+| Speed File   : -1  PRODUCTION 1.21 2018-02-08
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.615ns  (required time - arrival time)
+  Source:                 u_core/u_backend/head_reg[131]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            sram_addr[38]
+                            (output port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Max at Slow Process Corner
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        5.625ns  (logic 1.645ns (29.245%)  route 3.980ns (70.755%))
+  Logic Levels:           4  (CARRY4=1 LUT2=2 LUT6=1)
+  Output Delay:           2.000ns
+  Clock Path Skew:        -1.725ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 10.000 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.725ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.725     1.725    u_core/u_backend/clk
+    SLICE_X12Y120        FDRE                                         r  u_core/u_backend/head_reg[131]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X12Y120        FDRE (Prop_fdre_C_Q)         0.518     2.243 r  u_core/u_backend/head_reg[131]/Q
+                         net (fo=201, routed)         0.724     2.967    u_core/backend_out_f[0]
+    SLICE_X12Y115                                                     r  u_core/sram_addr[87]_INST_0_i_7/I1
+    SLICE_X12Y115        LUT2 (Prop_lut2_I1_O)        0.124     3.091 r  u_core/sram_addr[87]_INST_0_i_7/O
+                         net (fo=1, routed)           0.000     3.091    u_core/sram_addr[87]_INST_0_i_7_n_0
+    SLICE_X12Y115                                                     r  u_core/sram_addr[87]_INST_0_i_2/S[1]
+    SLICE_X12Y115        CARRY4 (Prop_carry4_S[1]_O[2])
+                                                      0.578     3.669 f  u_core/sram_addr[87]_INST_0_i_2/O[2]
+                         net (fo=18, routed)          1.044     4.713    u_core/g_waddr[0].lane_sum__0[4]
+    SLICE_X8Y104                                                      f  u_core/sram_addr[82]_INST_0_i_1/I1
+    SLICE_X8Y104         LUT2 (Prop_lut2_I1_O)        0.301     5.014 r  u_core/sram_addr[82]_INST_0_i_1/O
+                         net (fo=6, routed)           1.239     6.253    u_core/sram_addr[82]_INST_0_i_1_n_0
+    SLICE_X9Y86                                                       r  u_core/sram_addr[38]_INST_0/I5
+    SLICE_X9Y86          LUT6 (Prop_lut6_I5_O)        0.124     6.377 r  u_core/sram_addr[38]_INST_0/O
+                         net (fo=0)                   0.973     7.350    sram_addr[38]
+                                                                      r  sram_addr[38] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                         clock pessimism              0.000    10.000    
+                         clock uncertainty           -0.035     9.965    
+                         output delay                -2.000     7.965    
+  -------------------------------------------------------------------
+                         required time                          7.965    
+                         arrival time                          -7.350    
+  -------------------------------------------------------------------
+                         slack                                  0.615    
+
+Slack (MET) :             0.631ns  (required time - arrival time)
+  Source:                 u_core/u_backend/head_reg[131]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            sram_addr[82]
+                            (output port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Max at Slow Process Corner
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        5.608ns  (logic 1.645ns (29.332%)  route 3.963ns (70.668%))
+  Logic Levels:           4  (CARRY4=1 LUT2=2 LUT6=1)
+  Output Delay:           2.000ns
+  Clock Path Skew:        -1.725ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 10.000 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.725ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.725     1.725    u_core/u_backend/clk
+    SLICE_X12Y120        FDRE                                         r  u_core/u_backend/head_reg[131]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X12Y120        FDRE (Prop_fdre_C_Q)         0.518     2.243 r  u_core/u_backend/head_reg[131]/Q
+                         net (fo=201, routed)         0.724     2.967    u_core/backend_out_f[0]
+    SLICE_X12Y115                                                     r  u_core/sram_addr[87]_INST_0_i_7/I1
+    SLICE_X12Y115        LUT2 (Prop_lut2_I1_O)        0.124     3.091 r  u_core/sram_addr[87]_INST_0_i_7/O
+                         net (fo=1, routed)           0.000     3.091    u_core/sram_addr[87]_INST_0_i_7_n_0
+    SLICE_X12Y115                                                     r  u_core/sram_addr[87]_INST_0_i_2/S[1]
+    SLICE_X12Y115        CARRY4 (Prop_carry4_S[1]_O[2])
+                                                      0.578     3.669 f  u_core/sram_addr[87]_INST_0_i_2/O[2]
+                         net (fo=18, routed)          1.044     4.713    u_core/g_waddr[0].lane_sum__0[4]
+    SLICE_X8Y104                                                      f  u_core/sram_addr[82]_INST_0_i_1/I1
+    SLICE_X8Y104         LUT2 (Prop_lut2_I1_O)        0.301     5.014 r  u_core/sram_addr[82]_INST_0_i_1/O
+                         net (fo=6, routed)           1.222     6.236    u_core/sram_addr[82]_INST_0_i_1_n_0
+    SLICE_X9Y86                                                       r  u_core/sram_addr[82]_INST_0/I3
+    SLICE_X9Y86          LUT6 (Prop_lut6_I3_O)        0.124     6.360 r  u_core/sram_addr[82]_INST_0/O
+                         net (fo=0)                   0.973     7.333    sram_addr[82]
+                                                                      r  sram_addr[82] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                         clock pessimism              0.000    10.000    
+                         clock uncertainty           -0.035     9.965    
+                         output delay                -2.000     7.965    
+  -------------------------------------------------------------------
+                         required time                          7.965    
+                         arrival time                          -7.333    
+  -------------------------------------------------------------------
+                         slack                                  0.631    
+
+Slack (MET) :             0.644ns  (required time - arrival time)
+  Source:                 u_core/out_base_r_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            sram_addr[46]
+                            (output port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Max at Slow Process Corner
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        5.589ns  (logic 1.215ns (21.738%)  route 4.374ns (78.262%))
+  Logic Levels:           2  (CARRY4=1 LUT3=1)
+  Output Delay:           2.000ns
+  Clock Path Skew:        -1.731ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 10.000 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.731ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.731     1.731    u_core/clk
+    SLICE_X12Y115        FDCE                                         r  u_core/out_base_r_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X12Y115        FDCE (Prop_fdce_C_Q)         0.518     2.249 r  u_core/out_base_r_reg[2]/Q
+                         net (fo=13, routed)          0.570     2.819    u_core/out_base_r[2]
+    SLICE_X12Y115                                                     r  u_core/sram_addr[87]_INST_0_i_2/S[0]
+    SLICE_X12Y115        CARRY4 (Prop_carry4_S[0]_O[0])
+                                                      0.376     3.195 f  u_core/sram_addr[87]_INST_0_i_2/O[0]
+                         net (fo=64, routed)          2.831     6.026    u_core/g_waddr[0].lane_sum__0[2]
+    SLICE_X7Y82                                                       f  u_core/sram_addr[46]_INST_0/I1
+    SLICE_X7Y82          LUT3 (Prop_lut3_I1_O)        0.321     6.347 r  u_core/sram_addr[46]_INST_0/O
+                         net (fo=0)                   0.973     7.320    sram_addr[46]
+                                                                      r  sram_addr[46] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                         clock pessimism              0.000    10.000    
+                         clock uncertainty           -0.035     9.965    
+                         output delay                -2.000     7.965    
+  -------------------------------------------------------------------
+                         required time                          7.965    
+                         arrival time                          -7.320    
+  -------------------------------------------------------------------
+                         slack                                  0.644    
+
+Slack (MET) :             0.664ns  (required time - arrival time)
+  Source:                 u_core/u_backend/head_reg[131]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            sram_addr[73]
+                            (output port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Max at Slow Process Corner
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        5.576ns  (logic 1.716ns (30.776%)  route 3.860ns (69.224%))
+  Logic Levels:           4  (CARRY4=1 LUT2=1 LUT4=1 LUT6=1)
+  Output Delay:           2.000ns
+  Clock Path Skew:        -1.725ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 10.000 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.725ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.725     1.725    u_core/u_backend/clk
+    SLICE_X12Y120        FDRE                                         r  u_core/u_backend/head_reg[131]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X12Y120        FDRE (Prop_fdre_C_Q)         0.518     2.243 r  u_core/u_backend/head_reg[131]/Q
+                         net (fo=201, routed)         0.724     2.967    u_core/backend_out_f[0]
+    SLICE_X12Y115                                                     r  u_core/sram_addr[87]_INST_0_i_7/I1
+    SLICE_X12Y115        LUT2 (Prop_lut2_I1_O)        0.124     3.091 r  u_core/sram_addr[87]_INST_0_i_7/O
+                         net (fo=1, routed)           0.000     3.091    u_core/sram_addr[87]_INST_0_i_7_n_0
+    SLICE_X12Y115                                                     r  u_core/sram_addr[87]_INST_0_i_2/S[1]
+    SLICE_X12Y115        CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.643     3.734 f  u_core/sram_addr[87]_INST_0_i_2/O[3]
+                         net (fo=16, routed)          0.924     4.658    u_core/g_waddr[0].lane_sum__0[5]
+    SLICE_X13Y111                                                     f  u_core/sram_addr[84]_INST_0_i_1/I0
+    SLICE_X13Y111        LUT4 (Prop_lut4_I0_O)        0.307     4.965 r  u_core/sram_addr[84]_INST_0_i_1/O
+                         net (fo=6, routed)           1.239     6.204    u_core/sram_addr[84]_INST_0_i_1_n_0
+    SLICE_X10Y86                                                      r  u_core/sram_addr[73]_INST_0/I3
+    SLICE_X10Y86         LUT6 (Prop_lut6_I3_O)        0.124     6.328 r  u_core/sram_addr[73]_INST_0/O
+                         net (fo=0)                   0.973     7.301    sram_addr[73]
+                                                                      r  sram_addr[73] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                         clock pessimism              0.000    10.000    
+                         clock uncertainty           -0.035     9.965    
+                         output delay                -2.000     7.965    
+  -------------------------------------------------------------------
+                         required time                          7.965    
+                         arrival time                          -7.301    
+  -------------------------------------------------------------------
+                         slack                                  0.664    
+
+Slack (MET) :             0.670ns  (required time - arrival time)
+  Source:                 u_core/u_backend/head_reg[131]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            sram_addr[18]
+                            (output port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Max at Slow Process Corner
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        5.570ns  (logic 1.716ns (30.809%)  route 3.854ns (69.191%))
+  Logic Levels:           4  (CARRY4=1 LUT2=1 LUT4=1 LUT6=1)
+  Output Delay:           2.000ns
+  Clock Path Skew:        -1.725ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 10.000 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.725ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.725     1.725    u_core/u_backend/clk
+    SLICE_X12Y120        FDRE                                         r  u_core/u_backend/head_reg[131]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X12Y120        FDRE (Prop_fdre_C_Q)         0.518     2.243 r  u_core/u_backend/head_reg[131]/Q
+                         net (fo=201, routed)         0.724     2.967    u_core/backend_out_f[0]
+    SLICE_X12Y115                                                     r  u_core/sram_addr[87]_INST_0_i_7/I1
+    SLICE_X12Y115        LUT2 (Prop_lut2_I1_O)        0.124     3.091 r  u_core/sram_addr[87]_INST_0_i_7/O
+                         net (fo=1, routed)           0.000     3.091    u_core/sram_addr[87]_INST_0_i_7_n_0
+    SLICE_X12Y115                                                     r  u_core/sram_addr[87]_INST_0_i_2/S[1]
+    SLICE_X12Y115        CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.643     3.734 f  u_core/sram_addr[87]_INST_0_i_2/O[3]
+                         net (fo=16, routed)          0.924     4.658    u_core/g_waddr[0].lane_sum__0[5]
+    SLICE_X13Y111                                                     f  u_core/sram_addr[84]_INST_0_i_1/I0
+    SLICE_X13Y111        LUT4 (Prop_lut4_I0_O)        0.307     4.965 r  u_core/sram_addr[84]_INST_0_i_1/O
+                         net (fo=6, routed)           1.233     6.198    u_core/sram_addr[84]_INST_0_i_1_n_0
+    SLICE_X10Y86                                                      r  u_core/sram_addr[18]_INST_0/I3
+    SLICE_X10Y86         LUT6 (Prop_lut6_I3_O)        0.124     6.322 r  u_core/sram_addr[18]_INST_0/O
+                         net (fo=0)                   0.973     7.295    sram_addr[18]
+                                                                      r  sram_addr[18] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                         clock pessimism              0.000    10.000    
+                         clock uncertainty           -0.035     9.965    
+                         output delay                -2.000     7.965    
+  -------------------------------------------------------------------
+                         required time                          7.965    
+                         arrival time                          -7.295    
+  -------------------------------------------------------------------
+                         slack                                  0.670    
+
+Slack (MET) :             0.670ns  (required time - arrival time)
+  Source:                 u_core/out_base_r_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            sram_addr[2]
+                            (output port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Max at Slow Process Corner
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        5.563ns  (logic 1.189ns (21.373%)  route 4.374ns (78.627%))
+  Logic Levels:           2  (CARRY4=1 LUT3=1)
+  Output Delay:           2.000ns
+  Clock Path Skew:        -1.731ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 10.000 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.731ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.731     1.731    u_core/clk
+    SLICE_X12Y115        FDCE                                         r  u_core/out_base_r_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X12Y115        FDCE (Prop_fdce_C_Q)         0.518     2.249 r  u_core/out_base_r_reg[2]/Q
+                         net (fo=13, routed)          0.570     2.819    u_core/out_base_r[2]
+    SLICE_X12Y115                                                     r  u_core/sram_addr[87]_INST_0_i_2/S[0]
+    SLICE_X12Y115        CARRY4 (Prop_carry4_S[0]_O[0])
+                                                      0.376     3.195 r  u_core/sram_addr[87]_INST_0_i_2/O[0]
+                         net (fo=64, routed)          2.831     6.026    u_core/g_waddr[0].lane_sum__0[2]
+    SLICE_X7Y82                                                       r  u_core/sram_addr[2]_INST_0/I1
+    SLICE_X7Y82          LUT3 (Prop_lut3_I1_O)        0.295     6.321 r  u_core/sram_addr[2]_INST_0/O
+                         net (fo=0)                   0.973     7.294    sram_addr[2]
+                                                                      r  sram_addr[2] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                         clock pessimism              0.000    10.000    
+                         clock uncertainty           -0.035     9.965    
+                         output delay                -2.000     7.965    
+  -------------------------------------------------------------------
+                         required time                          7.965    
+                         arrival time                          -7.294    
+  -------------------------------------------------------------------
+                         slack                                  0.670    
+
+Slack (MET) :             0.674ns  (required time - arrival time)
+  Source:                 u_core/u_backend/head_reg[131]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            sram_addr[62]
+                            (output port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Max at Slow Process Corner
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        5.566ns  (logic 1.716ns (30.831%)  route 3.850ns (69.169%))
+  Logic Levels:           4  (CARRY4=1 LUT2=1 LUT4=1 LUT6=1)
+  Output Delay:           2.000ns
+  Clock Path Skew:        -1.725ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 10.000 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.725ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.725     1.725    u_core/u_backend/clk
+    SLICE_X12Y120        FDRE                                         r  u_core/u_backend/head_reg[131]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X12Y120        FDRE (Prop_fdre_C_Q)         0.518     2.243 r  u_core/u_backend/head_reg[131]/Q
+                         net (fo=201, routed)         0.724     2.967    u_core/backend_out_f[0]
+    SLICE_X12Y115                                                     r  u_core/sram_addr[87]_INST_0_i_7/I1
+    SLICE_X12Y115        LUT2 (Prop_lut2_I1_O)        0.124     3.091 r  u_core/sram_addr[87]_INST_0_i_7/O
+                         net (fo=1, routed)           0.000     3.091    u_core/sram_addr[87]_INST_0_i_7_n_0
+    SLICE_X12Y115                                                     r  u_core/sram_addr[87]_INST_0_i_2/S[1]
+    SLICE_X12Y115        CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.643     3.734 f  u_core/sram_addr[87]_INST_0_i_2/O[3]
+                         net (fo=16, routed)          0.924     4.658    u_core/g_waddr[0].lane_sum__0[5]
+    SLICE_X13Y111                                                     f  u_core/sram_addr[84]_INST_0_i_1/I0
+    SLICE_X13Y111        LUT4 (Prop_lut4_I0_O)        0.307     4.965 r  u_core/sram_addr[84]_INST_0_i_1/O
+                         net (fo=6, routed)           1.229     6.194    u_core/sram_addr[84]_INST_0_i_1_n_0
+    SLICE_X10Y86                                                      r  u_core/sram_addr[62]_INST_0/I3
+    SLICE_X10Y86         LUT6 (Prop_lut6_I3_O)        0.124     6.318 r  u_core/sram_addr[62]_INST_0/O
+                         net (fo=0)                   0.973     7.291    sram_addr[62]
+                                                                      r  sram_addr[62] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                         clock pessimism              0.000    10.000    
+                         clock uncertainty           -0.035     9.965    
+                         output delay                -2.000     7.965    
+  -------------------------------------------------------------------
+                         required time                          7.965    
+                         arrival time                          -7.291    
+  -------------------------------------------------------------------
+                         slack                                  0.674    
+
+Slack (MET) :             0.695ns  (required time - arrival time)
+  Source:                 u_core/u_backend/head_reg[131]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            sram_addr[29]
+                            (output port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Max at Slow Process Corner
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        5.544ns  (logic 1.716ns (30.950%)  route 3.828ns (69.050%))
+  Logic Levels:           4  (CARRY4=1 LUT2=1 LUT4=1 LUT6=1)
+  Output Delay:           2.000ns
+  Clock Path Skew:        -1.725ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 10.000 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.725ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.725     1.725    u_core/u_backend/clk
+    SLICE_X12Y120        FDRE                                         r  u_core/u_backend/head_reg[131]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X12Y120        FDRE (Prop_fdre_C_Q)         0.518     2.243 r  u_core/u_backend/head_reg[131]/Q
+                         net (fo=201, routed)         0.724     2.967    u_core/backend_out_f[0]
+    SLICE_X12Y115                                                     r  u_core/sram_addr[87]_INST_0_i_7/I1
+    SLICE_X12Y115        LUT2 (Prop_lut2_I1_O)        0.124     3.091 r  u_core/sram_addr[87]_INST_0_i_7/O
+                         net (fo=1, routed)           0.000     3.091    u_core/sram_addr[87]_INST_0_i_7_n_0
+    SLICE_X12Y115                                                     r  u_core/sram_addr[87]_INST_0_i_2/S[1]
+    SLICE_X12Y115        CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.643     3.734 f  u_core/sram_addr[87]_INST_0_i_2/O[3]
+                         net (fo=16, routed)          0.924     4.658    u_core/g_waddr[0].lane_sum__0[5]
+    SLICE_X13Y111                                                     f  u_core/sram_addr[84]_INST_0_i_1/I0
+    SLICE_X13Y111        LUT4 (Prop_lut4_I0_O)        0.307     4.965 r  u_core/sram_addr[84]_INST_0_i_1/O
+                         net (fo=6, routed)           1.208     6.172    u_core/sram_addr[84]_INST_0_i_1_n_0
+    SLICE_X10Y87                                                      r  u_core/sram_addr[29]_INST_0/I3
+    SLICE_X10Y87         LUT6 (Prop_lut6_I3_O)        0.124     6.296 r  u_core/sram_addr[29]_INST_0/O
+                         net (fo=0)                   0.973     7.269    sram_addr[29]
+                                                                      r  sram_addr[29] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                         clock pessimism              0.000    10.000    
+                         clock uncertainty           -0.035     9.965    
+                         output delay                -2.000     7.965    
+  -------------------------------------------------------------------
+                         required time                          7.965    
+                         arrival time                          -7.269    
+  -------------------------------------------------------------------
+                         slack                                  0.695    
+
+Slack (MET) :             0.708ns  (required time - arrival time)
+  Source:                 u_core/u_backend/head_reg[128]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            sram_addr[74]
+                            (output port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Max at Slow Process Corner
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        5.532ns  (logic 1.886ns (34.092%)  route 3.646ns (65.908%))
+  Logic Levels:           5  (CARRY4=2 LUT2=1 LUT5=1 LUT6=1)
+  Output Delay:           2.000ns
+  Clock Path Skew:        -1.725ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 10.000 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.725ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.725     1.725    u_core/u_backend/clk
+    SLICE_X12Y120        FDRE                                         r  u_core/u_backend/head_reg[128]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X12Y120        FDRE (Prop_fdre_C_Q)         0.518     2.243 r  u_core/u_backend/head_reg[128]/Q
+                         net (fo=129, routed)         0.931     3.174    u_core/backend_out_row[0]
+    SLICE_X12Y115                                                     r  u_core/sram_addr[87]_INST_0_i_5/I1
+    SLICE_X12Y115        LUT2 (Prop_lut2_I1_O)        0.124     3.298 r  u_core/sram_addr[87]_INST_0_i_5/O
+                         net (fo=1, routed)           0.000     3.298    u_core/sram_addr[87]_INST_0_i_5_n_0
+    SLICE_X12Y115                                                     r  u_core/sram_addr[87]_INST_0_i_2/S[3]
+    SLICE_X12Y115        CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.376     3.674 r  u_core/sram_addr[87]_INST_0_i_2/CO[3]
+                         net (fo=1, routed)           0.000     3.674    u_core/sram_addr[87]_INST_0_i_2_n_0
+    SLICE_X12Y116                                                     r  u_core/sram_addr[86]_INST_0_i_2/CI
+    SLICE_X12Y116        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219     3.893 f  u_core/sram_addr[86]_INST_0_i_2/O[0]
+                         net (fo=15, routed)          1.235     5.128    u_core/g_waddr[0].lane_sum__0[6]
+    SLICE_X9Y110                                                      f  u_core/sram_addr[85]_INST_0_i_1/I0
+    SLICE_X9Y110         LUT5 (Prop_lut5_I0_O)        0.323     5.451 r  u_core/sram_addr[85]_INST_0_i_1/O
+                         net (fo=7, routed)           0.508     5.958    u_core/sram_addr[85]_INST_0_i_1_n_0
+    SLICE_X8Y110                                                      r  u_core/sram_addr[74]_INST_0/I3
+    SLICE_X8Y110         LUT6 (Prop_lut6_I3_O)        0.326     6.284 r  u_core/sram_addr[74]_INST_0/O
+                         net (fo=0)                   0.973     7.257    sram_addr[74]
+                                                                      r  sram_addr[74] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                         clock pessimism              0.000    10.000    
+                         clock uncertainty           -0.035     9.965    
+                         output delay                -2.000     7.965    
+  -------------------------------------------------------------------
+                         required time                          7.965    
+                         arrival time                          -7.257    
+  -------------------------------------------------------------------
+                         slack                                  0.708    
+
+Slack (MET) :             0.719ns  (required time - arrival time)
+  Source:                 u_core/u_backend/head_reg[128]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            sram_addr[19]
+                            (output port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Max at Slow Process Corner
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        5.521ns  (logic 1.886ns (34.160%)  route 3.635ns (65.840%))
+  Logic Levels:           5  (CARRY4=2 LUT2=1 LUT5=1 LUT6=1)
+  Output Delay:           2.000ns
+  Clock Path Skew:        -1.725ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 10.000 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.725ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.725     1.725    u_core/u_backend/clk
+    SLICE_X12Y120        FDRE                                         r  u_core/u_backend/head_reg[128]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X12Y120        FDRE (Prop_fdre_C_Q)         0.518     2.243 r  u_core/u_backend/head_reg[128]/Q
+                         net (fo=129, routed)         0.931     3.174    u_core/backend_out_row[0]
+    SLICE_X12Y115                                                     r  u_core/sram_addr[87]_INST_0_i_5/I1
+    SLICE_X12Y115        LUT2 (Prop_lut2_I1_O)        0.124     3.298 r  u_core/sram_addr[87]_INST_0_i_5/O
+                         net (fo=1, routed)           0.000     3.298    u_core/sram_addr[87]_INST_0_i_5_n_0
+    SLICE_X12Y115                                                     r  u_core/sram_addr[87]_INST_0_i_2/S[3]
+    SLICE_X12Y115        CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.376     3.674 r  u_core/sram_addr[87]_INST_0_i_2/CO[3]
+                         net (fo=1, routed)           0.000     3.674    u_core/sram_addr[87]_INST_0_i_2_n_0
+    SLICE_X12Y116                                                     r  u_core/sram_addr[86]_INST_0_i_2/CI
+    SLICE_X12Y116        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219     3.893 f  u_core/sram_addr[86]_INST_0_i_2/O[0]
+                         net (fo=15, routed)          1.235     5.128    u_core/g_waddr[0].lane_sum__0[6]
+    SLICE_X9Y110                                                      f  u_core/sram_addr[85]_INST_0_i_1/I0
+    SLICE_X9Y110         LUT5 (Prop_lut5_I0_O)        0.323     5.451 r  u_core/sram_addr[85]_INST_0_i_1/O
+                         net (fo=7, routed)           0.497     5.947    u_core/sram_addr[85]_INST_0_i_1_n_0
+    SLICE_X8Y110                                                      r  u_core/sram_addr[19]_INST_0/I3
+    SLICE_X8Y110         LUT6 (Prop_lut6_I3_O)        0.326     6.273 r  u_core/sram_addr[19]_INST_0/O
+                         net (fo=0)                   0.973     7.246    sram_addr[19]
+                                                                      r  sram_addr[19] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                         clock pessimism              0.000    10.000    
+                         clock uncertainty           -0.035     9.965    
+                         output delay                -2.000     7.965    
+  -------------------------------------------------------------------
+                         required time                          7.965    
+                         arrival time                          -7.246    
+  -------------------------------------------------------------------
+                         slack                                  0.719    
+
+
+
+

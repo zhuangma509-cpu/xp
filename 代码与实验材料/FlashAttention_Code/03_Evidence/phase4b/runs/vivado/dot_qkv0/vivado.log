@@ -1,0 +1,843 @@
+#-----------------------------------------------------------
+# Vivado v2018.1 (64-bit)
+# SW Build 2188600 on Wed Apr  4 18:40:38 MDT 2018
+# IP Build 2185939 on Wed Apr  4 20:55:05 MDT 2018
+# Start of session at: Tue Dec 22 19:13:07 2026
+# Process ID: 9552
+# Current directory: C:/fa4b_work/vivado/dot_qkv0
+# Command line: vivado.exe -mode batch -nojournal -log vivado.log -source run.tcl
+# Log file: C:/fa4b_work/vivado/dot_qkv0/vivado.log
+# Journal file: 
+#-----------------------------------------------------------
+source run.tcl
+# set_param general.maxThreads 4
+# if {[file exists stage_status.txt]} { file delete stage_status.txt }
+# if {[file exists stage_failure.txt]} { file delete stage_failure.txt }
+# proc log_event {msg} {
+#     set fh [open stage_status.txt a]
+#     puts $fh $msg
+#     flush $fh
+#     close $fh
+#     puts "P4B_EVENT $msg"
+# }
+# proc opt_report {script} {
+#     if {[catch {uplevel 1 $script} err]} { puts "P4B_OPT_WARN $err" }
+# }
+# proc timing_reports {stage} {
+#     report_timing_summary -delay_type min_max -max_paths 10 -report_unconstrained -file ${stage}_timing.rpt
+#     report_timing -delay_type max -max_paths 15 -sort_by slack -input_pins -file ${stage}_paths_max.rpt
+#     report_timing -delay_type min -max_paths 15 -sort_by slack -input_pins -file ${stage}_paths_min.rpt
+#     opt_report {report_timing -delay_type max -from [all_registers -clock_pins] -to [all_registers -data_pins] -max_paths 15 -sort_by slack -input_pins -file ${stage}_paths_reg2reg.rpt}
+#     opt_report {report_timing -delay_type max -from [get_ports clk] -max_paths 10 -sort_by slack -input_pins -file ${stage}_paths_clk.rpt}
+# }
+# proc snapshot {stage} {
+#     report_utilization -file ${stage}_util.rpt
+#     report_utilization -hierarchical -file ${stage}_util_hier.rpt
+#     check_timing -verbose -file ${stage}_check_timing.rpt
+#     report_clocks -file ${stage}_clocks.rpt
+#     opt_report {report_drc -file ${stage}_drc.rpt}
+# }
+# proc custom_checks {stage} {
+#     set fh [open ${stage}_design_checks.txt w]
+#     puts $fh "stage=$stage top=synth_dot_qkv0 kind=dot32_4a part=xc7a35tcpg236-1 clock_ns=10.000 clk_site=BUFGCTRL_X0Y16 priority=P1"
+#     puts $fh "current_design=[get_property NAME [current_design]]"
+#     set clk [get_clocks -quiet clk]
+#     puts $fh "clk_count=[llength $clk]"
+#     if {[llength $clk] > 0} { puts $fh "clk_period_ns=[get_property PERIOD $clk]" }
+#     if {[catch {puts $fh "hd_clk_src=[get_property HD.CLK_SRC [get_ports clk]]"} err]} { puts $fh "hd_clk_src=UNAVAILABLE error=$err" }
+#     puts $fh "top_ports=[llength [get_ports -quiet *]]"
+#     puts $fh "top_input_bits=[llength [all_inputs]]"
+#     puts $fh "top_output_bits=[llength [all_outputs]]"
+#     puts $fh "seq_cells=[llength [all_registers -cells]]"
+#     set dsp [get_cells -quiet -hier -filter {REF_NAME == DSP48E1}]
+#     puts $fh "dsp_cells=[llength $dsp]"
+#     foreach x $dsp { puts $fh "  dsp=[get_property NAME $x]" }
+#     set lur [get_cells -quiet -hier -filter {REF_NAME =~ LUT*}]
+#     puts $fh "lut_cells=[llength $lur]"
+#     set car [get_cells -quiet -hier -filter {REF_NAME == CARRY4}]
+#     puts $fh "carry4_cells=[llength $car]"
+#     set div [get_cells -quiet -hier -filter {REF_NAME =~ *DIV*}]
+#     set modc [get_cells -quiet -hier -filter {REF_NAME =~ *MOD*}]
+#     set rem [get_cells -quiet -hier -filter {REF_NAME =~ *REM*}]
+#     puts $fh "div_cells=[llength $div]"
+#     puts $fh "mod_cells=[llength $modc]"
+#     puts $fh "rem_cells=[llength $rem]"
+#     foreach pn {a b q k x out_valid invalid row_valid code sum row_sum row_err s_raw} {
+#         set pp [get_ports -quiet "${pn}*"]
+#         puts $fh "port_${pn}_bits=[llength $pp]"
+#     }
+#     foreach pn {a b q k x} {
+#         set pbits [get_ports -quiet "${pn}*"]
+#         if {[llength $pbits] > 0} {
+#             if {[catch {puts $fh "port_${pn}_fanout_cells=[llength [all_fanout -from $pbits -only_cells -flat]]"} err]} { puts $fh "port_${pn}_fanout_cells=UNAVAILABLE error=$err" }
+#             if {[catch {puts $fh "port_${pn}_nets=[llength [get_nets -quiet -of_objects $pbits]]"} err]} { puts $fh "port_${pn}_nets=UNAVAILABLE error=$err" }
+#             if {[catch {puts $fh "port_${pn}_timing_paths=[llength [get_timing_paths -from $pbits -max_paths 1]]"} err]} { puts $fh "port_${pn}_timing_paths=UNAVAILABLE error=$err" }
+#         }
+#     }
+#     set hier [get_cells -quiet -hier -filter {IS_PRIMITIVE == false}]
+#     puts $fh "hier_cells=[llength $hier]"
+#     set n 0
+#     foreach h $hier {
+#         set hn [get_property NAME $h]
+#         puts $fh "  hier=$hn"
+#         incr n
+#         if {$n > 400} { puts $fh "  hier=TRUNCATED"; break }
+#     }
+#     close $fh
+# }
+# proc export_fail {delay fname mname} {
+#     set fh [open $fname w]
+#     puts $fh "endpoint_pin,startpoint_pin,slack_ns,requirement_ns,logic_levels,data_path_delay_ns,path_group"
+#     set n 0
+#     set errmsg ""
+#     if {[catch {
+#         set paths [get_timing_paths -delay_type $delay -slack_lesser_than 0.0 -nworst 1 -max_paths 100000]
+#     } err]} {
+#         set paths [list]
+#         set errmsg $err
+#     }
+#     foreach tp $paths {
+#         set ep ""; catch {set ep [get_property ENDPOINT_PIN $tp]}
+#         set sp ""; catch {set sp [get_property STARTPOINT_PIN $tp]}
+#         set sl 0.0; catch {set sl [get_property SLACK $tp]}
+#         set req ""; catch {set req [get_property REQUIREMENT $tp]}
+#         set ll ""; catch {set ll [get_property LOGIC_LEVELS $tp]}
+#         set dly ""; catch {set dly [get_property DATAPATH_DELAY $tp]}
+#         set pg ""; catch {set pg [get_property PATH_GROUP $tp]}
+#         puts $fh [join [list $ep $sp [format "%.6f" $sl] $req $ll $dly $pg] ","]
+#         incr n
+#     }
+#     close $fh
+#     set mf [open $mname w]
+#     puts $mf "delay_type=$delay"
+#     puts $mf "fail_endpoint_rows=$n"
+#     puts $mf "export_error=$errmsg"
+#     close $mf
+#     puts "P4B_FAIL_ENDPOINT_EXPORT delay=$delay rows=$n error=$errmsg"
+# }
+# set failed 0
+# puts "P4B_RUN_REQUEST id=dot_qkv0 top=synth_dot_qkv0 kind=dot32_4a part=xc7a35tcpg236-1 mode=out_of_context period=10.000 clk_site=BUFGCTRL_X0Y16 place_route=true"
+P4B_RUN_REQUEST id=dot_qkv0 top=synth_dot_qkv0 kind=dot32_4a part=xc7a35tcpg236-1 mode=out_of_context period=10.000 clk_site=BUFGCTRL_X0Y16 place_route=true
+# if {[catch {
+#     log_event "BEGIN synth"
+#     read_verilog -sv [list {src/rtl/dot32_4a.v} {src/rtl/synth4b_tops.v}]
+#     read_xdc design.xdc
+#     puts "P4B_XDC_READ design.xdc"
+#     synth_design -top synth_dot_qkv0 -part xc7a35tcpg236-1 -mode out_of_context -flatten_hierarchy none
+#     set_property HD.CLK_SRC BUFGCTRL_X0Y16 [get_ports clk]
+#     puts "P4B_HD_CLK_SRC=[get_property HD.CLK_SRC [get_ports clk]]"
+#     custom_checks synth
+#     snapshot synth
+#     timing_reports synth
+#     log_event "OK synth"
+# } err] == 1} {
+#     set fh [open stage_failure.txt w]; puts $fh "STAGE=synth"; puts $fh "ERROR=$err"; puts $fh "ERRORINFO_BEGIN"; puts $fh $::errorInfo; puts $fh "ERRORINFO_END"; close $fh
+#     log_event "FAIL synth"
+#     set failed 1
+# } else {
+# 
+#     log_event "BEGIN opt"
+#     opt_design -directive Default
+#     snapshot synth
+#     log_event "OK opt"
+#     log_event "BEGIN place"
+#     place_design -directive Default
+#     report_design_analysis -congestion -file place_congestion.rpt
+#     log_event "OK place"
+#     log_event "BEGIN route"
+#     route_design -directive Default
+#     report_route_status -file route_status.rpt
+#     timing_reports route
+#     report_design_analysis -congestion -file route_congestion.rpt
+#     snapshot route
+#     export_fail max route_fail_endpoints.csv route_fail_endpoint_meta.txt
+#     export_fail min route_hold_fail_endpoints.csv route_hold_fail_endpoint_meta.txt
+#     custom_checks route
+#     log_event "OK route"
+# 
+# }
+P4B_EVENT BEGIN synth
+P4B_XDC_READ design.xdc
+Command: synth_design -top synth_dot_qkv0 -part xc7a35tcpg236-1 -mode out_of_context -flatten_hierarchy none
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: Launching helper process for spawning children vivado processes
+INFO: Helper process launched with PID 2508 
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:12 ; elapsed = 00:00:19 . Memory (MB): peak = 408.988 ; gain = 96.770
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'synth_dot_qkv0' [C:/fa4b_work/vivado/dot_qkv0/src/rtl/synth4b_tops.v:109]
+INFO: [Synth 8-6157] synthesizing module 'dot32_4a' [C:/fa4b_work/vivado/dot_qkv0/src/rtl/dot32_4a.v:17]
+	Parameter W bound to: 8 - type: integer 
+	Parameter SUM_F bound to: 0 - type: integer 
+	Parameter SHIFT bound to: 16 - type: integer 
+	Parameter ACC_W bound to: 21 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'dot32_4a' (1#1) [C:/fa4b_work/vivado/dot_qkv0/src/rtl/dot32_4a.v:17]
+INFO: [Synth 8-6155] done synthesizing module 'synth_dot_qkv0' (2#1) [C:/fa4b_work/vivado/dot_qkv0/src/rtl/synth4b_tops.v:109]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:13 ; elapsed = 00:00:21 . Memory (MB): peak = 463.762 ; gain = 151.543
+---------------------------------------------------------------------------------
+
+Report Check Netlist: 
++------+------------------+-------+---------+-------+------------------+
+|      |Item              |Errors |Warnings |Status |Description       |
++------+------------------+-------+---------+-------+------------------+
+|1     |multi_driven_nets |      0|        0|Passed |Multi driven nets |
++------+------------------+-------+---------+-------+------------------+
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:13 ; elapsed = 00:00:22 . Memory (MB): peak = 463.762 ; gain = 151.543
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:13 ; elapsed = 00:00:22 . Memory (MB): peak = 463.762 ; gain = 151.543
+---------------------------------------------------------------------------------
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [C:/fa4b_work/vivado/dot_qkv0/design.xdc]
+Finished Parsing XDC File [C:/fa4b_work/vivado/dot_qkv0/design.xdc]
+Completed Processing XDC Constraints
+
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.032 . Memory (MB): peak = 794.270 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:36 ; elapsed = 00:00:59 . Memory (MB): peak = 794.270 ; gain = 482.051
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a35tcpg236-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:36 ; elapsed = 00:00:59 . Memory (MB): peak = 794.270 ; gain = 482.051
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:36 ; elapsed = 00:00:59 . Memory (MB): peak = 794.270 ; gain = 482.051
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-6014] Unused sequential element prod_r_reg was removed.  [C:/fa4b_work/vivado/dot_qkv0/src/rtl/dot32_4a.v:43]
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:37 ; elapsed = 00:01:00 . Memory (MB): peak = 794.270 ; gain = 482.051
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      5 Bit       Adders := 1     
++---Registers : 
+	               21 Bit    Registers := 2     
+	               16 Bit    Registers := 1     
+	                5 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      5 Bit        Muxes := 1     
+	   2 Input      1 Bit        Muxes := 3     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Hierarchical Component Statistics 
+---------------------------------------------------------------------------------
+Hierarchical RTL Component report 
+Module dot32_4a 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      5 Bit       Adders := 1     
++---Registers : 
+	               21 Bit    Registers := 2     
+	               16 Bit    Registers := 1     
+	                5 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      5 Bit        Muxes := 1     
+	   2 Input      1 Bit        Muxes := 3     
+---------------------------------------------------------------------------------
+Finished RTL Hierarchical Component Statistics
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 90 (col length:60)
+BRAMs: 100 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+Warning: Parallel synthesis criteria is not met 
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:38 ; elapsed = 00:01:02 . Memory (MB): peak = 794.270 ; gain = 482.051
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:54 ; elapsed = 00:01:26 . Memory (MB): peak = 794.270 ; gain = 482.051
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:54 ; elapsed = 00:01:26 . Memory (MB): peak = 794.270 ; gain = 482.051
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:54 ; elapsed = 00:01:27 . Memory (MB): peak = 799.383 ; gain = 487.164
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:56 ; elapsed = 00:01:29 . Memory (MB): peak = 799.383 ; gain = 487.164
+---------------------------------------------------------------------------------
+
+Report Check Netlist: 
++------+------------------+-------+---------+-------+------------------+
+|      |Item              |Errors |Warnings |Status |Description       |
++------+------------------+-------+---------+-------+------------------+
+|1     |multi_driven_nets |      0|        0|Passed |Multi driven nets |
++------+------------------+-------+---------+-------+------------------+
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:56 ; elapsed = 00:01:29 . Memory (MB): peak = 799.383 ; gain = 487.164
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:56 ; elapsed = 00:01:29 . Memory (MB): peak = 799.383 ; gain = 487.164
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |CARRY4 |    22|
+|2     |LUT1   |     2|
+|3     |LUT2   |    61|
+|4     |LUT3   |     7|
+|5     |LUT4   |    22|
+|6     |LUT5   |     5|
+|7     |LUT6   |    37|
+|8     |FDRE   |    66|
++------+-------+------+
+
+Report Instance Areas: 
++------+---------+---------+------+
+|      |Instance |Module   |Cells |
++------+---------+---------+------+
+|1     |top      |         |   222|
+|2     |  u_dut  |dot32_4a |   222|
++------+---------+---------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:56 ; elapsed = 00:01:29 . Memory (MB): peak = 799.383 ; gain = 487.164
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 1 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:31 ; elapsed = 00:01:07 . Memory (MB): peak = 799.383 ; gain = 156.656
+Synthesis Optimization Complete : Time (s): cpu = 00:00:56 ; elapsed = 00:01:29 . Memory (MB): peak = 799.383 ; gain = 487.164
+INFO: [Project 1-571] Translating synthesized netlist
+INFO: [Netlist 29-17] Analyzing 22 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [C:/fa4b_work/vivado/dot_qkv0/design.xdc]
+Finished Parsing XDC File [C:/fa4b_work/vivado/dot_qkv0/design.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+INFO: [Common 17-83] Releasing license: Synthesis
+15 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:58 ; elapsed = 00:01:38 . Memory (MB): peak = 823.887 ; gain = 524.039
+INFO: [Common 17-600] The following parameters have non-default value.
+general.maxThreads
+INFO: [Vivado 12-4761] HD.CLK_SRC property is set on port clk. The net connecting to the port drives either clock PIN or hierarchical black box. Use the create_clock constraint to create a clock on this port prior to setting HD.CLK_SRC. 
+P4B_HD_CLK_SRC=BUFGCTRL_X0Y16
+report_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.049 . Memory (MB): peak = 1229.785 ; gain = 0.035
+report_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.092 . Memory (MB): peak = 1229.785 ; gain = 0.000
+Command: report_drc -file synth_drc.rpt
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'D:/Xilinx/Vivado/2018.1/data/ip'.
+INFO: [DRC 23-27] Running DRC with 4 threads
+INFO: [Coretcl 2-168] The results of DRC are in file C:/fa4b_work/vivado/dot_qkv0/synth_drc.rpt.
+report_drc completed successfully
+report_drc: Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1292.402 ; gain = 62.617
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 15 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 15 -nworst 1 -delay_type min -sort_by slack.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 15 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -max_paths 10 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-72] No paths found.
+P4B_EVENT OK synth
+P4B_EVENT BEGIN opt
+Command: opt_design -directive Default
+INFO: [Vivado_Tcl 4-136] Directive used for opt_design is: Default
+Attempting to get a license for feature 'Implementation' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7a35t'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 4 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:02 . Memory (MB): peak = 1294.586 ; gain = 2.184
+
+Starting Logic Optimization Task
+
+Phase 1 Retarget
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 1 Retarget | Checksum: 1199cdabf
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.096 . Memory (MB): peak = 1294.586 ; gain = 0.000
+INFO: [Opt 31-389] Phase Retarget created 0 cells and removed 0 cells
+
+Phase 2 Constant propagation
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Phase 2 Constant propagation | Checksum: 1607d41c3
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.125 . Memory (MB): peak = 1294.586 ; gain = 0.000
+INFO: [Opt 31-389] Phase Constant propagation created 0 cells and removed 0 cells
+
+Phase 3 Sweep
+Phase 3 Sweep | Checksum: 16f8e44d2
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.149 . Memory (MB): peak = 1294.586 ; gain = 0.000
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 0 cells
+
+Phase 4 BUFG optimization
+Phase 4 BUFG optimization | Checksum: 16f8e44d2
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.160 . Memory (MB): peak = 1294.586 ; gain = 0.000
+INFO: [Opt 31-389] Phase BUFG optimization created 0 cells and removed 0 cells
+
+Phase 5 Shift Register Optimization
+Phase 5 Shift Register Optimization | Checksum: 16f8e44d2
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.174 . Memory (MB): peak = 1294.586 ; gain = 0.000
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+
+Phase 6 Post Processing Netlist
+Phase 6 Post Processing Netlist | Checksum: 16f8e44d2
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.185 . Memory (MB): peak = 1294.586 ; gain = 0.000
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1294.586 ; gain = 0.000
+Ending Logic Optimization Task | Checksum: 16f8e44d2
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.196 . Memory (MB): peak = 1294.586 ; gain = 0.000
+
+Starting Power Optimization Task
+INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
+Ending Power Optimization Task | Checksum: 14a8a07c7
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.041 . Memory (MB): peak = 1294.586 ; gain = 0.000
+INFO: [Common 17-83] Releasing license: Implementation
+43 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+INFO: [Common 17-600] The following parameters have non-default value.
+general.maxThreads
+report_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.074 . Memory (MB): peak = 1294.586 ; gain = 0.000
+report_utilization: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.126 . Memory (MB): peak = 1294.586 ; gain = 0.000
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Command: report_drc -file synth_drc.rpt
+INFO: [DRC 23-27] Running DRC with 4 threads
+INFO: [Coretcl 2-168] The results of DRC are in file C:/fa4b_work/vivado/dot_qkv0/synth_drc.rpt.
+report_drc completed successfully
+P4B_EVENT OK opt
+P4B_EVENT BEGIN place
+Command: place_design -directive Default
+Attempting to get a license for feature 'Implementation' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7a35t'
+INFO: [DRC 23-27] Running DRC with 4 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 4 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+
+Starting Placer Task
+INFO: [Place 46-5] The placer was invoked with the 'Default' directive.
+INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 4 CPUs
+
+Phase 1 Placer Initialization
+
+Phase 1.1 Placer Initialization Netlist Sorting
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1294.586 ; gain = 0.000
+Phase 1.1 Placer Initialization Netlist Sorting | Checksum: fd6c120a
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.032 . Memory (MB): peak = 1294.586 ; gain = 0.000
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1294.586 ; gain = 0.000
+
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: d5de42a1
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1294.586 ; gain = 0.000
+
+Phase 1.3 Build Placer Netlist Model
+Phase 1.3 Build Placer Netlist Model | Checksum: 1b2b96d87
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:02 . Memory (MB): peak = 1294.586 ; gain = 0.000
+
+Phase 1.4 Constrain Clocks/Macros
+Phase 1.4 Constrain Clocks/Macros | Checksum: 1b2b96d87
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:02 . Memory (MB): peak = 1294.586 ; gain = 0.000
+Phase 1 Placer Initialization | Checksum: 1b2b96d87
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:02 . Memory (MB): peak = 1294.586 ; gain = 0.000
+
+Phase 2 Global Placement
+Phase 2 Global Placement | Checksum: 152089f00
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:15 . Memory (MB): peak = 1294.586 ; gain = 0.000
+
+Phase 3 Detail Placement
+
+Phase 3.1 Commit Multi Column Macros
+Phase 3.1 Commit Multi Column Macros | Checksum: 152089f00
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:15 . Memory (MB): peak = 1294.586 ; gain = 0.000
+
+Phase 3.2 Commit Most Macros & LUTRAMs
+Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 1903f0109
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:15 . Memory (MB): peak = 1294.586 ; gain = 0.000
+
+Phase 3.3 Area Swap Optimization
+Phase 3.3 Area Swap Optimization | Checksum: 12f6b3e3c
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:15 . Memory (MB): peak = 1294.586 ; gain = 0.000
+
+Phase 3.4 Pipeline Register Optimization
+Phase 3.4 Pipeline Register Optimization | Checksum: 12f6b3e3c
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:15 . Memory (MB): peak = 1294.586 ; gain = 0.000
+
+Phase 3.5 Small Shape Detail Placement
+Phase 3.5 Small Shape Detail Placement | Checksum: 18d2a6f42
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:15 . Memory (MB): peak = 1294.586 ; gain = 0.000
+
+Phase 3.6 Re-assign LUT pins
+Phase 3.6 Re-assign LUT pins | Checksum: 1478b9be3
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:15 . Memory (MB): peak = 1294.586 ; gain = 0.000
+
+Phase 3.7 Pipeline Register Optimization
+Phase 3.7 Pipeline Register Optimization | Checksum: 1478b9be3
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:16 . Memory (MB): peak = 1294.586 ; gain = 0.000
+Phase 3 Detail Placement | Checksum: 1478b9be3
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:16 . Memory (MB): peak = 1294.586 ; gain = 0.000
+
+Phase 4 Post Placement Optimization and Clean-Up
+
+Phase 4.1 Post Commit Optimization
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+
+Phase 4.1.1 Post Placement Optimization
+Post Placement Optimization Initialization | Checksum: 2197925f1
+
+Phase 4.1.1.1 BUFG Insertion
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 4 CPUs
+INFO: [Place 46-31] BUFG insertion identified 0 candidate nets, 0 success, 0 skipped for placement/routing, 0 skipped for timing, 0 skipped for netlist change reason.
+Phase 4.1.1.1 BUFG Insertion | Checksum: 2197925f1
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:16 . Memory (MB): peak = 1294.586 ; gain = 0.000
+INFO: [Place 30-746] Post Placement Timing Summary WNS=3.370. For the most accurate timing information please run report_timing.
+Phase 4.1.1 Post Placement Optimization | Checksum: 19dd5b456
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:16 . Memory (MB): peak = 1294.586 ; gain = 0.000
+Phase 4.1 Post Commit Optimization | Checksum: 19dd5b456
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:16 . Memory (MB): peak = 1294.586 ; gain = 0.000
+
+Phase 4.2 Post Placement Cleanup
+Phase 4.2 Post Placement Cleanup | Checksum: 19dd5b456
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:16 . Memory (MB): peak = 1294.586 ; gain = 0.000
+
+Phase 4.3 Placer Reporting
+Phase 4.3 Placer Reporting | Checksum: 19dd5b456
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:16 . Memory (MB): peak = 1294.586 ; gain = 0.000
+
+Phase 4.4 Final Placement Cleanup
+Phase 4.4 Final Placement Cleanup | Checksum: cc8d3bcc
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:16 . Memory (MB): peak = 1294.586 ; gain = 0.000
+Phase 4 Post Placement Optimization and Clean-Up | Checksum: cc8d3bcc
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:16 . Memory (MB): peak = 1294.586 ; gain = 0.000
+Ending Placer Task | Checksum: 6d29a0d5
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:16 . Memory (MB): peak = 1294.586 ; gain = 0.000
+INFO: [Common 17-83] Releasing license: Implementation
+63 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+place_design completed successfully
+place_design: Time (s): cpu = 00:00:07 ; elapsed = 00:00:17 . Memory (MB): peak = 1294.586 ; gain = 0.000
+INFO: [Common 17-600] The following parameters have non-default value.
+general.maxThreads
+P4B_EVENT OK place
+P4B_EVENT BEGIN route
+Command: route_design -directive Default
+Attempting to get a license for feature 'Implementation' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7a35t'
+Running DRC as a precondition to command route_design
+INFO: [DRC 23-27] Running DRC with 4 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+
+
+Starting Routing Task
+INFO: [Route 35-270] Using Router directive 'Default'.
+INFO: [Route 35-254] Multithreading enabled for route_design using a maximum of 4 CPUs
+Checksum: PlaceDB: 6373244d ConstDB: 0 ShapeSum: 9b67c88 RouteDB: 0
+
+Phase 1 Build RT Design
+WARNING: [Route 35-198] Port "b[7]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "b[7]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "a[2]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "a[2]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "b[6]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "b[6]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "a[3]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "a[3]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "a[4]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "a[4]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "a[6]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "a[6]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "a[5]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "a[5]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "in_valid" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "in_valid". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "a[0]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "a[0]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "a[1]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "a[1]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "a[7]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "a[7]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "rst_n" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "rst_n". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "b[1]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "b[1]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "b[2]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "b[2]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "b[0]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "b[0]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "b[3]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "b[3]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "b[4]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "b[4]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "b[5]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "b[5]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+Phase 1 Build RT Design | Checksum: e25a1190
+
+Time (s): cpu = 00:00:42 ; elapsed = 00:00:54 . Memory (MB): peak = 1382.117 ; gain = 87.531
+Post Restoration Checksum: NetGraph: ad09db3c NumContArr: 35503654 Constraints: 0 Timing: 0
+
+Phase 2 Router Initialization
+
+Phase 2.1 Create Timer
+Phase 2.1 Create Timer | Checksum: e25a1190
+
+Time (s): cpu = 00:00:42 ; elapsed = 00:00:54 . Memory (MB): peak = 1382.117 ; gain = 87.531
+
+Phase 2.2 Fix Topology Constraints
+Phase 2.2 Fix Topology Constraints | Checksum: e25a1190
+
+Time (s): cpu = 00:00:42 ; elapsed = 00:00:54 . Memory (MB): peak = 1382.117 ; gain = 87.531
+
+Phase 2.3 Pre Route Cleanup
+Phase 2.3 Pre Route Cleanup | Checksum: e25a1190
+
+Time (s): cpu = 00:00:42 ; elapsed = 00:00:54 . Memory (MB): peak = 1382.117 ; gain = 87.531
+ Number of Nodes with overlaps = 0
+
+Phase 2.4 Update Timing
+Phase 2.4 Update Timing | Checksum: 1acb3c675
+
+Time (s): cpu = 00:00:43 ; elapsed = 00:00:55 . Memory (MB): peak = 1382.117 ; gain = 87.531
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=3.410  | TNS=0.000  | WHS=-0.048 | THS=-0.448 |
+
+Phase 2 Router Initialization | Checksum: fb6e0a2d
+
+Time (s): cpu = 00:00:43 ; elapsed = 00:00:55 . Memory (MB): peak = 1382.117 ; gain = 87.531
+
+Phase 3 Initial Routing
+Phase 3 Initial Routing | Checksum: 80291db6
+
+Time (s): cpu = 00:00:43 ; elapsed = 00:00:55 . Memory (MB): peak = 1382.117 ; gain = 87.531
+
+Phase 4 Rip-up And Reroute
+
+Phase 4.1 Global Iteration 0
+ Number of Nodes with overlaps = 8
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=3.287  | TNS=0.000  | WHS=N/A    | THS=N/A    |
+
+Phase 4.1 Global Iteration 0 | Checksum: 1ad9e309c
+
+Time (s): cpu = 00:00:43 ; elapsed = 00:00:55 . Memory (MB): peak = 1382.117 ; gain = 87.531
+Phase 4 Rip-up And Reroute | Checksum: 1ad9e309c
+
+Time (s): cpu = 00:00:43 ; elapsed = 00:00:55 . Memory (MB): peak = 1382.117 ; gain = 87.531
+
+Phase 5 Delay and Skew Optimization
+
+Phase 5.1 Delay CleanUp
+
+Phase 5.1.1 Update Timing
+Phase 5.1.1 Update Timing | Checksum: 1d4217f65
+
+Time (s): cpu = 00:00:43 ; elapsed = 00:00:55 . Memory (MB): peak = 1382.117 ; gain = 87.531
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=3.287  | TNS=0.000  | WHS=N/A    | THS=N/A    |
+
+Phase 5.1 Delay CleanUp | Checksum: 1d4217f65
+
+Time (s): cpu = 00:00:43 ; elapsed = 00:00:55 . Memory (MB): peak = 1382.117 ; gain = 87.531
+
+Phase 5.2 Clock Skew Optimization
+Phase 5.2 Clock Skew Optimization | Checksum: 1d4217f65
+
+Time (s): cpu = 00:00:43 ; elapsed = 00:00:55 . Memory (MB): peak = 1382.117 ; gain = 87.531
+Phase 5 Delay and Skew Optimization | Checksum: 1d4217f65
+
+Time (s): cpu = 00:00:43 ; elapsed = 00:00:55 . Memory (MB): peak = 1382.117 ; gain = 87.531
+
+Phase 6 Post Hold Fix
+
+Phase 6.1 Hold Fix Iter
+
+Phase 6.1.1 Update Timing
+Phase 6.1.1 Update Timing | Checksum: 191112a50
+
+Time (s): cpu = 00:00:43 ; elapsed = 00:00:55 . Memory (MB): peak = 1382.117 ; gain = 87.531
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=3.287  | TNS=0.000  | WHS=0.217  | THS=0.000  |
+
+Phase 6.1 Hold Fix Iter | Checksum: 1def878a6
+
+Time (s): cpu = 00:00:43 ; elapsed = 00:00:55 . Memory (MB): peak = 1382.117 ; gain = 87.531
+Phase 6 Post Hold Fix | Checksum: 1def878a6
+
+Time (s): cpu = 00:00:43 ; elapsed = 00:00:55 . Memory (MB): peak = 1382.117 ; gain = 87.531
+
+Phase 7 Route finalize
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0.0118791 %
+  Global Horizontal Routing Utilization  = 0.0205622 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 0
+  Number of Unrouted Nets             = 0
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 7 Route finalize | Checksum: 18ed87d33
+
+Time (s): cpu = 00:00:43 ; elapsed = 00:00:55 . Memory (MB): peak = 1382.117 ; gain = 87.531
+
+Phase 8 Verifying routed nets
+
+ Verification completed successfully
+Phase 8 Verifying routed nets | Checksum: 18ed87d33
+
+Time (s): cpu = 00:00:43 ; elapsed = 00:00:55 . Memory (MB): peak = 1382.117 ; gain = 87.531
+
+Phase 9 Depositing Routes
+Phase 9 Depositing Routes | Checksum: 1756dfb10
+
+Time (s): cpu = 00:00:43 ; elapsed = 00:00:55 . Memory (MB): peak = 1382.117 ; gain = 87.531
+
+Phase 10 Post Router Timing
+INFO: [Route 35-57] Estimated Timing Summary | WNS=3.287  | TNS=0.000  | WHS=0.217  | THS=0.000  |
+
+INFO: [Route 35-327] The final timing numbers are based on the router estimated timing analysis. For a complete and accurate timing signoff, please run report_timing_summary.
+Phase 10 Post Router Timing | Checksum: 1756dfb10
+
+Time (s): cpu = 00:00:43 ; elapsed = 00:00:55 . Memory (MB): peak = 1382.117 ; gain = 87.531
+INFO: [Route 35-16] Router Completed Successfully
+
+Time (s): cpu = 00:00:43 ; elapsed = 00:00:55 . Memory (MB): peak = 1382.117 ; gain = 87.531
+
+Routing Is Done.
+INFO: [Common 17-83] Releasing license: Implementation
+78 Infos, 19 Warnings, 0 Critical Warnings and 0 Errors encountered.
+route_design completed successfully
+route_design: Time (s): cpu = 00:00:45 ; elapsed = 00:00:56 . Memory (MB): peak = 1382.117 ; gain = 87.531
+INFO: [Common 17-600] The following parameters have non-default value.
+general.maxThreads
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 15 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 15 -nworst 1 -delay_type min -sort_by slack.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 15 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -max_paths 10 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-72] No paths found.
+report_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.033 . Memory (MB): peak = 1382.117 ; gain = 0.000
+report_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.053 . Memory (MB): peak = 1382.117 ; gain = 0.000
+Command: report_drc -file route_drc.rpt
+INFO: [DRC 23-27] Running DRC with 4 threads
+INFO: [Coretcl 2-168] The results of DRC are in file C:/fa4b_work/vivado/dot_qkv0/route_drc.rpt.
+report_drc completed successfully
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -delay_type max -slack_lesser_than 0.0 -nworst 1 -max_paths 100000'.
+P4B_FAIL_ENDPOINT_EXPORT delay=max rows=0 error=
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -delay_type min -slack_lesser_than 0.0 -nworst 1 -max_paths 100000'.
+P4B_FAIL_ENDPOINT_EXPORT delay=min rows=0 error=
+P4B_EVENT OK route
+# set hf [open tcl_stage_result.txt w]
+# puts $hf "failed=$failed"
+# close $hf
+# if {$failed} { exit 2 } else { exit 0 }
+INFO: [Common 17-206] Exiting Vivado at Tue Dec 22 19:17:07 2026...

@@ -1,0 +1,616 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2018.1 (win64) Build 2188600 Wed Apr  4 18:40:38 MDT 2018
+| Date         : Wed Dec 23 11:12:45 2026
+| Host         : LAPTOP-VB5LG4O6 running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type min -max_paths 15 -sort_by slack -input_pins -file synth_paths_min.rpt
+| Design       : synth_k_mid_pre
+| Device       : 7a35t-cpg236
+| Speed File   : -1  PRODUCTION 1.21 2018-02-08
+------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.269ns  (arrival time - required time)
+  Source:                 u_dut/wr_idx_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dut/frame_buf_reg_0_63_0_2/RAMA/WADR3
+                            (rising edge-triggered cell RAMD64E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.421ns  (logic 0.112ns (26.632%)  route 0.309ns (73.368%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.410     0.410    u_dut/clk
+                         FDRE                                         r  u_dut/wr_idx_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dut/wr_idx_reg[3]/Q
+                         net (fo=230, unplaced)       0.309     0.831    u_dut/frame_buf_reg_0_63_0_2/ADDRD3
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_0_2/RAMA/WADR3
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.432     0.432    u_dut/frame_buf_reg_0_63_0_2/WCLK
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_0_2/RAMA/CLK
+                         clock pessimism              0.000     0.432    
+                         RAMD64E (Hold_ramd64e_CLK_WADR3)
+                                                      0.130     0.562    u_dut/frame_buf_reg_0_63_0_2/RAMA
+  -------------------------------------------------------------------
+                         required time                         -0.562    
+                         arrival time                           0.831    
+  -------------------------------------------------------------------
+                         slack                                  0.269    
+
+Slack (MET) :             0.269ns  (arrival time - required time)
+  Source:                 u_dut/wr_idx_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dut/frame_buf_reg_0_63_0_2/RAMB/WADR3
+                            (rising edge-triggered cell RAMD64E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.421ns  (logic 0.112ns (26.632%)  route 0.309ns (73.368%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.410     0.410    u_dut/clk
+                         FDRE                                         r  u_dut/wr_idx_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dut/wr_idx_reg[3]/Q
+                         net (fo=230, unplaced)       0.309     0.831    u_dut/frame_buf_reg_0_63_0_2/ADDRD3
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_0_2/RAMB/WADR3
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.432     0.432    u_dut/frame_buf_reg_0_63_0_2/WCLK
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_0_2/RAMB/CLK
+                         clock pessimism              0.000     0.432    
+                         RAMD64E (Hold_ramd64e_CLK_WADR3)
+                                                      0.130     0.562    u_dut/frame_buf_reg_0_63_0_2/RAMB
+  -------------------------------------------------------------------
+                         required time                         -0.562    
+                         arrival time                           0.831    
+  -------------------------------------------------------------------
+                         slack                                  0.269    
+
+Slack (MET) :             0.269ns  (arrival time - required time)
+  Source:                 u_dut/wr_idx_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dut/frame_buf_reg_0_63_0_2/RAMC/WADR3
+                            (rising edge-triggered cell RAMD64E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.421ns  (logic 0.112ns (26.632%)  route 0.309ns (73.368%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.410     0.410    u_dut/clk
+                         FDRE                                         r  u_dut/wr_idx_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dut/wr_idx_reg[3]/Q
+                         net (fo=230, unplaced)       0.309     0.831    u_dut/frame_buf_reg_0_63_0_2/ADDRD3
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_0_2/RAMC/WADR3
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.432     0.432    u_dut/frame_buf_reg_0_63_0_2/WCLK
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_0_2/RAMC/CLK
+                         clock pessimism              0.000     0.432    
+                         RAMD64E (Hold_ramd64e_CLK_WADR3)
+                                                      0.130     0.562    u_dut/frame_buf_reg_0_63_0_2/RAMC
+  -------------------------------------------------------------------
+                         required time                         -0.562    
+                         arrival time                           0.831    
+  -------------------------------------------------------------------
+                         slack                                  0.269    
+
+Slack (MET) :             0.269ns  (arrival time - required time)
+  Source:                 u_dut/wr_idx_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dut/frame_buf_reg_0_63_0_2/RAMD/WADR3
+                            (rising edge-triggered cell RAMD64E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.421ns  (logic 0.112ns (26.632%)  route 0.309ns (73.368%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.410     0.410    u_dut/clk
+                         FDRE                                         r  u_dut/wr_idx_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dut/wr_idx_reg[3]/Q
+                         net (fo=230, unplaced)       0.309     0.831    u_dut/frame_buf_reg_0_63_0_2/ADDRD3
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_0_2/RAMD/WADR3
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.432     0.432    u_dut/frame_buf_reg_0_63_0_2/WCLK
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_0_2/RAMD/CLK
+                         clock pessimism              0.000     0.432    
+                         RAMD64E (Hold_ramd64e_CLK_WADR3)
+                                                      0.130     0.562    u_dut/frame_buf_reg_0_63_0_2/RAMD
+  -------------------------------------------------------------------
+                         required time                         -0.562    
+                         arrival time                           0.831    
+  -------------------------------------------------------------------
+                         slack                                  0.269    
+
+Slack (MET) :             0.269ns  (arrival time - required time)
+  Source:                 u_dut/wr_idx_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dut/frame_buf_reg_0_63_12_14/RAMA/WADR3
+                            (rising edge-triggered cell RAMD64E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.421ns  (logic 0.112ns (26.632%)  route 0.309ns (73.368%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.410     0.410    u_dut/clk
+                         FDRE                                         r  u_dut/wr_idx_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dut/wr_idx_reg[3]/Q
+                         net (fo=230, unplaced)       0.309     0.831    u_dut/frame_buf_reg_0_63_12_14/ADDRD3
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_12_14/RAMA/WADR3
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.432     0.432    u_dut/frame_buf_reg_0_63_12_14/WCLK
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_12_14/RAMA/CLK
+                         clock pessimism              0.000     0.432    
+                         RAMD64E (Hold_ramd64e_CLK_WADR3)
+                                                      0.130     0.562    u_dut/frame_buf_reg_0_63_12_14/RAMA
+  -------------------------------------------------------------------
+                         required time                         -0.562    
+                         arrival time                           0.831    
+  -------------------------------------------------------------------
+                         slack                                  0.269    
+
+Slack (MET) :             0.269ns  (arrival time - required time)
+  Source:                 u_dut/wr_idx_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dut/frame_buf_reg_0_63_12_14/RAMB/WADR3
+                            (rising edge-triggered cell RAMD64E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.421ns  (logic 0.112ns (26.632%)  route 0.309ns (73.368%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.410     0.410    u_dut/clk
+                         FDRE                                         r  u_dut/wr_idx_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dut/wr_idx_reg[3]/Q
+                         net (fo=230, unplaced)       0.309     0.831    u_dut/frame_buf_reg_0_63_12_14/ADDRD3
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_12_14/RAMB/WADR3
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.432     0.432    u_dut/frame_buf_reg_0_63_12_14/WCLK
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_12_14/RAMB/CLK
+                         clock pessimism              0.000     0.432    
+                         RAMD64E (Hold_ramd64e_CLK_WADR3)
+                                                      0.130     0.562    u_dut/frame_buf_reg_0_63_12_14/RAMB
+  -------------------------------------------------------------------
+                         required time                         -0.562    
+                         arrival time                           0.831    
+  -------------------------------------------------------------------
+                         slack                                  0.269    
+
+Slack (MET) :             0.269ns  (arrival time - required time)
+  Source:                 u_dut/wr_idx_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dut/frame_buf_reg_0_63_12_14/RAMC/WADR3
+                            (rising edge-triggered cell RAMD64E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.421ns  (logic 0.112ns (26.632%)  route 0.309ns (73.368%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.410     0.410    u_dut/clk
+                         FDRE                                         r  u_dut/wr_idx_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dut/wr_idx_reg[3]/Q
+                         net (fo=230, unplaced)       0.309     0.831    u_dut/frame_buf_reg_0_63_12_14/ADDRD3
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_12_14/RAMC/WADR3
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.432     0.432    u_dut/frame_buf_reg_0_63_12_14/WCLK
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_12_14/RAMC/CLK
+                         clock pessimism              0.000     0.432    
+                         RAMD64E (Hold_ramd64e_CLK_WADR3)
+                                                      0.130     0.562    u_dut/frame_buf_reg_0_63_12_14/RAMC
+  -------------------------------------------------------------------
+                         required time                         -0.562    
+                         arrival time                           0.831    
+  -------------------------------------------------------------------
+                         slack                                  0.269    
+
+Slack (MET) :             0.269ns  (arrival time - required time)
+  Source:                 u_dut/wr_idx_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dut/frame_buf_reg_0_63_12_14/RAMD/WADR3
+                            (rising edge-triggered cell RAMD64E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.421ns  (logic 0.112ns (26.632%)  route 0.309ns (73.368%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.410     0.410    u_dut/clk
+                         FDRE                                         r  u_dut/wr_idx_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dut/wr_idx_reg[3]/Q
+                         net (fo=230, unplaced)       0.309     0.831    u_dut/frame_buf_reg_0_63_12_14/ADDRD3
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_12_14/RAMD/WADR3
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.432     0.432    u_dut/frame_buf_reg_0_63_12_14/WCLK
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_12_14/RAMD/CLK
+                         clock pessimism              0.000     0.432    
+                         RAMD64E (Hold_ramd64e_CLK_WADR3)
+                                                      0.130     0.562    u_dut/frame_buf_reg_0_63_12_14/RAMD
+  -------------------------------------------------------------------
+                         required time                         -0.562    
+                         arrival time                           0.831    
+  -------------------------------------------------------------------
+                         slack                                  0.269    
+
+Slack (MET) :             0.269ns  (arrival time - required time)
+  Source:                 u_dut/wr_idx_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dut/frame_buf_reg_0_63_15_17/RAMA/WADR3
+                            (rising edge-triggered cell RAMD64E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.421ns  (logic 0.112ns (26.632%)  route 0.309ns (73.368%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.410     0.410    u_dut/clk
+                         FDRE                                         r  u_dut/wr_idx_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dut/wr_idx_reg[3]/Q
+                         net (fo=230, unplaced)       0.309     0.831    u_dut/frame_buf_reg_0_63_15_17/ADDRD3
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_15_17/RAMA/WADR3
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.432     0.432    u_dut/frame_buf_reg_0_63_15_17/WCLK
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_15_17/RAMA/CLK
+                         clock pessimism              0.000     0.432    
+                         RAMD64E (Hold_ramd64e_CLK_WADR3)
+                                                      0.130     0.562    u_dut/frame_buf_reg_0_63_15_17/RAMA
+  -------------------------------------------------------------------
+                         required time                         -0.562    
+                         arrival time                           0.831    
+  -------------------------------------------------------------------
+                         slack                                  0.269    
+
+Slack (MET) :             0.269ns  (arrival time - required time)
+  Source:                 u_dut/wr_idx_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dut/frame_buf_reg_0_63_15_17/RAMB/WADR3
+                            (rising edge-triggered cell RAMD64E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.421ns  (logic 0.112ns (26.632%)  route 0.309ns (73.368%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.410     0.410    u_dut/clk
+                         FDRE                                         r  u_dut/wr_idx_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dut/wr_idx_reg[3]/Q
+                         net (fo=230, unplaced)       0.309     0.831    u_dut/frame_buf_reg_0_63_15_17/ADDRD3
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_15_17/RAMB/WADR3
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.432     0.432    u_dut/frame_buf_reg_0_63_15_17/WCLK
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_15_17/RAMB/CLK
+                         clock pessimism              0.000     0.432    
+                         RAMD64E (Hold_ramd64e_CLK_WADR3)
+                                                      0.130     0.562    u_dut/frame_buf_reg_0_63_15_17/RAMB
+  -------------------------------------------------------------------
+                         required time                         -0.562    
+                         arrival time                           0.831    
+  -------------------------------------------------------------------
+                         slack                                  0.269    
+
+Slack (MET) :             0.269ns  (arrival time - required time)
+  Source:                 u_dut/wr_idx_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dut/frame_buf_reg_0_63_15_17/RAMC/WADR3
+                            (rising edge-triggered cell RAMD64E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.421ns  (logic 0.112ns (26.632%)  route 0.309ns (73.368%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.410     0.410    u_dut/clk
+                         FDRE                                         r  u_dut/wr_idx_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dut/wr_idx_reg[3]/Q
+                         net (fo=230, unplaced)       0.309     0.831    u_dut/frame_buf_reg_0_63_15_17/ADDRD3
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_15_17/RAMC/WADR3
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.432     0.432    u_dut/frame_buf_reg_0_63_15_17/WCLK
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_15_17/RAMC/CLK
+                         clock pessimism              0.000     0.432    
+                         RAMD64E (Hold_ramd64e_CLK_WADR3)
+                                                      0.130     0.562    u_dut/frame_buf_reg_0_63_15_17/RAMC
+  -------------------------------------------------------------------
+                         required time                         -0.562    
+                         arrival time                           0.831    
+  -------------------------------------------------------------------
+                         slack                                  0.269    
+
+Slack (MET) :             0.269ns  (arrival time - required time)
+  Source:                 u_dut/wr_idx_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dut/frame_buf_reg_0_63_15_17/RAMD/WADR3
+                            (rising edge-triggered cell RAMD64E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.421ns  (logic 0.112ns (26.632%)  route 0.309ns (73.368%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.410     0.410    u_dut/clk
+                         FDRE                                         r  u_dut/wr_idx_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dut/wr_idx_reg[3]/Q
+                         net (fo=230, unplaced)       0.309     0.831    u_dut/frame_buf_reg_0_63_15_17/ADDRD3
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_15_17/RAMD/WADR3
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.432     0.432    u_dut/frame_buf_reg_0_63_15_17/WCLK
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_15_17/RAMD/CLK
+                         clock pessimism              0.000     0.432    
+                         RAMD64E (Hold_ramd64e_CLK_WADR3)
+                                                      0.130     0.562    u_dut/frame_buf_reg_0_63_15_17/RAMD
+  -------------------------------------------------------------------
+                         required time                         -0.562    
+                         arrival time                           0.831    
+  -------------------------------------------------------------------
+                         slack                                  0.269    
+
+Slack (MET) :             0.269ns  (arrival time - required time)
+  Source:                 u_dut/wr_idx_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dut/frame_buf_reg_0_63_18_20/RAMA/WADR3
+                            (rising edge-triggered cell RAMD64E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.421ns  (logic 0.112ns (26.632%)  route 0.309ns (73.368%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.410     0.410    u_dut/clk
+                         FDRE                                         r  u_dut/wr_idx_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dut/wr_idx_reg[3]/Q
+                         net (fo=230, unplaced)       0.309     0.831    u_dut/frame_buf_reg_0_63_18_20/ADDRD3
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_18_20/RAMA/WADR3
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.432     0.432    u_dut/frame_buf_reg_0_63_18_20/WCLK
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_18_20/RAMA/CLK
+                         clock pessimism              0.000     0.432    
+                         RAMD64E (Hold_ramd64e_CLK_WADR3)
+                                                      0.130     0.562    u_dut/frame_buf_reg_0_63_18_20/RAMA
+  -------------------------------------------------------------------
+                         required time                         -0.562    
+                         arrival time                           0.831    
+  -------------------------------------------------------------------
+                         slack                                  0.269    
+
+Slack (MET) :             0.269ns  (arrival time - required time)
+  Source:                 u_dut/wr_idx_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dut/frame_buf_reg_0_63_18_20/RAMB/WADR3
+                            (rising edge-triggered cell RAMD64E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.421ns  (logic 0.112ns (26.632%)  route 0.309ns (73.368%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.410     0.410    u_dut/clk
+                         FDRE                                         r  u_dut/wr_idx_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dut/wr_idx_reg[3]/Q
+                         net (fo=230, unplaced)       0.309     0.831    u_dut/frame_buf_reg_0_63_18_20/ADDRD3
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_18_20/RAMB/WADR3
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.432     0.432    u_dut/frame_buf_reg_0_63_18_20/WCLK
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_18_20/RAMB/CLK
+                         clock pessimism              0.000     0.432    
+                         RAMD64E (Hold_ramd64e_CLK_WADR3)
+                                                      0.130     0.562    u_dut/frame_buf_reg_0_63_18_20/RAMB
+  -------------------------------------------------------------------
+                         required time                         -0.562    
+                         arrival time                           0.831    
+  -------------------------------------------------------------------
+                         slack                                  0.269    
+
+Slack (MET) :             0.269ns  (arrival time - required time)
+  Source:                 u_dut/wr_idx_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dut/frame_buf_reg_0_63_18_20/RAMC/WADR3
+                            (rising edge-triggered cell RAMD64E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.421ns  (logic 0.112ns (26.632%)  route 0.309ns (73.368%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.410     0.410    u_dut/clk
+                         FDRE                                         r  u_dut/wr_idx_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dut/wr_idx_reg[3]/Q
+                         net (fo=230, unplaced)       0.309     0.831    u_dut/frame_buf_reg_0_63_18_20/ADDRD3
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_18_20/RAMC/WADR3
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1268, unset)         0.432     0.432    u_dut/frame_buf_reg_0_63_18_20/WCLK
+                         RAMD64E                                      r  u_dut/frame_buf_reg_0_63_18_20/RAMC/CLK
+                         clock pessimism              0.000     0.432    
+                         RAMD64E (Hold_ramd64e_CLK_WADR3)
+                                                      0.130     0.562    u_dut/frame_buf_reg_0_63_18_20/RAMC
+  -------------------------------------------------------------------
+                         required time                         -0.562    
+                         arrival time                           0.831    
+  -------------------------------------------------------------------
+                         slack                                  0.269    
+
+
+
+

@@ -1,0 +1,584 @@
+#-----------------------------------------------------------
+# Vivado v2018.1 (64-bit)
+# SW Build 2188600 on Wed Apr  4 18:40:38 MDT 2018
+# IP Build 2185939 on Wed Apr  4 20:55:05 MDT 2018
+# Start of session at: Tue Dec 22 19:17:38 2026
+# Process ID: 34132
+# Current directory: C:/fa4b_work/vivado/tile8
+# Command line: vivado.exe -mode batch -nojournal -log vivado.log -source run.tcl
+# Log file: C:/fa4b_work/vivado/tile8/vivado.log
+# Journal file: 
+#-----------------------------------------------------------
+source run.tcl
+# set_param general.maxThreads 4
+# if {[file exists stage_status.txt]} { file delete stage_status.txt }
+# if {[file exists stage_failure.txt]} { file delete stage_failure.txt }
+# proc log_event {msg} {
+#     set fh [open stage_status.txt a]
+#     puts $fh $msg
+#     flush $fh
+#     close $fh
+#     puts "P4B_EVENT $msg"
+# }
+# proc opt_report {script} {
+#     if {[catch {uplevel 1 $script} err]} { puts "P4B_OPT_WARN $err" }
+# }
+# proc timing_reports {stage} {
+#     report_timing_summary -delay_type min_max -max_paths 10 -report_unconstrained -file ${stage}_timing.rpt
+#     report_timing -delay_type max -max_paths 15 -sort_by slack -input_pins -file ${stage}_paths_max.rpt
+#     report_timing -delay_type min -max_paths 15 -sort_by slack -input_pins -file ${stage}_paths_min.rpt
+#     opt_report {report_timing -delay_type max -from [all_registers -clock_pins] -to [all_registers -data_pins] -max_paths 15 -sort_by slack -input_pins -file ${stage}_paths_reg2reg.rpt}
+#     opt_report {report_timing -delay_type max -from [get_ports clk] -max_paths 10 -sort_by slack -input_pins -file ${stage}_paths_clk.rpt}
+# }
+# proc snapshot {stage} {
+#     report_utilization -file ${stage}_util.rpt
+#     report_utilization -hierarchical -file ${stage}_util_hier.rpt
+#     check_timing -verbose -file ${stage}_check_timing.rpt
+#     report_clocks -file ${stage}_clocks.rpt
+#     opt_report {report_drc -file ${stage}_drc.rpt}
+# }
+# proc custom_checks {stage} {
+#     set fh [open ${stage}_design_checks.txt w]
+#     puts $fh "stage=$stage top=synth_tile8 kind=tile part=xc7a35tcpg236-1 clock_ns=10.000 clk_site=BUFGCTRL_X0Y16 priority=P2"
+#     puts $fh "current_design=[get_property NAME [current_design]]"
+#     set clk [get_clocks -quiet clk]
+#     puts $fh "clk_count=[llength $clk]"
+#     if {[llength $clk] > 0} { puts $fh "clk_period_ns=[get_property PERIOD $clk]" }
+#     if {[catch {puts $fh "hd_clk_src=[get_property HD.CLK_SRC [get_ports clk]]"} err]} { puts $fh "hd_clk_src=UNAVAILABLE error=$err" }
+#     puts $fh "top_ports=[llength [get_ports -quiet *]]"
+#     puts $fh "top_input_bits=[llength [all_inputs]]"
+#     puts $fh "top_output_bits=[llength [all_outputs]]"
+#     puts $fh "seq_cells=[llength [all_registers -cells]]"
+#     set dsp [get_cells -quiet -hier -filter {REF_NAME == DSP48E1}]
+#     puts $fh "dsp_cells=[llength $dsp]"
+#     foreach x $dsp { puts $fh "  dsp=[get_property NAME $x]" }
+#     set lur [get_cells -quiet -hier -filter {REF_NAME =~ LUT*}]
+#     puts $fh "lut_cells=[llength $lur]"
+#     set car [get_cells -quiet -hier -filter {REF_NAME == CARRY4}]
+#     puts $fh "carry4_cells=[llength $car]"
+#     set div [get_cells -quiet -hier -filter {REF_NAME =~ *DIV*}]
+#     set modc [get_cells -quiet -hier -filter {REF_NAME =~ *MOD*}]
+#     set rem [get_cells -quiet -hier -filter {REF_NAME =~ *REM*}]
+#     puts $fh "div_cells=[llength $div]"
+#     puts $fh "mod_cells=[llength $modc]"
+#     puts $fh "rem_cells=[llength $rem]"
+#     foreach pn {a b q k x out_valid invalid row_valid code sum row_sum row_err s_raw} {
+#         set pp [get_ports -quiet "${pn}*"]
+#         puts $fh "port_${pn}_bits=[llength $pp]"
+#     }
+#     foreach pn {a b q k x} {
+#         set pbits [get_ports -quiet "${pn}*"]
+#         if {[llength $pbits] > 0} {
+#             if {[catch {puts $fh "port_${pn}_fanout_cells=[llength [all_fanout -from $pbits -only_cells -flat]]"} err]} { puts $fh "port_${pn}_fanout_cells=UNAVAILABLE error=$err" }
+#             if {[catch {puts $fh "port_${pn}_nets=[llength [get_nets -quiet -of_objects $pbits]]"} err]} { puts $fh "port_${pn}_nets=UNAVAILABLE error=$err" }
+#             if {[catch {puts $fh "port_${pn}_timing_paths=[llength [get_timing_paths -from $pbits -max_paths 1]]"} err]} { puts $fh "port_${pn}_timing_paths=UNAVAILABLE error=$err" }
+#         }
+#     }
+#     set hier [get_cells -quiet -hier -filter {IS_PRIMITIVE == false}]
+#     puts $fh "hier_cells=[llength $hier]"
+#     set n 0
+#     foreach h $hier {
+#         set hn [get_property NAME $h]
+#         puts $fh "  hier=$hn"
+#         incr n
+#         if {$n > 400} { puts $fh "  hier=TRUNCATED"; break }
+#     }
+#     close $fh
+# }
+# proc export_fail {delay fname mname} {
+#     set fh [open $fname w]
+#     puts $fh "endpoint_pin,startpoint_pin,slack_ns,requirement_ns,logic_levels,data_path_delay_ns,path_group"
+#     set n 0
+#     set errmsg ""
+#     if {[catch {
+#         set paths [get_timing_paths -delay_type $delay -slack_lesser_than 0.0 -nworst 1 -max_paths 100000]
+#     } err]} {
+#         set paths [list]
+#         set errmsg $err
+#     }
+#     foreach tp $paths {
+#         set ep ""; catch {set ep [get_property ENDPOINT_PIN $tp]}
+#         set sp ""; catch {set sp [get_property STARTPOINT_PIN $tp]}
+#         set sl 0.0; catch {set sl [get_property SLACK $tp]}
+#         set req ""; catch {set req [get_property REQUIREMENT $tp]}
+#         set ll ""; catch {set ll [get_property LOGIC_LEVELS $tp]}
+#         set dly ""; catch {set dly [get_property DATAPATH_DELAY $tp]}
+#         set pg ""; catch {set pg [get_property PATH_GROUP $tp]}
+#         puts $fh [join [list $ep $sp [format "%.6f" $sl] $req $ll $dly $pg] ","]
+#         incr n
+#     }
+#     close $fh
+#     set mf [open $mname w]
+#     puts $mf "delay_type=$delay"
+#     puts $mf "fail_endpoint_rows=$n"
+#     puts $mf "export_error=$errmsg"
+#     close $mf
+#     puts "P4B_FAIL_ENDPOINT_EXPORT delay=$delay rows=$n error=$errmsg"
+# }
+# set failed 0
+# puts "P4B_RUN_REQUEST id=tile8 top=synth_tile8 kind=tile part=xc7a35tcpg236-1 mode=out_of_context period=10.000 clk_site=BUFGCTRL_X0Y16 place_route=false"
+P4B_RUN_REQUEST id=tile8 top=synth_tile8 kind=tile part=xc7a35tcpg236-1 mode=out_of_context period=10.000 clk_site=BUFGCTRL_X0Y16 place_route=false
+# if {[catch {
+#     log_event "BEGIN synth"
+#     read_verilog -sv [list {src/rtl/fp8.v} {src/rtl/tile.v} {src/rtl/synth4b_tops.v}]
+#     read_xdc design.xdc
+#     puts "P4B_XDC_READ design.xdc"
+#     synth_design -top synth_tile8 -part xc7a35tcpg236-1 -mode out_of_context -flatten_hierarchy none
+#     set_property HD.CLK_SRC BUFGCTRL_X0Y16 [get_ports clk]
+#     puts "P4B_HD_CLK_SRC=[get_property HD.CLK_SRC [get_ports clk]]"
+#     custom_checks synth
+#     snapshot synth
+#     timing_reports synth
+#     log_event "OK synth"
+# } err] == 1} {
+#     set fh [open stage_failure.txt w]; puts $fh "STAGE=synth"; puts $fh "ERROR=$err"; puts $fh "ERRORINFO_BEGIN"; puts $fh $::errorInfo; puts $fh "ERRORINFO_END"; close $fh
+#     log_event "FAIL synth"
+#     set failed 1
+# } else {
+# 
+#     log_event "SYNTH_ONLY_NOT_RUN opt/place/route"
+# 
+# }
+P4B_EVENT BEGIN synth
+P4B_XDC_READ design.xdc
+Command: synth_design -top synth_tile8 -part xc7a35tcpg236-1 -mode out_of_context -flatten_hierarchy none
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: Launching helper process for spawning children vivado processes
+INFO: Helper process launched with PID 9616 
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 409.414 ; gain = 97.461
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'synth_tile8' [C:/fa4b_work/vivado/tile8/src/rtl/synth4b_tops.v:78]
+INFO: [Synth 8-6157] synthesizing module 'tile' [C:/fa4b_work/vivado/tile8/src/rtl/tile.v:6]
+	Parameter N bound to: 8 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'dot8' [C:/fa4b_work/vivado/tile8/src/rtl/fp8.v:2]
+	Parameter MODE bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'dot8' (1#1) [C:/fa4b_work/vivado/tile8/src/rtl/fp8.v:2]
+INFO: [Synth 8-6155] done synthesizing module 'tile' (2#1) [C:/fa4b_work/vivado/tile8/src/rtl/tile.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'synth_tile8' (3#1) [C:/fa4b_work/vivado/tile8/src/rtl/synth4b_tops.v:78]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:12 ; elapsed = 00:00:15 . Memory (MB): peak = 464.254 ; gain = 152.301
+---------------------------------------------------------------------------------
+
+Report Check Netlist: 
++------+------------------+-------+---------+-------+------------------+
+|      |Item              |Errors |Warnings |Status |Description       |
++------+------------------+-------+---------+-------+------------------+
+|1     |multi_driven_nets |      0|        0|Passed |Multi driven nets |
++------+------------------+-------+---------+-------+------------------+
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:13 ; elapsed = 00:00:16 . Memory (MB): peak = 464.254 ; gain = 152.301
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:13 ; elapsed = 00:00:16 . Memory (MB): peak = 464.254 ; gain = 152.301
+---------------------------------------------------------------------------------
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [C:/fa4b_work/vivado/tile8/design.xdc]
+Finished Parsing XDC File [C:/fa4b_work/vivado/tile8/design.xdc]
+Completed Processing XDC Constraints
+
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.269 . Memory (MB): peak = 825.672 ; gain = 3.492
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:38 ; elapsed = 00:00:48 . Memory (MB): peak = 825.672 ; gain = 513.719
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a35tcpg236-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:38 ; elapsed = 00:00:48 . Memory (MB): peak = 825.672 ; gain = 513.719
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:38 ; elapsed = 00:00:49 . Memory (MB): peak = 825.672 ; gain = 513.719
+---------------------------------------------------------------------------------
+INFO: [Synth 8-5545] ROM "idx0" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:39 ; elapsed = 00:00:50 . Memory (MB): peak = 825.672 ; gain = 513.719
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   3 Input     42 Bit       Adders := 64    
+	   2 Input      5 Bit       Adders := 128   
+	   2 Input      4 Bit       Adders := 128   
+	   2 Input      3 Bit       Adders := 1     
++---XORs : 
+	   2 Input     42 Bit         XORs := 64    
+	   2 Input      1 Bit         XORs := 64    
++---Registers : 
+	              336 Bit    Registers := 1     
+	               64 Bit    Registers := 1     
+	               42 Bit    Registers := 128   
+	               36 Bit    Registers := 64    
+	               15 Bit    Registers := 64    
+	                8 Bit    Registers := 1     
+	                5 Bit    Registers := 128   
+	                3 Bit    Registers := 258   
+	                2 Bit    Registers := 64    
+	                1 Bit    Registers := 193   
++---Muxes : 
+	   2 Input      8 Bit        Muxes := 1     
+	   2 Input      4 Bit        Muxes := 128   
+	   2 Input      3 Bit        Muxes := 1     
+	   2 Input      1 Bit        Muxes := 320   
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Hierarchical Component Statistics 
+---------------------------------------------------------------------------------
+Hierarchical RTL Component report 
+Module dot8 
+Detailed RTL Component Info : 
++---Adders : 
+	   3 Input     42 Bit       Adders := 1     
+	   2 Input      5 Bit       Adders := 2     
+	   2 Input      4 Bit       Adders := 2     
++---XORs : 
+	   2 Input     42 Bit         XORs := 1     
+	   2 Input      1 Bit         XORs := 1     
++---Registers : 
+	               42 Bit    Registers := 2     
+	               36 Bit    Registers := 1     
+	               15 Bit    Registers := 1     
+	                5 Bit    Registers := 2     
+	                3 Bit    Registers := 4     
+	                2 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      4 Bit        Muxes := 2     
+	   2 Input      1 Bit        Muxes := 5     
+Module tile 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      3 Bit       Adders := 1     
++---Registers : 
+	              336 Bit    Registers := 1     
+	               64 Bit    Registers := 1     
+	                8 Bit    Registers := 1     
+	                3 Bit    Registers := 2     
+	                1 Bit    Registers := 1     
++---Muxes : 
+	   2 Input      8 Bit        Muxes := 1     
+	   2 Input      3 Bit        Muxes := 1     
+---------------------------------------------------------------------------------
+Finished RTL Hierarchical Component Statistics
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 90 (col length:60)
+BRAMs: 100 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+Warning: Parallel synthesis criteria is not met 
+INFO: [Synth 8-5545] ROM "idx0" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__2.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__3.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__4.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__5.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__6.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__7.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__8.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__9.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__10.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__11.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__12.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__13.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__14.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__15.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__16.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__17.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__18.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__19.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__20.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__21.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__22.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__23.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__24.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__25.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__26.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__27.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__28.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__29.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__30.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__31.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__32.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__33.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__34.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__35.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__36.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__37.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__38.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__39.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__40.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__41.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__42.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__43.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__44.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__45.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__46.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__47.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__48.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__49.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__50.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__51.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__52.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__53.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__54.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__55.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__56.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__57.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__58.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__59.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__60.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__61.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__62.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8__63.
+WARNING: [Synth 8-3332] Sequential element (out_valid_reg) is unused and will be removed from module dot8.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:02 ; elapsed = 00:01:16 . Memory (MB): peak = 825.672 ; gain = 513.719
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:01:19 ; elapsed = 00:01:39 . Memory (MB): peak = 827.738 ; gain = 515.785
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:01:25 ; elapsed = 00:01:46 . Memory (MB): peak = 868.805 ; gain = 556.852
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:01:40 ; elapsed = 00:02:04 . Memory (MB): peak = 888.914 ; gain = 576.961
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:01:43 ; elapsed = 00:02:07 . Memory (MB): peak = 888.914 ; gain = 576.961
+---------------------------------------------------------------------------------
+
+Report Check Netlist: 
++------+------------------+-------+---------+-------+------------------+
+|      |Item              |Errors |Warnings |Status |Description       |
++------+------------------+-------+---------+-------+------------------+
+|1     |multi_driven_nets |      0|        0|Passed |Multi driven nets |
++------+------------------+-------+---------+-------+------------------+
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:44 ; elapsed = 00:02:07 . Memory (MB): peak = 888.914 ; gain = 576.961
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:46 ; elapsed = 00:02:10 . Memory (MB): peak = 888.914 ; gain = 576.961
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |CARRY4 |   832|
+|2     |LUT1   |   322|
+|3     |LUT2   |  1860|
+|4     |LUT3   |  3200|
+|5     |LUT4   |  1218|
+|6     |LUT5   |   713|
+|7     |LUT6   |  2352|
+|8     |MUXF7  |   336|
+|9     |FDRE   | 11232|
++------+-------+------+
+
+Report Instance Areas: 
++------+-------------------------+---------+------+
+|      |Instance                 |Module   |Cells |
++------+-------------------------+---------+------+
+|1     |top                      |         | 22065|
+|2     |  u_dut                  |tile     | 22065|
+|3     |    \rows[0].cols[0].pe  |dot8__1  |   323|
+|4     |    \rows[0].cols[1].pe  |dot8__2  |   322|
+|5     |    \rows[0].cols[2].pe  |dot8__3  |   322|
+|6     |    \rows[0].cols[3].pe  |dot8__4  |   322|
+|7     |    \rows[0].cols[4].pe  |dot8__5  |   322|
+|8     |    \rows[0].cols[5].pe  |dot8__6  |   322|
+|9     |    \rows[0].cols[6].pe  |dot8__7  |   322|
+|10    |    \rows[0].cols[7].pe  |dot8__8  |   322|
+|11    |    \rows[1].cols[0].pe  |dot8__9  |   322|
+|12    |    \rows[1].cols[1].pe  |dot8__10 |   322|
+|13    |    \rows[1].cols[2].pe  |dot8__11 |   322|
+|14    |    \rows[1].cols[3].pe  |dot8__12 |   322|
+|15    |    \rows[1].cols[4].pe  |dot8__13 |   322|
+|16    |    \rows[1].cols[5].pe  |dot8__14 |   322|
+|17    |    \rows[1].cols[6].pe  |dot8__15 |   322|
+|18    |    \rows[1].cols[7].pe  |dot8__16 |   322|
+|19    |    \rows[2].cols[0].pe  |dot8__17 |   322|
+|20    |    \rows[2].cols[1].pe  |dot8__18 |   322|
+|21    |    \rows[2].cols[2].pe  |dot8__19 |   322|
+|22    |    \rows[2].cols[3].pe  |dot8__20 |   322|
+|23    |    \rows[2].cols[4].pe  |dot8__21 |   322|
+|24    |    \rows[2].cols[5].pe  |dot8__22 |   322|
+|25    |    \rows[2].cols[6].pe  |dot8__23 |   322|
+|26    |    \rows[2].cols[7].pe  |dot8__24 |   322|
+|27    |    \rows[3].cols[0].pe  |dot8__25 |   322|
+|28    |    \rows[3].cols[1].pe  |dot8__26 |   322|
+|29    |    \rows[3].cols[2].pe  |dot8__27 |   322|
+|30    |    \rows[3].cols[3].pe  |dot8__28 |   322|
+|31    |    \rows[3].cols[4].pe  |dot8__29 |   322|
+|32    |    \rows[3].cols[5].pe  |dot8__30 |   322|
+|33    |    \rows[3].cols[6].pe  |dot8__31 |   322|
+|34    |    \rows[3].cols[7].pe  |dot8__32 |   322|
+|35    |    \rows[4].cols[0].pe  |dot8__33 |   322|
+|36    |    \rows[4].cols[1].pe  |dot8__34 |   322|
+|37    |    \rows[4].cols[2].pe  |dot8__35 |   322|
+|38    |    \rows[4].cols[3].pe  |dot8__36 |   322|
+|39    |    \rows[4].cols[4].pe  |dot8__37 |   322|
+|40    |    \rows[4].cols[5].pe  |dot8__38 |   322|
+|41    |    \rows[4].cols[6].pe  |dot8__39 |   322|
+|42    |    \rows[4].cols[7].pe  |dot8__40 |   322|
+|43    |    \rows[5].cols[0].pe  |dot8__41 |   322|
+|44    |    \rows[5].cols[1].pe  |dot8__42 |   322|
+|45    |    \rows[5].cols[2].pe  |dot8__43 |   322|
+|46    |    \rows[5].cols[3].pe  |dot8__44 |   322|
+|47    |    \rows[5].cols[4].pe  |dot8__45 |   322|
+|48    |    \rows[5].cols[5].pe  |dot8__46 |   322|
+|49    |    \rows[5].cols[6].pe  |dot8__47 |   322|
+|50    |    \rows[5].cols[7].pe  |dot8__48 |   322|
+|51    |    \rows[6].cols[0].pe  |dot8__49 |   322|
+|52    |    \rows[6].cols[1].pe  |dot8__50 |   322|
+|53    |    \rows[6].cols[2].pe  |dot8__51 |   322|
+|54    |    \rows[6].cols[3].pe  |dot8__52 |   322|
+|55    |    \rows[6].cols[4].pe  |dot8__53 |   322|
+|56    |    \rows[6].cols[5].pe  |dot8__54 |   322|
+|57    |    \rows[6].cols[6].pe  |dot8__55 |   322|
+|58    |    \rows[6].cols[7].pe  |dot8__56 |   322|
+|59    |    \rows[7].cols[0].pe  |dot8__57 |   322|
+|60    |    \rows[7].cols[1].pe  |dot8__58 |   322|
+|61    |    \rows[7].cols[2].pe  |dot8__59 |   322|
+|62    |    \rows[7].cols[3].pe  |dot8__60 |   322|
+|63    |    \rows[7].cols[4].pe  |dot8__61 |   322|
+|64    |    \rows[7].cols[5].pe  |dot8__62 |   322|
+|65    |    \rows[7].cols[6].pe  |dot8__63 |   322|
+|66    |    \rows[7].cols[7].pe  |dot8     |   322|
++------+-------------------------+---------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:46 ; elapsed = 00:02:10 . Memory (MB): peak = 888.914 ; gain = 576.961
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 63 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:19 ; elapsed = 00:01:52 . Memory (MB): peak = 888.914 ; gain = 215.543
+Synthesis Optimization Complete : Time (s): cpu = 00:01:46 ; elapsed = 00:02:11 . Memory (MB): peak = 888.914 ; gain = 576.961
+INFO: [Project 1-571] Translating synthesized netlist
+INFO: [Netlist 29-17] Analyzing 1168 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [C:/fa4b_work/vivado/tile8/design.xdc]
+Finished Parsing XDC File [C:/fa4b_work/vivado/tile8/design.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+INFO: [Common 17-83] Releasing license: Synthesis
+19 Infos, 63 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:01:56 ; elapsed = 00:02:23 . Memory (MB): peak = 899.027 ; gain = 599.934
+INFO: [Common 17-600] The following parameters have non-default value.
+general.maxThreads
+INFO: [Vivado 12-4761] HD.CLK_SRC property is set on port clk. The net connecting to the port drives either clock PIN or hierarchical black box. Use the create_clock constraint to create a clock on this port prior to setting HD.CLK_SRC. 
+P4B_HD_CLK_SRC=BUFGCTRL_X0Y16
+report_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.298 . Memory (MB): peak = 1297.848 ; gain = 1.934
+report_utilization: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.941 . Memory (MB): peak = 1298.863 ; gain = 1.016
+Command: report_drc -file synth_drc.rpt
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'D:/Xilinx/Vivado/2018.1/data/ip'.
+INFO: [DRC 23-27] Running DRC with 4 threads
+INFO: [Coretcl 2-168] The results of DRC are in file C:/fa4b_work/vivado/tile8/synth_drc.rpt.
+report_drc completed successfully
+report_drc: Time (s): cpu = 00:00:10 ; elapsed = 00:00:07 . Memory (MB): peak = 1357.461 ; gain = 57.258
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 15 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 15 -nworst 1 -delay_type min -sort_by slack.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 15 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -max_paths 10 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-72] No paths found.
+P4B_EVENT OK synth
+P4B_EVENT SYNTH_ONLY_NOT_RUN opt/place/route
+# set hf [open tcl_stage_result.txt w]
+# puts $hf "failed=$failed"
+# close $hf
+# if {$failed} { exit 2 } else { exit 0 }
+INFO: [Common 17-206] Exiting Vivado at Tue Dec 22 19:20:52 2026...

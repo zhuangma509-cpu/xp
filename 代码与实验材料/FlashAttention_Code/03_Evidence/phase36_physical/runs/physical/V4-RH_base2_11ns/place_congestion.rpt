@@ -1,0 +1,97 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2018.1 (win64) Build 2188600 Wed Apr  4 18:40:38 MDT 2018
+| Date         : Mon Dec 21 20:23:11 2026
+| Host         : LAPTOP-VB5LG4O6 running 64-bit major release  (build 9200)
+| Command      : report_design_analysis -congestion -file place_congestion.rpt
+| Design       : flash_attention_top
+| Device       : xc7a35t
+------------------------------------------------------------------------------------
+
+Report Design Analysis
+
+Table of Contents
+-----------------
+1. Placed Maximum Level Congestion Reporting
+2. Initial Estimated Router Congestion Reporting
+3. Routed Maximum Level Congestion Reporting
+4. SLR Net Crossing Reporting
+5. Placed Tile Based Congestion Metric (Vertical)
+6. Placed Tile Based Congestion Metric (Horizontal)
+
+1. Placed Maximum Level Congestion Reporting
+--------------------------------------------
+
++-----------+------------------+------------+---------------------------------+-----------------------------------+---------------+------+------+------+------+------+------+
+| Direction | Congestion Level | Congestion |        Congestion Window        |             Cell Names            | Combined LUTs | LUT6 | LUT5 | Flop | MUXF | RAMB |  DSP |
++-----------+------------------+------------+---------------------------------+-----------------------------------+---------------+------+------+------+------+------+------+
+| North     |                2 |       104% | (CLBLM_R_X33Y23,CLBLM_L_X36Y26) | u_core(100%)                      |           91% |  34% |   0% |  57% |  22% | NA   | 100% |
+| East      |                0 |       118% | (CLBLM_R_X27Y30,CLBLM_R_X27Y30) | u_core(100%)                      |           25% |  37% |   0% |   6% |   0% | NA   | NA   |
+| South     |                0 |       108% | (CLBLM_R_X25Y26,CLBLM_R_X25Y26) | u_core(100%)                      |            0% |   0% |   0% |  25% |   0% | NA   | NA   |
+| West      |                0 |        85% | (CLBLL_R_X31Y60,CLBLL_R_X31Y60) | u_core(75%),u_core/u_backend(25%) |           75% |   0% |   0% |  50% |   0% | NA   | NA   |
++-----------+------------------+------------+---------------------------------+-----------------------------------+---------------+------+------+------+------+------+------+
+
+
+2. Initial Estimated Router Congestion Reporting
+------------------------------------------------
+
++-----------+------------------+------------+-------------------+------------+---------------+------+------+------+------+------+-----+
+| Direction | Congestion Level | Congestion | Congestion Window | Cell Names | Combined LUTs | LUT6 | LUT5 | Flop | MUXF | BRAM | DSP |
++-----------+------------------+------------+-------------------+------------+---------------+------+------+------+------+------+-----+
+
+
+3. Routed Maximum Level Congestion Reporting
+--------------------------------------------
+
++-----------+------------------+------------+-------------------+------------+---------------+------+------+------+------+------+-----+
+| Direction | Congestion Level | Congestion | Congestion Window | Cell Names | Combined LUTs | LUT6 | LUT5 | Flop | MUXF | RAMB | DSP |
++-----------+------------------+------------+-------------------+------------+---------------+------+------+------+------+------+-----+
+
+
+4. SLR Net Crossing Reporting
+-----------------------------
+
++------------+-----------------------------+
+| Cell Names | Number of Nets crossing SLR |
++------------+-----------------------------+
+* The current part is not an SSI device
+
+
+5. Placed Tile Based Congestion Metric (Vertical)
+-------------------------------------------------
+
++----------------+-----------------+--------------+----------------------+--------------+---------------------+
+|    Tile Name   | RPM Grid Column | RPM Grid Row | Congestion in Window |  Cell Names  | Placer Max Overlap? |
++----------------+-----------------+--------------+----------------------+--------------+---------------------+
+| CLBLM_R_X35Y15 | 90              | 140          | 69%                  | u_core(100%) | N                   |
+| CLBLM_L_X10Y70 | 30              | 83           | 66%                  | u_core(100%) | N                   |
+| CLBLM_L_X10Y30 | 30              | 124          | 64%                  | u_core(100%) | N                   |
+| CLBLM_L_X10Y65 | 30              | 88           | 64%                  | u_core(100%) | N                   |
+| CLBLM_L_X10Y66 | 30              | 87           | 63%                  | u_core(100%) | N                   |
+| CLBLM_R_X35Y11 | 90              | 144          | 63%                  | u_core(100%) | N                   |
+| CLBLM_R_X35Y16 | 90              | 139          | 63%                  | u_core(100%) | N                   |
+| CLBLM_R_X35Y10 | 90              | 145          | 62%                  | u_core(100%) | N                   |
+| CLBLM_R_X35Y25 | 90              | 129          | 62%                  | u_core(100%) | Y                   |
+| CLBLM_R_X35Y12 | 90              | 143          | 61%                  | u_core(100%) | N                   |
++----------------+-----------------+--------------+----------------------+--------------+---------------------+
+
+
+6. Placed Tile Based Congestion Metric (Horizontal)
+---------------------------------------------------
+
++----------------+-----------------+--------------+----------------------+-----------------------------------+---------------------+
+|    Tile Name   | RPM Grid Column | RPM Grid Row | Congestion in Window |             Cell Names            | Placer Max Overlap? |
++----------------+-----------------+--------------+----------------------+-----------------------------------+---------------------+
+| CLBLM_L_X10Y60 | 30              | 93           | 88%                  | u_core(100%)                      | N                   |
+| CLBLM_R_X33Y60 | 84              | 93           | 87%                  | u_core(100%)                      | N                   |
+| CLBLM_R_X35Y25 | 90              | 129          | 85%                  | u_core(100%)                      | Y                   |
+| CLBLM_L_X32Y60 | 81              | 93           | 77%                  | u_core(90%),u_core/u_backend(9%)  | N                   |
+| CLBLM_L_X10Y70 | 30              | 83           | 75%                  | u_core(100%)                      | N                   |
+| CLBLM_L_X10Y65 | 30              | 88           | 74%                  | u_core(100%)                      | N                   |
+| CLBLM_R_X29Y60 | 74              | 93           | 74%                  | u_core(100%)                      | N                   |
+| CLBLL_R_X31Y60 | 79              | 93           | 74%                  | u_core(75%),u_core/u_backend(25%) | N                   |
+| CLBLM_R_X35Y45 | 90              | 109          | 72%                  | u_core(100%)                      | N                   |
+| CLBLM_L_X10Y25 | 30              | 129          | 72%                  | u_core(100%)                      | N                   |
++----------------+-----------------+--------------+----------------------+-----------------------------------+---------------------+
+
+

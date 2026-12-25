@@ -1,0 +1,30 @@
+[run] dot_ref cwd=C:\fa4a_syn4a\dot_ref
+[run] dot_qkv4 cwd=C:\fa4a_syn4a\dot_qkv4
+[run] dot_qkv2 cwd=C:\fa4a_syn4a\dot_qkv2
+[run] dot_qkv0 cwd=C:\fa4a_syn4a\dot_qkv0
+[done] dot_qkv0 rc=0 status=PASS elapsed=246.7s lut=111 ff=66 dsp=0 bram=0 wns=3.288 route_complete=True
+[run] quant_uq8_4_floor cwd=C:\fa4a_syn4a\quant_uq8_4_floor
+[done] dot_ref rc=0 status=PASS elapsed=250.5s lut=8 ff=45 dsp=1 bram=0 wns=4.932 route_complete=True
+[run] quant_uq2_6_rne cwd=C:\fa4a_syn4a\quant_uq2_6_rne
+[done] dot_qkv4 rc=0 status=PASS elapsed=251.7s lut=8 ff=37 dsp=1 bram=0 wns=4.932 route_complete=True
+[run] quant_uq1_15_to_uq1_7_rne cwd=C:\fa4a_syn4a\quant_uq1_15_to_uq1_7_rne
+[done] dot_qkv2 rc=0 status=PASS elapsed=251.8s lut=8 ff=33 dsp=1 bram=0 wns=4.932 route_complete=True
+[done] quant_uq8_4_floor rc=0 status=PASS elapsed=124.8s lut=2 ff=13 dsp=0 bram=0 wns=5.679 route_complete=False
+[done] quant_uq2_6_rne rc=0 status=PASS elapsed=124.0s lut=12 ff=10 dsp=0 bram=0 wns=4.735 route_complete=False
+[done] quant_uq1_15_to_uq1_7_rne rc=0 status=PASS elapsed=123.2s lut=11 ff=10 dsp=0 bram=0 wns=5.679 route_complete=False
+{
+  "schema": "phase4a_synth_v1",
+  "tool": "Vivado 2018.1",
+  "part": "xc7a35tcpg236-1",
+  "period_ns": 10.0,
+  "clk_site": "BUFGCTRL_X0Y16",
+  "max_threads": 4,
+  "xdc_template": "constraints/phase4a_ooc.template.xdc",
+  "constraints": "create_clock 10.000 ns; nonclock input/output max/min 2.000 ns; no timing exceptions",
+  "configs": 8,
+  "rows": 8,
+  "all_pass": true,
+  "elapsed_s": 375.7,
+  "note": "Four dot versions are placed and routed with identical Default directives; four quantizers are synthesis-only and marked accordingly. Standalone micro-units only; no x64 chip-area claim."
+}
+rc=0

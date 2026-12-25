@@ -1,0 +1,46 @@
+{
+  "module": "tile8",
+  "N": 8,
+  "blocks": 1600,
+  "input_beats": 51200,
+  "expected_rows": 12800,
+  "expected_scores": 102400,
+  "raw_rows_parsed": 12800,
+  "raw_scores_parsed": 102400,
+  "first_last_row_edges_from_log": {
+    "first": 35,
+    "last": 51210
+  },
+  "total_edges_inclusive": 51211,
+  "compile": {
+    "cmd": "cd /mnt/c/fa4b/runs/icarus/tile8/dataset && iverilog -g2012 -DTILEN=8 -DNBEATS=51200 -o sim_tile /mnt/c/fa4b/tb/tb_tile_stream.v /mnt/c/fa4b/rtl/fp8.v /mnt/c/fa4b/rtl/tile.v",
+    "rc": 0,
+    "stdout": "",
+    "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000\ufffdhKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000\ufffdN\u0006tM\ufffdn\u007f\f\ufffdFO*g\\\ufffd\ufffdP0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN\ufffdv \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000\ufffdN\u0006t\u00020\n\u0000\n\u0000",
+    "elapsed_s": 0.656
+  },
+  "sim": {
+    "cmd": "cd /mnt/c/fa4b/runs/icarus/tile8/dataset && vvp sim_tile +IN=input.txt +EXP=expected_sum.txt +ERR=expected_err.txt +OUT=raw_rows.txt",
+    "rc": 0,
+    "stdout": "PASS tile_stream N=8 blocks=1600 rows=12800 scores=102400 first_row_edge=35 last_row_edge=51210 total_edges=51211 latency_from_32nd_to_row0=4 row_stride=1 block_ii=32 errors=0\n/mnt/c/fa4b/tb/tb_tile_stream.v:125: $finish called at 512140000 (1ps)\n",
+    "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000\ufffdhKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000\ufffdN\u0006tM\ufffdn\u007f\f\ufffdFO*g\\\ufffd\ufffdP0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN\ufffdv \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000\ufffdN\u0006t\u00020\n\u0000\n\u0000",
+    "elapsed_s": 37.398
+  },
+  "input_sha256": {
+    "input.txt": "71e5099b3a4b3caeb812d59e6813f48a58b0144f76b790c34050d11cf7595f7c",
+    "expected_sum.txt": "bdcd65cd4481f3392ccded932819fbc5bc16d19a15f20baf712a375caa646095",
+    "expected_err.txt": "6c325ffacdf27a50ea48adbb04ed035e08c25748715d3a6bdf86d7dfb3600799"
+  },
+  "output_sha256": {
+    "raw_rows.txt": "f535fce1c6c65491509468b8d9736f09df46ef1cdaad0a6fb9a75b9c3f064c64"
+  },
+  "rtl_sha256": {
+    "rtl/fp8.v": "d8f5c31cc32b25b378bddf04795cb7c9dace7ad2dd00153d86c4305385b50c22",
+    "rtl/tile.v": "cbd853e0fd1568bee051c75fb45b9e3241ae81ad15ce5f642a28d38131b88b19"
+  },
+  "tb_sha256": "68066113563f55e12326ccd7f6cda276371018afef5cac5a3246572700e54da4",
+  "data_mismatch_vs_independent": 0,
+  "results_data_sha256": "4892065139f3d1701f797a1db18d4089741834502b7d2a1ec0ddc52d82e154c3",
+  "matches_model_digest": true,
+  "pass_in_log": true
+}

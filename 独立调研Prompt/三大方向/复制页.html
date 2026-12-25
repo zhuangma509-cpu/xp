@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlashAttention · 三个独立研究窗口</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f6;color:#172d2b;font:16px/1.87 system-ui,'Noto Sans CJK SC',sans-serif}
+main{max-width:1050px;margin:0 auto;padding:34px 28px 70px}header small{font-size:14px;font-weight:650;letter-spacing:1.2px;color:#176553}
+h1{font-size:30px;line-height:1.4;margin:6px 0}p{margin:5px 0 24px;color:#516363;font-size:15px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+button{font:inherit;font-size:15px;padding:12px 10px;border-radius:9px;border:1px solid #d4dedc;cursor:pointer;background:white;color:inherit}
+nav span{margin-right:9px;color:#577c70;font-size:14px}nav button:hover{border-color:#457667}nav button[aria-pressed=true]{background:#103d35;color:white;border-color:#103d35}
+nav button[aria-pressed=true] span{color:#92dcc6}section{margin-top:16px;background:white;border:1px solid #dde3df;border-radius:12px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;padding:16px 34px;border-bottom:1px solid #e3eae7;position:sticky;top:0;background:white;border-radius:12px 12px 0 0;gap:8px;color:#506960;font-size:14px}
+#copy{background:#116650;color:white;border:0;padding:8px 23px;font-weight:600;flex-shrink:0}#copy:hover{background:#0b513e}
+article{padding:24px 38px 38px}article div{white-space:pre-wrap;overflow-wrap:anywhere}article h2{display:none}textarea{width:100%;min-height:240px;font-size:16px}
+@media(max-width:760px){main{padding:18px 13px 50px}h1{font-size:23px}nav{grid-template-columns:1fr;gap:6px}nav button{text-align:left;padding:7px 16px}article{padding:16px}.toolbar{padding:10px 15px}#copy{padding:7px 15px}}
+</style></head>
+<body><main><header><small>FlashAttention　/　AI Infra</small><h1>三个独立研究窗口</h1>
+<p>选一个方向，复制到能联网的新聊天。每份都带有项目背景，可以单独使用。</p></header>
+<nav aria-label="研究方向"><button aria-pressed="false" data-id="0"><span>01</span>整机架构与执行效率</button><button aria-pressed="false" data-id="1"><span>02</span>注意力算法与数值计算</button><button aria-pressed="false" data-id="2"><span>03</span>从 AI Infra 反向找灵感</button></nav><section><div class="toolbar"><span role="status" id="status"></span><button id="copy">复制全文</button></div>
+<textarea hidden readonly aria-label="可手动复制的正文"></textarea><article id="p0"><h2>整机架构与执行效率</h2><div>我在做一个已经有完整实现的 FlashAttention 硬件项目，想请你从整机的角度帮我找尽可能多的改进 idea。如果你来重新组织这台计算引擎，你会怎样让它在有限硬件上更高效地完成一次完整的注意力计算？可以从现有设计出发，也可以完全重新思考。
+
+这是《智能芯片与系统》的课程大作业。Q、K、V 各为 16×32，单头，输入是无符号 Fix_8_8，即 8 位整数、8 位小数。老师要求所有矩阵计算共用唯一一个 8×8 脉动阵列，交付可综合的 Verilog 和软件 Golden Model 做对照。我们目前计算 O = softmax(QKᵀ)V，按行归一化，无掩码，不除以 √32，输出也用 UQ8.8。
+
+我们已经有一套叫 V4-RH 的完整工程。当前每次处理 8 个 Query，依次处理两个各含 8 个 Key 的块。阵列先算分数，在线 Softmax 更新行状态，再复用同一阵列把权重乘到 V 上。32 维输出分成四片计算。后端负责历史结果的修正、归一化和写回，已有数据预取、跨 Query 组重叠和多级流水。
+
+有几组数据能帮助你了解现状。正常样例从接收任务到完成共 1059 拍。阵列忙了 696 拍，其中 4 个长内积任务各 54 拍，16 个短内积任务各 30 拍。按整帧 16384 次有效乘加算，阵列利用率为 24.17%。外部 SRAM 每拍最多传 8 个 16 位字，读写互斥，实际传输 384 拍，其中 230 拍和阵列忙碌重叠。保持内部流水，关闭预取和跨组重叠后是 1250 拍。加入阻塞压力时，这两项优化合计只能把 1325 拍降到 1233 拍。
+
+两种指数模式都通过了整机仿真。目标 FPGA 是 xc7a35tcpg236-1，当前用了 80/90 个 DSP。已有内核独立布局布线报告显示 100 MHz 通过，但时序余量很小，尚无实板测量。我们手里有逐拍轨迹、原始报告和回归测试，可以在后续真正验证各种猜想。
+
+请放开范围联网深挖各种 AI Infra 论文、开源仓库和工程经验。很想知道其他计算平台、其他算子甚至完全不同的系统是怎么解决类似问题的。碰到有意思的项目，可以追到核心实现、设计讨论或优化前后的变化，看看论文之外还有什么值得借鉴。架构、算法、存储、调度与物理实现可以放在一起考虑。
+
+我最想拿到的是你由此想到的、可能让我们这个项目变得更好的具体 idea。简单办法、跨领域迁移、大改动、几个技巧组合后才成立的想法都欢迎。说清它为什么可能有用，有来源的顺手附上原始链接。我们有充足资源在后续批量试错，暂时没把握的想法也请留下。</div></article><article id="p1"><h2>注意力算法与数值计算</h2><div>我在做一个 FlashAttention 硬件项目。想请你回到注意力计算本身，广泛寻找可能有助于改进这个项目的 idea。已有工程能正确执行我们设计的定点算法，但计算方法、数值表示和硬件组织都还有重新思考的空间。哪些信息真正决定了最后的输出？如果从这里出发，能否把整个计算做得更便宜、更快，或者更可靠？
+
+这是《智能芯片与系统》的课程大作业。Q、K、V 各为 16×32，单头，输入为无符号 Fix_8_8，即 8 位整数、8 位小数。老师要求所有矩阵计算共用唯一一个 8×8 脉动阵列，交付可综合的 Verilog 和软件 Golden Model。我们当前按行计算 O = softmax(QKᵀ)V，无掩码，不除以 √32，最终输出为 UQ8.8。课程也鼓励探索不同的指数实现和量化方法。
+
+已有整机 V4-RH 按 8×8 分块，在线维护最大值、分母和加权分子，遇到新的最大值时修正历史状态。QKᵀ 用 37 位累加，未归一化权重和历史缩放系数按 2¹⁵ 缩放。最终每行共享倒数，通过估商和余数校正完成归一化。指数有直接查表和以 2 为底换算两种路径。两者正常样例均为 1059 拍，内核在目标 FPGA 上通过 100 MHz 布线时序，已用 80/90 个 DSP。
+
+我们有两套参照。独立复核中，22 组输入、两种模式共 22528 个硬件仿真输出字均与相应整数规则一致。与 Float64 注意力相比，152 例软件实验的平均绝对误差分别约为 0.00109 和 0.000675。但另一个分数接近、V 差异很大的构造例中，两种误差分别可达约 1.858 和 0.075。
+
+我们还做过定点位宽研究、独立 FP8 点积和阵列，以及 K 按列平移后再量化的实验。一个有意思的现象是，平移使 200 例中全量 FP8 的平均绝对误差下降约 26%，但最坏误差反而上升，独立预处理硬件也很贵。这些扩展还没有接入正式整机。现有样本主要是课程、合成和边界输入。
+
+请广泛联网检索 AI Infra、模型推理、数值计算以及其他你认为可能相关的论文、开源仓库和技术讨论。尤其欢迎从真实代码、其他算子的实现和看似无关的领域发现可迁移的思路。你可以同时改变算法和硬件，也可以跳出我们现在的计算方式。需要放宽原题条件的想法，顺手说明即可。
+
+请把主要篇幅用在你想到的改进 idea 上。看到一个机制时，多想想它在我们这里可以怎样变形、组合，或者能解释什么此前忽略的现象。有出处的请附原始链接。我们后续能做大量实验，不用等到确信有效才提出，允许大胆猜想和彼此矛盾的假设。</div></article><article id="p2"><h2>从 AI Infra 反向找灵感</h2><div>我想请你做一次开放式的 AI Infra 技术探索。我手里有一个小型 FlashAttention 硬件系统，已经跑通，有完整的工程和实验条件。请从整个 AI Infra 生态出发，看看有哪些论文里的思想、开源系统里的工程技巧，甚至其他项目踩过的坑，经过重新理解和改造，可能对我们的项目有帮助。
+
+这个项目来自《智能芯片与系统》课程。Q、K、V 各为 16×32，单头，输入是无符号 Fix_8_8，即 8 位整数、8 位小数。所有矩阵计算必须共用唯一一个 8×8 脉动阵列，最终交付可综合的 Verilog 和软件 Golden Model。当前按行计算 O = softmax(QKᵀ)V，无掩码，不除以 √32，输出 UQ8.8。
+
+现有版本 V4-RH 用一个阵列分时完成两次矩阵乘法，结合分块在线 Softmax、两种指数实现、数据预取、流水调度、历史状态更新和归一化。16 个 Query 分两组处理，K、V 各被读两次。外存每拍最多传 128 bit，读写互斥。正常样例一帧 1059 拍，外存有效传输 384 拍，阵列端到端有效乘加利用率 24.17%。在 xc7a35tcpg236-1 上，两种模式都使用 80/90 个 DSP，内核独立布线通过 100 MHz，余量很小，尚无实板测量。
+
+我们有整数和浮点参考、整机仿真、逐拍轨迹、调度对照、压力测试和物理实现报告。也做过独立 FP8 阵列、定点量化、K 中心化和不同规模的性能分析。有些在常规样本上表现不错的方法，换一种输入分布或加上阻塞后收益就明显变小。目前测试主要依赖课程和合成数据。我们有比较充足的 AI 和实验资源，可以系统地验证大量想法。
+
+这个窗口特别希望你先去看外面的世界。请实际联网，广泛翻阅各种 AI Infra 论文、开源仓库、技术博客、性能分析、PR 和设计讨论。GPU 内核、推理引擎、编译器、分布式训练、专用加速器都可以成为起点，检索过程中遇到更有意思的线索就继续追。也许某个项目解决的是完全不同的任务，却和我们有相似的瓶颈或依赖关系。即使原技术依赖大型系统特有的硬件，也值得想一想其中什么思想在小系统上仍然有用。
+
+最终请围绕“我们可以由此尝试改变什么”来分享你的发现。既欢迎能直接改善计算核心的 idea，也欢迎能改变我们寻找好设计、验证收益或发现隐藏问题的研究方法。尽量多给具体想法，讲清原来的启发和你想到的改造，随手附上能追到原文或代码的链接。对暂时不确定、需要组合才能成立或适合另做扩展的想法，我们也愿意试。</div></article></section></main>
+<script>
+const tabs=Array.from(document.querySelectorAll('nav button')), docs=Array.from(document.querySelectorAll('article')),hint=document.querySelector('#status'),manual=document.querySelector('textarea');
+let current=0;
+const source=i=>docs[i].querySelector('div').textContent;
+function select(i){
+ current=i;tabs.forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);docs[j].hidden=i!==j});
+ manual.hidden=true;hint.textContent='窗口 0'+(i+1)+'　·　'+source(i).length+' 字符';
+}
+tabs.forEach((b,i)=>b.onclick=()=>{select(i);location.hash='0'+(i+1)});
+function follow(){const i=Number(location.hash.slice(1))-1;select(Number.isInteger(i)&&i>=0&&i<3?i:0)}
+window.onhashchange=follow;follow();
+document.querySelector('#copy').onclick=async()=>{
+ const i=current,s=source(i);let ok=false;
+ try{await navigator.clipboard.writeText(s);ok=true}catch{if(current!==i)return;manual.value=s;manual.hidden=false;manual.focus();manual.select();try{ok=document.execCommand('copy')}catch{}}
+ if(current===i){manual.hidden=ok;hint.textContent=ok?'已复制窗口 0'+(i+1)+' 全文':'已选中全文，请手动复制'}
+};
+</script></body></html>

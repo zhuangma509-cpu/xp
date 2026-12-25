@@ -1,0 +1,219 @@
+
+****** Vivado v2018.1 (64-bit)
+  **** SW Build 2188600 on Wed Apr  4 18:40:38 MDT 2018
+  **** IP Build 2185939 on Wed Apr  4 20:55:05 MDT 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source {C:\fa361\qa361\trial361.tcl}
+# proc snapshot361 {dir routed} {
+#     file mkdir $dir
+#     report_timing_summary -delay_type min_max -max_paths 10 -report_unconstrained -file $dir/route_timing.rpt
+#     report_timing -delay_type max -max_paths 50 -nworst 1 -input_pins -file $dir/route_paths_max.rpt
+#     report_timing -delay_type min -max_paths 20 -nworst 1 -input_pins -file $dir/route_paths_min.rpt
+#     check_timing -verbose -file $dir/route_check.rpt
+#     report_clocks -file $dir/route_clocks.rpt
+#     report_utilization -file $dir/route_util.rpt
+#     report_utilization -hierarchical -file $dir/route_util_hier.rpt
+#     if {$routed} {
+#         report_route_status -file $dir/route_status.rpt
+#         report_drc -file $dir/route_drc.rpt
+#     }
+# }
+# proc do361 {dcp step} {
+#     if {$step ni {A B C D}} {error "unsupported step"}
+#     if {![file isfile $dcp]} {error "DCP unavailable"}
+#     foreach f {before after result.dcp} {if {[file exists $f]} {error "reuse of old work dir"}}
+#     set_param general.maxThreads 4
+#     open_checkpoint $dcp
+#     set part [get_property PART [current_design]]
+#     set clk [get_clocks clk]
+#     if {$part ne "xc7a35tcpg236-1" || [llength $clk]!=1 || [llength [get_clocks]]!=1} {error "part or clock mismatch"}
+#     if {abs([get_property PERIOD $clk]-10.0)>0.00001} {error "wrong period"}
+#     # Local 2018.1 adaptation: open_checkpoint leaves the live HD.CLK_SRC query empty even though the
+#     # checkpoint-embedded flash_attention_top_late.xdc declares BUFGCTRL_X0Y16. Reapply that same
+#     # property (no read_xdc, no create_clock) so optimization and restored-clock checks match the source run.
+#     set hd_now ""
+#     catch {set hd_now [get_property HD.CLK_SRC [get_ports clk]]}
+#     if {$hd_now eq ""} {
+#         puts "P361_HD_CLK_SRC_RESTORE expected=BUFGCTRL_X0Y16 source=checkpoint_late_xdc"
+#         set_property HD.CLK_SRC BUFGCTRL_X0Y16 [get_ports clk]
+#         set hd_now [get_property HD.CLK_SRC [get_ports clk]]
+#     }
+#     if {$hd_now ne "BUFGCTRL_X0Y16"} {error "wrong clock source: $hd_now"}
+#     if {[llength [get_ports *]] != 402 || [llength [all_outputs]] != 227 || [llength [all_inputs]] != 175} {
+#         error "interface width mismatch"
+#     }
+#     puts "P361_CONSTRAINTS step=$step part=$part top=[get_property NAME [current_design]] period=[get_property PERIOD $clk] clocks=[llength [get_clocks]] hd_clk_src=$hd_now ports=[llength [get_ports *]] outputs=[llength [all_outputs]] inputs=[llength [all_inputs]]"
+#     puts "P361 INPUT $dcp STEP=$step PART=$part TOP=[current_design]"
+#     snapshot361 before [expr {$step in {A B}}]
+#     if {$step in {A B}} {
+#         if {[llength [get_nets -hierarchical -quiet -filter {ROUTE_STATUS == UNROUTED}]]} {error "input has unrouted nets; inspect route status"}
+#         puts "P361_BEGIN_PHYS"
+#         if {$step eq "A"} {phys_opt_design -directive Default} else {phys_opt_design -directive Explore}
+#         puts "P361_END_PHYS"
+#     } elseif {$step eq "C"} {
+#         route_design -directive Explore
+#     } else {
+#         place_design -directive Explore
+#         route_design -directive Default
+#     }
+#     write_checkpoint result.dcp
+#     snapshot361 after 1
+#     puts "P361_REPORTS_COMPLETE"
+# }
+# if {[catch {
+#     if {$argc!=2} {error "usage: DCP A|B|C|D"}
+#     do361 [file normalize [lindex $argv 0]] [lindex $argv 1]
+# } msg]} {
+#     puts stderr "P361_ERROR $msg"
+#     puts stderr $::errorInfo
+#     exit 1
+# }
+Command: open_checkpoint C:/fa361/input/V3_lut_10ns/route.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.057 . Memory (MB): peak = 241.137 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 2600 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2018.1
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+Reading XDEF placement.
+Reading placer database...
+Reading XDEF routing.
+Read XDEF File: Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 1307.629 ; gain = 27.055
+Restored from archive | CPU: 5.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 1307.629 ; gain = 27.055
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 66 instances were transformed.
+  RAM32M => RAM32M (RAMD32, RAMD32, RAMD32, RAMD32, RAMD32, RAMD32, RAMS32, RAMS32): 66 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2018.1 (64-bit) build 2188600
+open_checkpoint: Time (s): cpu = 00:00:46 ; elapsed = 00:01:02 . Memory (MB): peak = 1307.629 ; gain = 1075.324
+P361_HD_CLK_SRC_RESTORE expected=BUFGCTRL_X0Y16 source=checkpoint_late_xdc
+INFO: [Vivado 12-4761] HD.CLK_SRC property is set on port clk. The net connecting to the port drives either clock PIN or hierarchical black box. Use the create_clock constraint to create a clock on this port prior to setting HD.CLK_SRC. 
+P361_CONSTRAINTS step=A part=xc7a35tcpg236-1 top=checkpoint_route period=10.000 clocks=1 hd_clk_src=BUFGCTRL_X0Y16 ports=402 outputs=227 inputs=175
+P361 INPUT C:/fa361/input/V3_lut_10ns/route.dcp STEP=A PART=xc7a35tcpg236-1 TOP=checkpoint_route
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 4 CPUs
+report_timing_summary: Time (s): cpu = 00:00:21 ; elapsed = 00:00:08 . Memory (MB): peak = 1394.730 ; gain = 87.102
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 4 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 50 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 4 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 20 -nworst 1 -delay_type min -sort_by slack.
+report_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.533 . Memory (MB): peak = 1394.730 ; gain = 0.000
+report_utilization: Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 1394.730 ; gain = 0.000
+report_route_status: Time (s): cpu = 00:00:06 ; elapsed = 00:00:05 . Memory (MB): peak = 1406.941 ; gain = 12.211
+Command: report_drc -file before/route_drc.rpt
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'D:/Xilinx/Vivado/2018.1/data/ip'.
+INFO: [DRC 23-27] Running DRC with 4 threads
+INFO: [Coretcl 2-168] The results of DRC are in file C:/fa361/work/E_V3_lut10_route_physopt_default/before/route_drc.rpt.
+report_drc completed successfully
+report_drc: Time (s): cpu = 00:00:13 ; elapsed = 00:00:08 . Memory (MB): peak = 1518.629 ; gain = 111.688
+P361_BEGIN_PHYS
+Command: phys_opt_design -directive Default
+Attempting to get a license for feature 'Implementation' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7a35t'
+INFO: [Vivado_Tcl 4-241] Physical synthesis in post route mode ( 100.0% nets are fully routed)
+INFO: [Vivado_Tcl 4-137] Directive used for phys_opt_design is: Default
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.037 . Memory (MB): peak = 1518.629 ; gain = 0.000
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 4 CPUs
+INFO: [Physopt 32-668] Current Timing Summary | WNS=-0.621 | TNS=-13.246 | WHS=0.021 | THS=0.000 |
+Phase 1 Physical Synthesis Initialization | Checksum: 286224da0
+
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:11 . Memory (MB): peak = 1518.629 ; gain = 0.000
+WARNING: [Physopt 32-745] Physical Optimization has determined that the magnitude of the negative slack is too large and it is highly unlikely that slack will be improved. Post-Route Physical Optimization is most effective when WNS is above -0.5ns
+
+Phase 2 Critical Path Optimization
+INFO: [Physopt 32-668] Current Timing Summary | WNS=-0.621 | TNS=-13.246 | WHS=0.021 | THS=0.000 |
+INFO: [Physopt 32-702] Processed net u_core/sram_addr[87]_INST_0_i_3_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net u_core/u_backend/fifo_f_reg[7]__0[0]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net u_core/g_waddr[0].lane_sum[7]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net u_core/sram_addr[87]_INST_0_i_7_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net u_core/u_backend/out_f[0]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net u_core/u_backend/out_f[0]_INST_0_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net u_core/u_backend/out_f[0]_INST_0_i_4_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net u_core/sram_addr[86]_INST_0_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net u_core/sram_addr[87]_INST_0_i_3_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net u_core/u_backend/fifo_f_reg[7]__0[0]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net u_core/g_waddr[0].lane_sum[7]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net u_core/sram_addr[87]_INST_0_i_7_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net u_core/u_backend/out_f[0]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net u_core/u_backend/out_f[0]_INST_0_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-735] Processed net u_core/u_backend/out_f[0]_INST_0_i_4_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-668] Current Timing Summary | WNS=-0.610 | TNS=-12.887 | WHS=0.021 | THS=0.000 |
+INFO: [Physopt 32-702] Processed net u_core/u_backend/fifo_f_reg[3]__0[0]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net u_core/u_backend/out_f[0]_INST_0_i_3_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-735] Processed net u_core/sram_addr[86]_INST_0_i_1_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-668] Current Timing Summary | WNS=-0.584 | TNS=-12.613 | WHS=0.021 | THS=0.000 |
+INFO: [Physopt 32-702] Processed net u_core/g_waddr[0].lane_sum[5]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net u_core/sram_addr[86]_INST_0_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-668] Current Timing Summary | WNS=-0.584 | TNS=-12.613 | WHS=0.021 | THS=0.000 |
+Phase 2 Critical Path Optimization | Checksum: 286224da0
+
+Time (s): cpu = 00:01:32 ; elapsed = 00:01:00 . Memory (MB): peak = 1666.637 ; gain = 148.008
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.082 . Memory (MB): peak = 1666.637 ; gain = 0.000
+INFO: [Physopt 32-669] Post Physical Optimization Timing Summary | WNS=-0.584 | TNS=-12.613 | WHS=0.021 | THS=0.000 |
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization   |  WNS Gain (ns)  |  TNS Gain (ns)  |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Critical Path  |          0.037  |          0.633  |            0  |              0  |                     2  |           0  |           1  |  00:00:49  |
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Ending Physical Synthesis Task | Checksum: 286224da0
+
+Time (s): cpu = 00:01:32 ; elapsed = 00:01:00 . Memory (MB): peak = 1666.637 ; gain = 148.008
+INFO: [Common 17-83] Releasing license: Implementation
+56 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+phys_opt_design completed successfully
+phys_opt_design: Time (s): cpu = 00:01:36 ; elapsed = 00:01:03 . Memory (MB): peak = 1666.637 ; gain = 148.008
+INFO: [Common 17-600] The following parameters have non-default value.
+general.maxThreads
+P361_END_PHYS
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Writing placer database...
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Write XDEF Complete: Time (s): cpu = 00:00:16 ; elapsed = 00:00:06 . Memory (MB): peak = 1666.637 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/fa361/work/E_V3_lut10_route_physopt_default/result.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:18 ; elapsed = 00:00:10 . Memory (MB): peak = 1666.637 ; gain = 0.000
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 4 CPUs
+report_timing_summary: Time (s): cpu = 00:00:32 ; elapsed = 00:00:11 . Memory (MB): peak = 1666.637 ; gain = 0.000
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 4 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 50 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 4 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 20 -nworst 1 -delay_type min -sort_by slack.
+report_utilization: Time (s): cpu = 00:00:07 ; elapsed = 00:00:06 . Memory (MB): peak = 1666.637 ; gain = 0.000
+report_utilization: Time (s): cpu = 00:00:07 ; elapsed = 00:00:06 . Memory (MB): peak = 1666.637 ; gain = 0.000
+report_utilization: Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1666.637 ; gain = 0.000
+Command: report_drc -file after/route_drc.rpt
+INFO: [DRC 23-27] Running DRC with 4 threads
+INFO: [Coretcl 2-168] The results of DRC are in file C:/fa361/work/E_V3_lut10_route_physopt_default/after/route_drc.rpt.
+report_drc completed successfully
+report_drc: Time (s): cpu = 00:00:15 ; elapsed = 00:00:06 . Memory (MB): peak = 1666.637 ; gain = 0.000
+P361_REPORTS_COMPLETE
+# exit 0
+INFO: [Common 17-206] Exiting Vivado at Tue Dec 22 10:30:59 2026...

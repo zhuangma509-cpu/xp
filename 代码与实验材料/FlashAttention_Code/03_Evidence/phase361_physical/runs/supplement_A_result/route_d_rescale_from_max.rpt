@@ -1,0 +1,659 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2018.1 (win64) Build 2188600 Wed Apr  4 18:40:38 MDT 2018
+| Date         : Tue Dec 22 10:48:08 2026
+| Host         : LAPTOP-VB5LG4O6 running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type max -from [get_pins -quiet u_core/u_backend/d_rescale_issued_reg/C] -max_paths 10 -nworst 1 -input_pins -sort_by slack -file {C:\fa361\work\supp2_A_out/route_d_rescale_from_max.rpt}
+| Design       : flash_attention_top
+| Device       : 7a35t-cpg236
+| Speed File   : -1  PRODUCTION 1.21 2018-02-08
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.256ns  (required time - arrival time)
+  Source:                 u_core/u_backend/d_rescale_issued_reg/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg/A[5]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.831ns  (logic 1.621ns (20.699%)  route 6.210ns (79.301%))
+  Logic Levels:           6  (LUT2=1 LUT3=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        0.051ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.523ns = ( 11.523 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.552ns
+    Clock Pessimism Removal (CPR):    0.080ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.552     1.552    u_core/u_backend/clk
+    SLICE_X38Y98         FDCE                                         r  u_core/u_backend/d_rescale_issued_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X38Y98         FDCE (Prop_fdce_C_Q)         0.478     2.030 f  u_core/u_backend/d_rescale_issued_reg/Q
+                         net (fo=8, routed)           0.634     2.664    u_core/u_backend/d_rescale_issued_reg_n_0
+    SLICE_X39Y98                                                      f  u_core/u_backend/u_vpu_i_929/I2
+    SLICE_X39Y98         LUT3 (Prop_lut3_I2_O)        0.295     2.959 r  u_core/u_backend/u_vpu_i_929/O
+                         net (fo=104, routed)         0.882     3.842    u_core/u_backend/u_vpu_i_929_n_0
+    SLICE_X37Y103                                                     r  u_core/u_backend/u_vpu_i_439/I1
+    SLICE_X37Y103        LUT2 (Prop_lut2_I1_O)        0.150     3.992 r  u_core/u_backend/u_vpu_i_439/O
+                         net (fo=3, routed)           0.910     4.902    u_core/u_backend/u_vpu/in_alpha8[2]
+    SLICE_X33Y103                                                     r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110/I1
+    SLICE_X33Y103        LUT4 (Prop_lut4_I1_O)        0.326     5.228 r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110/O
+                         net (fo=1, routed)           0.479     5.706    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110_n_0
+    SLICE_X33Y103                                                     r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104/I4
+    SLICE_X33Y103        LUT5 (Prop_lut5_I4_O)        0.124     5.830 f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104/O
+                         net (fo=3, routed)           0.740     6.570    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104_n_0
+    SLICE_X35Y101                                                     f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84/I0
+    SLICE_X35Y101        LUT6 (Prop_lut6_I0_O)        0.124     6.694 f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84/O
+                         net (fo=128, routed)         1.550     8.244    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84_n_0
+    SLICE_X52Y96                                                      f  u_core/u_backend/u_vpu/g_mul[7].u_mul_i_46/I1
+    SLICE_X52Y96         LUT6 (Prop_lut6_I1_O)        0.124     8.368 r  u_core/u_backend/u_vpu/g_mul[7].u_mul_i_46/O
+                         net (fo=3, routed)           1.015     9.383    u_core/u_backend/u_vpu/g_mul[7].u_mul/y[5]
+    DSP48_X1Y34          DSP48E1                                      r  u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg/A[5]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=24920, unset)        1.523    11.523    u_core/u_backend/u_vpu/g_mul[7].u_mul/clk
+    DSP48_X1Y34          DSP48E1                                      r  u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg/CLK
+                         clock pessimism              0.080    11.603    
+                         clock uncertainty           -0.035    11.567    
+    DSP48_X1Y34          DSP48E1 (Setup_dsp48e1_CLK_A[5])
+                                                     -1.928     9.639    u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg
+  -------------------------------------------------------------------
+                         required time                          9.639    
+                         arrival time                          -9.383    
+  -------------------------------------------------------------------
+                         slack                                  0.256    
+
+Slack (MET) :             0.366ns  (required time - arrival time)
+  Source:                 u_core/u_backend/d_rescale_issued_reg/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/u_vpu/g_mul[4].u_mul/mi_reg/A[3]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.652ns  (logic 1.621ns (21.183%)  route 6.031ns (78.817%))
+  Logic Levels:           6  (LUT2=1 LUT3=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.018ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.526ns = ( 11.526 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.552ns
+    Clock Pessimism Removal (CPR):    0.008ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.552     1.552    u_core/u_backend/clk
+    SLICE_X38Y98         FDCE                                         r  u_core/u_backend/d_rescale_issued_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X38Y98         FDCE (Prop_fdce_C_Q)         0.478     2.030 f  u_core/u_backend/d_rescale_issued_reg/Q
+                         net (fo=8, routed)           0.634     2.664    u_core/u_backend/d_rescale_issued_reg_n_0
+    SLICE_X39Y98                                                      f  u_core/u_backend/u_vpu_i_929/I2
+    SLICE_X39Y98         LUT3 (Prop_lut3_I2_O)        0.295     2.959 r  u_core/u_backend/u_vpu_i_929/O
+                         net (fo=104, routed)         0.882     3.842    u_core/u_backend/u_vpu_i_929_n_0
+    SLICE_X37Y103                                                     r  u_core/u_backend/u_vpu_i_439/I1
+    SLICE_X37Y103        LUT2 (Prop_lut2_I1_O)        0.150     3.992 r  u_core/u_backend/u_vpu_i_439/O
+                         net (fo=3, routed)           0.910     4.902    u_core/u_backend/u_vpu/in_alpha8[2]
+    SLICE_X33Y103                                                     r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110/I1
+    SLICE_X33Y103        LUT4 (Prop_lut4_I1_O)        0.326     5.228 r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110/O
+                         net (fo=1, routed)           0.479     5.706    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110_n_0
+    SLICE_X33Y103                                                     r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104/I4
+    SLICE_X33Y103        LUT5 (Prop_lut5_I4_O)        0.124     5.830 f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104/O
+                         net (fo=3, routed)           0.740     6.570    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104_n_0
+    SLICE_X35Y101                                                     f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84/I0
+    SLICE_X35Y101        LUT6 (Prop_lut6_I0_O)        0.124     6.694 f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84/O
+                         net (fo=128, routed)         1.205     7.899    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84_n_0
+    SLICE_X21Y100                                                     f  u_core/u_backend/u_vpu/g_mul[4].u_mul_i_48/I3
+    SLICE_X21Y100        LUT6 (Prop_lut6_I3_O)        0.124     8.023 r  u_core/u_backend/u_vpu/g_mul[4].u_mul_i_48/O
+                         net (fo=3, routed)           1.181     9.204    u_core/u_backend/u_vpu/g_mul[4].u_mul/y[3]
+    DSP48_X0Y36          DSP48E1                                      r  u_core/u_backend/u_vpu/g_mul[4].u_mul/mi_reg/A[3]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=24920, unset)        1.526    11.526    u_core/u_backend/u_vpu/g_mul[4].u_mul/clk
+    DSP48_X0Y36          DSP48E1                                      r  u_core/u_backend/u_vpu/g_mul[4].u_mul/mi_reg/CLK
+                         clock pessimism              0.008    11.534    
+                         clock uncertainty           -0.035    11.498    
+    DSP48_X0Y36          DSP48E1 (Setup_dsp48e1_CLK_A[3])
+                                                     -1.928     9.570    u_core/u_backend/u_vpu/g_mul[4].u_mul/mi_reg
+  -------------------------------------------------------------------
+                         required time                          9.570    
+                         arrival time                          -9.204    
+  -------------------------------------------------------------------
+                         slack                                  0.366    
+
+Slack (MET) :             0.449ns  (required time - arrival time)
+  Source:                 u_core/u_backend/d_rescale_issued_reg/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/u_vpu/g_mul[7].u_mul/mi_reg/A[5]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.642ns  (logic 1.621ns (21.210%)  route 6.021ns (78.790%))
+  Logic Levels:           6  (LUT2=1 LUT3=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        0.055ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.527ns = ( 11.527 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.552ns
+    Clock Pessimism Removal (CPR):    0.080ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.552     1.552    u_core/u_backend/clk
+    SLICE_X38Y98         FDCE                                         r  u_core/u_backend/d_rescale_issued_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X38Y98         FDCE (Prop_fdce_C_Q)         0.478     2.030 f  u_core/u_backend/d_rescale_issued_reg/Q
+                         net (fo=8, routed)           0.634     2.664    u_core/u_backend/d_rescale_issued_reg_n_0
+    SLICE_X39Y98                                                      f  u_core/u_backend/u_vpu_i_929/I2
+    SLICE_X39Y98         LUT3 (Prop_lut3_I2_O)        0.295     2.959 r  u_core/u_backend/u_vpu_i_929/O
+                         net (fo=104, routed)         0.882     3.842    u_core/u_backend/u_vpu_i_929_n_0
+    SLICE_X37Y103                                                     r  u_core/u_backend/u_vpu_i_439/I1
+    SLICE_X37Y103        LUT2 (Prop_lut2_I1_O)        0.150     3.992 r  u_core/u_backend/u_vpu_i_439/O
+                         net (fo=3, routed)           0.910     4.902    u_core/u_backend/u_vpu/in_alpha8[2]
+    SLICE_X33Y103                                                     r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110/I1
+    SLICE_X33Y103        LUT4 (Prop_lut4_I1_O)        0.326     5.228 r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110/O
+                         net (fo=1, routed)           0.479     5.706    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110_n_0
+    SLICE_X33Y103                                                     r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104/I4
+    SLICE_X33Y103        LUT5 (Prop_lut5_I4_O)        0.124     5.830 f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104/O
+                         net (fo=3, routed)           0.740     6.570    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104_n_0
+    SLICE_X35Y101                                                     f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84/I0
+    SLICE_X35Y101        LUT6 (Prop_lut6_I0_O)        0.124     6.694 f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84/O
+                         net (fo=128, routed)         1.550     8.244    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84_n_0
+    SLICE_X52Y96                                                      f  u_core/u_backend/u_vpu/g_mul[7].u_mul_i_46/I1
+    SLICE_X52Y96         LUT6 (Prop_lut6_I1_O)        0.124     8.368 r  u_core/u_backend/u_vpu/g_mul[7].u_mul_i_46/O
+                         net (fo=3, routed)           0.826     9.194    u_core/u_backend/u_vpu/g_mul[7].u_mul/y[5]
+    DSP48_X1Y36          DSP48E1                                      r  u_core/u_backend/u_vpu/g_mul[7].u_mul/mi_reg/A[5]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=24920, unset)        1.527    11.527    u_core/u_backend/u_vpu/g_mul[7].u_mul/clk
+    DSP48_X1Y36          DSP48E1                                      r  u_core/u_backend/u_vpu/g_mul[7].u_mul/mi_reg/CLK
+                         clock pessimism              0.080    11.607    
+                         clock uncertainty           -0.035    11.571    
+    DSP48_X1Y36          DSP48E1 (Setup_dsp48e1_CLK_A[5])
+                                                     -1.928     9.643    u_core/u_backend/u_vpu/g_mul[7].u_mul/mi_reg
+  -------------------------------------------------------------------
+                         required time                          9.643    
+                         arrival time                          -9.194    
+  -------------------------------------------------------------------
+                         slack                                  0.449    
+
+Slack (MET) :             0.483ns  (required time - arrival time)
+  Source:                 u_core/u_backend/d_rescale_issued_reg/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/u_vpu/g_mul[1].u_mul/mi_reg/B[1]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.721ns  (logic 1.517ns (19.647%)  route 6.204ns (80.353%))
+  Logic Levels:           7  (LUT2=1 LUT3=2 LUT4=1 LUT5=2 LUT6=1)
+  Clock Path Skew:        -0.017ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.527ns = ( 11.527 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.552ns
+    Clock Pessimism Removal (CPR):    0.008ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.552     1.552    u_core/u_backend/clk
+    SLICE_X38Y98         FDCE                                         r  u_core/u_backend/d_rescale_issued_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X38Y98         FDCE (Prop_fdce_C_Q)         0.478     2.030 f  u_core/u_backend/d_rescale_issued_reg/Q
+                         net (fo=8, routed)           0.634     2.664    u_core/u_backend/d_rescale_issued_reg_n_0
+    SLICE_X39Y98                                                      f  u_core/u_backend/u_vpu_i_929/I2
+    SLICE_X39Y98         LUT3 (Prop_lut3_I2_O)        0.295     2.959 r  u_core/u_backend/u_vpu_i_929/O
+                         net (fo=104, routed)         1.122     4.082    u_core/u_backend/u_vpu_i_929_n_0
+    SLICE_X35Y104                                                     r  u_core/u_backend/u_vpu_i_420/I1
+    SLICE_X35Y104        LUT2 (Prop_lut2_I1_O)        0.124     4.206 r  u_core/u_backend/u_vpu_i_420/O
+                         net (fo=3, routed)           1.121     5.326    u_core/u_backend/u_vpu/in_alpha8[21]
+    SLICE_X28Y103                                                     r  u_core/u_backend/u_vpu/g_mul[1].u_mul_i_76/I0
+    SLICE_X28Y103        LUT4 (Prop_lut4_I0_O)        0.124     5.450 r  u_core/u_backend/u_vpu/g_mul[1].u_mul_i_76/O
+                         net (fo=1, routed)           0.444     5.894    u_core/u_backend/u_vpu/g_mul[1].u_mul_i_76_n_0
+    SLICE_X28Y103                                                     r  u_core/u_backend/u_vpu/g_mul[1].u_mul_i_74/I4
+    SLICE_X28Y103        LUT5 (Prop_lut5_I4_O)        0.124     6.018 r  u_core/u_backend/u_vpu/g_mul[1].u_mul_i_74/O
+                         net (fo=2, routed)           0.709     6.727    u_core/u_backend/u_vpu/g_mul[1].u_mul_i_74_n_0
+    SLICE_X27Y100                                                     r  u_core/u_backend/u_vpu/g_mul[1].u_mul_i_52/I1
+    SLICE_X27Y100        LUT3 (Prop_lut3_I1_O)        0.124     6.851 f  u_core/u_backend/u_vpu/g_mul[1].u_mul_i_52/O
+                         net (fo=34, routed)          1.048     7.899    u_core/u_backend/u_vpu/g_mul[1].use_zero
+    SLICE_X10Y96                                                      f  u_core/u_backend/u_vpu/g_mul[1].u_mul_i_54/I5
+    SLICE_X10Y96         LUT6 (Prop_lut6_I5_O)        0.124     8.023 r  u_core/u_backend/u_vpu/g_mul[1].u_mul_i_54/O
+                         net (fo=1, routed)           0.466     8.489    u_core/u_backend/u_vpu/g_mul[1].u_mul_i_54_n_0
+    SLICE_X10Y96                                                      r  u_core/u_backend/u_vpu/g_mul[1].u_mul_i_17/I0
+    SLICE_X10Y96         LUT5 (Prop_lut5_I0_O)        0.124     8.613 r  u_core/u_backend/u_vpu/g_mul[1].u_mul_i_17/O
+                         net (fo=1, routed)           0.660     9.273    u_core/u_backend/u_vpu/g_mul[1].u_mul/x[18]
+    DSP48_X0Y38          DSP48E1                                      r  u_core/u_backend/u_vpu/g_mul[1].u_mul/mi_reg/B[1]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=24920, unset)        1.527    11.527    u_core/u_backend/u_vpu/g_mul[1].u_mul/clk
+    DSP48_X0Y38          DSP48E1                                      r  u_core/u_backend/u_vpu/g_mul[1].u_mul/mi_reg/CLK
+                         clock pessimism              0.008    11.535    
+                         clock uncertainty           -0.035    11.499    
+    DSP48_X0Y38          DSP48E1 (Setup_dsp48e1_CLK_B[1])
+                                                     -1.743     9.756    u_core/u_backend/u_vpu/g_mul[1].u_mul/mi_reg
+  -------------------------------------------------------------------
+                         required time                          9.756    
+                         arrival time                          -9.273    
+  -------------------------------------------------------------------
+                         slack                                  0.483    
+
+Slack (MET) :             0.500ns  (required time - arrival time)
+  Source:                 u_core/u_backend/d_rescale_issued_reg/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/u_vpu/g_mul[1].u_mul/mi_reg/A[13]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.519ns  (logic 1.621ns (21.560%)  route 5.898ns (78.440%))
+  Logic Levels:           6  (LUT2=1 LUT3=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.017ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.527ns = ( 11.527 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.552ns
+    Clock Pessimism Removal (CPR):    0.008ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.552     1.552    u_core/u_backend/clk
+    SLICE_X38Y98         FDCE                                         r  u_core/u_backend/d_rescale_issued_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X38Y98         FDCE (Prop_fdce_C_Q)         0.478     2.030 f  u_core/u_backend/d_rescale_issued_reg/Q
+                         net (fo=8, routed)           0.634     2.664    u_core/u_backend/d_rescale_issued_reg_n_0
+    SLICE_X39Y98                                                      f  u_core/u_backend/u_vpu_i_929/I2
+    SLICE_X39Y98         LUT3 (Prop_lut3_I2_O)        0.295     2.959 r  u_core/u_backend/u_vpu_i_929/O
+                         net (fo=104, routed)         0.882     3.842    u_core/u_backend/u_vpu_i_929_n_0
+    SLICE_X37Y103                                                     r  u_core/u_backend/u_vpu_i_439/I1
+    SLICE_X37Y103        LUT2 (Prop_lut2_I1_O)        0.150     3.992 r  u_core/u_backend/u_vpu_i_439/O
+                         net (fo=3, routed)           0.910     4.902    u_core/u_backend/u_vpu/in_alpha8[2]
+    SLICE_X33Y103                                                     r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110/I1
+    SLICE_X33Y103        LUT4 (Prop_lut4_I1_O)        0.326     5.228 r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110/O
+                         net (fo=1, routed)           0.479     5.706    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110_n_0
+    SLICE_X33Y103                                                     r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104/I4
+    SLICE_X33Y103        LUT5 (Prop_lut5_I4_O)        0.124     5.830 f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104/O
+                         net (fo=3, routed)           0.740     6.570    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104_n_0
+    SLICE_X35Y101                                                     f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84/I0
+    SLICE_X35Y101        LUT6 (Prop_lut6_I0_O)        0.124     6.694 f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84/O
+                         net (fo=128, routed)         1.297     7.991    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84_n_0
+    SLICE_X19Y103                                                     f  u_core/u_backend/u_vpu/g_mul[1].u_mul_i_38/I1
+    SLICE_X19Y103        LUT6 (Prop_lut6_I1_O)        0.124     8.115 r  u_core/u_backend/u_vpu/g_mul[1].u_mul_i_38/O
+                         net (fo=3, routed)           0.956     9.071    u_core/u_backend/u_vpu/g_mul[1].u_mul/y[13]
+    DSP48_X0Y38          DSP48E1                                      r  u_core/u_backend/u_vpu/g_mul[1].u_mul/mi_reg/A[13]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=24920, unset)        1.527    11.527    u_core/u_backend/u_vpu/g_mul[1].u_mul/clk
+    DSP48_X0Y38          DSP48E1                                      r  u_core/u_backend/u_vpu/g_mul[1].u_mul/mi_reg/CLK
+                         clock pessimism              0.008    11.535    
+                         clock uncertainty           -0.035    11.499    
+    DSP48_X0Y38          DSP48E1 (Setup_dsp48e1_CLK_A[13])
+                                                     -1.928     9.571    u_core/u_backend/u_vpu/g_mul[1].u_mul/mi_reg
+  -------------------------------------------------------------------
+                         required time                          9.571    
+                         arrival time                          -9.071    
+  -------------------------------------------------------------------
+                         slack                                  0.500    
+
+Slack (MET) :             0.519ns  (required time - arrival time)
+  Source:                 u_core/u_backend/d_rescale_issued_reg/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/u_vpu/g_mul[1].u_mul/mi_reg/A[0]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.500ns  (logic 1.621ns (21.612%)  route 5.879ns (78.388%))
+  Logic Levels:           6  (LUT2=1 LUT3=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.017ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.527ns = ( 11.527 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.552ns
+    Clock Pessimism Removal (CPR):    0.008ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.552     1.552    u_core/u_backend/clk
+    SLICE_X38Y98         FDCE                                         r  u_core/u_backend/d_rescale_issued_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X38Y98         FDCE (Prop_fdce_C_Q)         0.478     2.030 f  u_core/u_backend/d_rescale_issued_reg/Q
+                         net (fo=8, routed)           0.634     2.664    u_core/u_backend/d_rescale_issued_reg_n_0
+    SLICE_X39Y98                                                      f  u_core/u_backend/u_vpu_i_929/I2
+    SLICE_X39Y98         LUT3 (Prop_lut3_I2_O)        0.295     2.959 r  u_core/u_backend/u_vpu_i_929/O
+                         net (fo=104, routed)         0.882     3.842    u_core/u_backend/u_vpu_i_929_n_0
+    SLICE_X37Y103                                                     r  u_core/u_backend/u_vpu_i_439/I1
+    SLICE_X37Y103        LUT2 (Prop_lut2_I1_O)        0.150     3.992 r  u_core/u_backend/u_vpu_i_439/O
+                         net (fo=3, routed)           0.910     4.902    u_core/u_backend/u_vpu/in_alpha8[2]
+    SLICE_X33Y103                                                     r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110/I1
+    SLICE_X33Y103        LUT4 (Prop_lut4_I1_O)        0.326     5.228 r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110/O
+                         net (fo=1, routed)           0.479     5.706    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110_n_0
+    SLICE_X33Y103                                                     r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104/I4
+    SLICE_X33Y103        LUT5 (Prop_lut5_I4_O)        0.124     5.830 f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104/O
+                         net (fo=3, routed)           0.740     6.570    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104_n_0
+    SLICE_X35Y101                                                     f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84/I0
+    SLICE_X35Y101        LUT6 (Prop_lut6_I0_O)        0.124     6.694 f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84/O
+                         net (fo=128, routed)         1.219     7.913    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84_n_0
+    SLICE_X19Y103                                                     f  u_core/u_backend/u_vpu/g_mul[1].u_mul_i_51/I3
+    SLICE_X19Y103        LUT6 (Prop_lut6_I3_O)        0.124     8.037 r  u_core/u_backend/u_vpu/g_mul[1].u_mul_i_51/O
+                         net (fo=3, routed)           1.015     9.052    u_core/u_backend/u_vpu/g_mul[1].u_mul/y[0]
+    DSP48_X0Y38          DSP48E1                                      r  u_core/u_backend/u_vpu/g_mul[1].u_mul/mi_reg/A[0]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=24920, unset)        1.527    11.527    u_core/u_backend/u_vpu/g_mul[1].u_mul/clk
+    DSP48_X0Y38          DSP48E1                                      r  u_core/u_backend/u_vpu/g_mul[1].u_mul/mi_reg/CLK
+                         clock pessimism              0.008    11.535    
+                         clock uncertainty           -0.035    11.499    
+    DSP48_X0Y38          DSP48E1 (Setup_dsp48e1_CLK_A[0])
+                                                     -1.928     9.571    u_core/u_backend/u_vpu/g_mul[1].u_mul/mi_reg
+  -------------------------------------------------------------------
+                         required time                          9.571    
+                         arrival time                          -9.052    
+  -------------------------------------------------------------------
+                         slack                                  0.519    
+
+Slack (MET) :             0.520ns  (required time - arrival time)
+  Source:                 u_core/u_backend/d_rescale_issued_reg/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg/A[3]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.567ns  (logic 1.621ns (21.421%)  route 5.946ns (78.579%))
+  Logic Levels:           6  (LUT2=1 LUT3=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        0.051ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.523ns = ( 11.523 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.552ns
+    Clock Pessimism Removal (CPR):    0.080ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.552     1.552    u_core/u_backend/clk
+    SLICE_X38Y98         FDCE                                         r  u_core/u_backend/d_rescale_issued_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X38Y98         FDCE (Prop_fdce_C_Q)         0.478     2.030 f  u_core/u_backend/d_rescale_issued_reg/Q
+                         net (fo=8, routed)           0.634     2.664    u_core/u_backend/d_rescale_issued_reg_n_0
+    SLICE_X39Y98                                                      f  u_core/u_backend/u_vpu_i_929/I2
+    SLICE_X39Y98         LUT3 (Prop_lut3_I2_O)        0.295     2.959 r  u_core/u_backend/u_vpu_i_929/O
+                         net (fo=104, routed)         0.882     3.842    u_core/u_backend/u_vpu_i_929_n_0
+    SLICE_X37Y103                                                     r  u_core/u_backend/u_vpu_i_439/I1
+    SLICE_X37Y103        LUT2 (Prop_lut2_I1_O)        0.150     3.992 r  u_core/u_backend/u_vpu_i_439/O
+                         net (fo=3, routed)           0.910     4.902    u_core/u_backend/u_vpu/in_alpha8[2]
+    SLICE_X33Y103                                                     r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110/I1
+    SLICE_X33Y103        LUT4 (Prop_lut4_I1_O)        0.326     5.228 r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110/O
+                         net (fo=1, routed)           0.479     5.706    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110_n_0
+    SLICE_X33Y103                                                     r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104/I4
+    SLICE_X33Y103        LUT5 (Prop_lut5_I4_O)        0.124     5.830 f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104/O
+                         net (fo=3, routed)           0.740     6.570    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104_n_0
+    SLICE_X35Y101                                                     f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84/I0
+    SLICE_X35Y101        LUT6 (Prop_lut6_I0_O)        0.124     6.694 f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84/O
+                         net (fo=128, routed)         1.197     7.892    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84_n_0
+    SLICE_X49Y97                                                      f  u_core/u_backend/u_vpu/g_mul[7].u_mul_i_48/I3
+    SLICE_X49Y97         LUT6 (Prop_lut6_I3_O)        0.124     8.016 r  u_core/u_backend/u_vpu/g_mul[7].u_mul_i_48/O
+                         net (fo=3, routed)           1.104     9.119    u_core/u_backend/u_vpu/g_mul[7].u_mul/y[3]
+    DSP48_X1Y34          DSP48E1                                      r  u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg/A[3]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=24920, unset)        1.523    11.523    u_core/u_backend/u_vpu/g_mul[7].u_mul/clk
+    DSP48_X1Y34          DSP48E1                                      r  u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg/CLK
+                         clock pessimism              0.080    11.603    
+                         clock uncertainty           -0.035    11.567    
+    DSP48_X1Y34          DSP48E1 (Setup_dsp48e1_CLK_A[3])
+                                                     -1.928     9.639    u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg
+  -------------------------------------------------------------------
+                         required time                          9.639    
+                         arrival time                          -9.119    
+  -------------------------------------------------------------------
+                         slack                                  0.520    
+
+Slack (MET) :             0.526ns  (required time - arrival time)
+  Source:                 u_core/u_backend/d_rescale_issued_reg/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg/A[8]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.562ns  (logic 1.621ns (21.437%)  route 5.941ns (78.563%))
+  Logic Levels:           6  (LUT2=1 LUT3=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        0.051ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.523ns = ( 11.523 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.552ns
+    Clock Pessimism Removal (CPR):    0.080ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.552     1.552    u_core/u_backend/clk
+    SLICE_X38Y98         FDCE                                         r  u_core/u_backend/d_rescale_issued_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X38Y98         FDCE (Prop_fdce_C_Q)         0.478     2.030 f  u_core/u_backend/d_rescale_issued_reg/Q
+                         net (fo=8, routed)           0.634     2.664    u_core/u_backend/d_rescale_issued_reg_n_0
+    SLICE_X39Y98                                                      f  u_core/u_backend/u_vpu_i_929/I2
+    SLICE_X39Y98         LUT3 (Prop_lut3_I2_O)        0.295     2.959 r  u_core/u_backend/u_vpu_i_929/O
+                         net (fo=104, routed)         0.882     3.842    u_core/u_backend/u_vpu_i_929_n_0
+    SLICE_X37Y103                                                     r  u_core/u_backend/u_vpu_i_439/I1
+    SLICE_X37Y103        LUT2 (Prop_lut2_I1_O)        0.150     3.992 r  u_core/u_backend/u_vpu_i_439/O
+                         net (fo=3, routed)           0.910     4.902    u_core/u_backend/u_vpu/in_alpha8[2]
+    SLICE_X33Y103                                                     r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110/I1
+    SLICE_X33Y103        LUT4 (Prop_lut4_I1_O)        0.326     5.228 r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110/O
+                         net (fo=1, routed)           0.479     5.706    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110_n_0
+    SLICE_X33Y103                                                     r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104/I4
+    SLICE_X33Y103        LUT5 (Prop_lut5_I4_O)        0.124     5.830 f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104/O
+                         net (fo=3, routed)           0.740     6.570    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104_n_0
+    SLICE_X35Y101                                                     f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84/I0
+    SLICE_X35Y101        LUT6 (Prop_lut6_I0_O)        0.124     6.694 f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84/O
+                         net (fo=128, routed)         1.284     7.979    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84_n_0
+    SLICE_X49Y96                                                      f  u_core/u_backend/u_vpu/g_mul[7].u_mul_i_43/I3
+    SLICE_X49Y96         LUT6 (Prop_lut6_I3_O)        0.124     8.103 r  u_core/u_backend/u_vpu/g_mul[7].u_mul_i_43/O
+                         net (fo=3, routed)           1.011     9.114    u_core/u_backend/u_vpu/g_mul[7].u_mul/y[8]
+    DSP48_X1Y34          DSP48E1                                      r  u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg/A[8]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=24920, unset)        1.523    11.523    u_core/u_backend/u_vpu/g_mul[7].u_mul/clk
+    DSP48_X1Y34          DSP48E1                                      r  u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg/CLK
+                         clock pessimism              0.080    11.603    
+                         clock uncertainty           -0.035    11.567    
+    DSP48_X1Y34          DSP48E1 (Setup_dsp48e1_CLK_A[8])
+                                                     -1.928     9.639    u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg
+  -------------------------------------------------------------------
+                         required time                          9.639    
+                         arrival time                          -9.114    
+  -------------------------------------------------------------------
+                         slack                                  0.526    
+
+Slack (MET) :             0.526ns  (required time - arrival time)
+  Source:                 u_core/u_backend/d_rescale_issued_reg/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg/A[12]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.562ns  (logic 1.621ns (21.438%)  route 5.941ns (78.562%))
+  Logic Levels:           6  (LUT2=1 LUT3=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        0.051ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.523ns = ( 11.523 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.552ns
+    Clock Pessimism Removal (CPR):    0.080ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.552     1.552    u_core/u_backend/clk
+    SLICE_X38Y98         FDCE                                         r  u_core/u_backend/d_rescale_issued_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X38Y98         FDCE (Prop_fdce_C_Q)         0.478     2.030 f  u_core/u_backend/d_rescale_issued_reg/Q
+                         net (fo=8, routed)           0.634     2.664    u_core/u_backend/d_rescale_issued_reg_n_0
+    SLICE_X39Y98                                                      f  u_core/u_backend/u_vpu_i_929/I2
+    SLICE_X39Y98         LUT3 (Prop_lut3_I2_O)        0.295     2.959 r  u_core/u_backend/u_vpu_i_929/O
+                         net (fo=104, routed)         0.882     3.842    u_core/u_backend/u_vpu_i_929_n_0
+    SLICE_X37Y103                                                     r  u_core/u_backend/u_vpu_i_439/I1
+    SLICE_X37Y103        LUT2 (Prop_lut2_I1_O)        0.150     3.992 r  u_core/u_backend/u_vpu_i_439/O
+                         net (fo=3, routed)           0.910     4.902    u_core/u_backend/u_vpu/in_alpha8[2]
+    SLICE_X33Y103                                                     r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110/I1
+    SLICE_X33Y103        LUT4 (Prop_lut4_I1_O)        0.326     5.228 r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110/O
+                         net (fo=1, routed)           0.479     5.706    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110_n_0
+    SLICE_X33Y103                                                     r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104/I4
+    SLICE_X33Y103        LUT5 (Prop_lut5_I4_O)        0.124     5.830 f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104/O
+                         net (fo=3, routed)           0.740     6.570    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104_n_0
+    SLICE_X35Y101                                                     f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84/I0
+    SLICE_X35Y101        LUT6 (Prop_lut6_I0_O)        0.124     6.694 f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84/O
+                         net (fo=128, routed)         1.323     8.017    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84_n_0
+    SLICE_X53Y96                                                      f  u_core/u_backend/u_vpu/g_mul[7].u_mul_i_39/I1
+    SLICE_X53Y96         LUT6 (Prop_lut6_I1_O)        0.124     8.141 r  u_core/u_backend/u_vpu/g_mul[7].u_mul_i_39/O
+                         net (fo=3, routed)           0.973     9.114    u_core/u_backend/u_vpu/g_mul[7].u_mul/y[12]
+    DSP48_X1Y34          DSP48E1                                      r  u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg/A[12]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=24920, unset)        1.523    11.523    u_core/u_backend/u_vpu/g_mul[7].u_mul/clk
+    DSP48_X1Y34          DSP48E1                                      r  u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg/CLK
+                         clock pessimism              0.080    11.603    
+                         clock uncertainty           -0.035    11.567    
+    DSP48_X1Y34          DSP48E1 (Setup_dsp48e1_CLK_A[12])
+                                                     -1.928     9.639    u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg
+  -------------------------------------------------------------------
+                         required time                          9.639    
+                         arrival time                          -9.114    
+  -------------------------------------------------------------------
+                         slack                                  0.526    
+
+Slack (MET) :             0.537ns  (required time - arrival time)
+  Source:                 u_core/u_backend/d_rescale_issued_reg/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg/A[6]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.550ns  (logic 1.621ns (21.470%)  route 5.929ns (78.530%))
+  Logic Levels:           6  (LUT2=1 LUT3=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        0.051ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.523ns = ( 11.523 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.552ns
+    Clock Pessimism Removal (CPR):    0.080ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.552     1.552    u_core/u_backend/clk
+    SLICE_X38Y98         FDCE                                         r  u_core/u_backend/d_rescale_issued_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X38Y98         FDCE (Prop_fdce_C_Q)         0.478     2.030 f  u_core/u_backend/d_rescale_issued_reg/Q
+                         net (fo=8, routed)           0.634     2.664    u_core/u_backend/d_rescale_issued_reg_n_0
+    SLICE_X39Y98                                                      f  u_core/u_backend/u_vpu_i_929/I2
+    SLICE_X39Y98         LUT3 (Prop_lut3_I2_O)        0.295     2.959 r  u_core/u_backend/u_vpu_i_929/O
+                         net (fo=104, routed)         0.882     3.842    u_core/u_backend/u_vpu_i_929_n_0
+    SLICE_X37Y103                                                     r  u_core/u_backend/u_vpu_i_439/I1
+    SLICE_X37Y103        LUT2 (Prop_lut2_I1_O)        0.150     3.992 r  u_core/u_backend/u_vpu_i_439/O
+                         net (fo=3, routed)           0.910     4.902    u_core/u_backend/u_vpu/in_alpha8[2]
+    SLICE_X33Y103                                                     r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110/I1
+    SLICE_X33Y103        LUT4 (Prop_lut4_I1_O)        0.326     5.228 r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110/O
+                         net (fo=1, routed)           0.479     5.706    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_110_n_0
+    SLICE_X33Y103                                                     r  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104/I4
+    SLICE_X33Y103        LUT5 (Prop_lut5_I4_O)        0.124     5.830 f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104/O
+                         net (fo=3, routed)           0.740     6.570    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_104_n_0
+    SLICE_X35Y101                                                     f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84/I0
+    SLICE_X35Y101        LUT6 (Prop_lut6_I0_O)        0.124     6.694 f  u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84/O
+                         net (fo=128, routed)         1.355     8.049    u_core/u_backend/u_vpu/g_mul[0].u_mul_i_84_n_0
+    SLICE_X52Y96                                                      f  u_core/u_backend/u_vpu/g_mul[7].u_mul_i_45/I1
+    SLICE_X52Y96         LUT6 (Prop_lut6_I1_O)        0.124     8.173 r  u_core/u_backend/u_vpu/g_mul[7].u_mul_i_45/O
+                         net (fo=3, routed)           0.929     9.102    u_core/u_backend/u_vpu/g_mul[7].u_mul/y[6]
+    DSP48_X1Y34          DSP48E1                                      r  u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg/A[6]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=24920, unset)        1.523    11.523    u_core/u_backend/u_vpu/g_mul[7].u_mul/clk
+    DSP48_X1Y34          DSP48E1                                      r  u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg/CLK
+                         clock pessimism              0.080    11.603    
+                         clock uncertainty           -0.035    11.567    
+    DSP48_X1Y34          DSP48E1 (Setup_dsp48e1_CLK_A[6])
+                                                     -1.928     9.639    u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg
+  -------------------------------------------------------------------
+                         required time                          9.639    
+                         arrival time                          -9.102    
+  -------------------------------------------------------------------
+                         slack                                  0.537    
+
+
+
+

@@ -1,0 +1,70 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2018.1 (win64) Build 2188600 Wed Apr  4 18:40:38 MDT 2018
+| Date         : Tue Dec 22 10:48:08 2026
+| Host         : LAPTOP-VB5LG4O6 running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type max -from [get_pins -quiet {u_core/u_backend/fifo_f_reg[7][0]/C}] -max_paths 10 -nworst 1 -input_pins -sort_by slack -file {C:\fa361\work\supp2_A_out/route_fifo_f7_0_from_max.rpt}
+| Design       : flash_attention_top
+| Device       : 7a35t-cpg236
+| Speed File   : -1  PRODUCTION 1.21 2018-02-08
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             6.574ns  (required time - arrival time)
+  Source:                 u_core/u_backend/fifo_f_reg[7][0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/head_reg[131]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        3.294ns  (logic 1.096ns (33.268%)  route 2.198ns (66.732%))
+  Logic Levels:           3  (LUT5=1 LUT6=1 MUXF7=1)
+  Clock Path Skew:        -0.038ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.601ns = ( 11.601 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.727ns
+    Clock Pessimism Removal (CPR):    0.088ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.727     1.727    u_core/u_backend/clk
+    SLICE_X19Y131        FDRE                                         r  u_core/u_backend/fifo_f_reg[7][0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X19Y131        FDRE (Prop_fdre_C_Q)         0.456     2.183 r  u_core/u_backend/fifo_f_reg[7][0]/Q
+                         net (fo=1, routed)           0.635     2.818    u_core/u_backend/fifo_f_reg[7]__0[0]
+    SLICE_X19Y132                                                     r  u_core/u_backend/head[131]_i_7/I1
+    SLICE_X19Y132        LUT6 (Prop_lut6_I1_O)        0.124     2.942 r  u_core/u_backend/head[131]_i_7/O
+                         net (fo=1, routed)           0.000     2.942    u_core/u_backend/head[131]_i_7_n_0
+    SLICE_X19Y132                                                     r  u_core/u_backend/head_reg[131]_i_3/I1
+    SLICE_X19Y132        MUXF7 (Prop_muxf7_I1_O)      0.217     3.159 r  u_core/u_backend/head_reg[131]_i_3/O
+                         net (fo=1, routed)           0.291     3.450    u_core/u_backend/head_reg[131]_i_3_n_0
+    SLICE_X17Y132                                                     r  u_core/u_backend/head[131]_i_1/I4
+    SLICE_X17Y132        LUT5 (Prop_lut5_I4_O)        0.299     3.749 r  u_core/u_backend/head[131]_i_1/O
+                         net (fo=1, routed)           1.272     5.021    u_core/u_backend/head[131]_i_1_n_0
+    SLICE_X12Y120        FDRE                                         r  u_core/u_backend/head_reg[131]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=24920, unset)        1.601    11.601    u_core/u_backend/clk
+    SLICE_X12Y120        FDRE                                         r  u_core/u_backend/head_reg[131]/C
+                         clock pessimism              0.088    11.689    
+                         clock uncertainty           -0.035    11.654    
+    SLICE_X12Y120        FDRE (Setup_fdre_C_D)       -0.058    11.596    u_core/u_backend/head_reg[131]
+  -------------------------------------------------------------------
+                         required time                         11.596    
+                         arrival time                          -5.021    
+  -------------------------------------------------------------------
+                         slack                                  6.574    
+
+
+
+

@@ -1,0 +1,161 @@
+# Phase 3.6 version=V4-RH(joint) manifest=V4-RH.json build_id=p36-joint-590ef4d17082 formal_top=rtl/phase3/flash_attention_top.v exp=0 prefetch=1 cross=1 profile=normal case=sample
+# manifest build_id=p36-joint-590ef4d17082; version=V4-RH/joint
+# === source: custom_monitor tb_p35_full.sv (XSim 2018.1) ===
+# Phase 3.6 version=V4-RH(joint) manifest=V4-RH.json build_id=p36-joint-590ef4d17082 formal_top=rtl/phase3/flash_attention_top.v exp=0 prefetch=1 cross=1 profile=normal case=sample
+# top=tb_p3_e0p1c1 defines=['P35_BLOCK_SM']
+# xsim run rc=0 duration_s=15.966 timed_out=False snapshot=sim_tb
+--- stdout ---
+
+
+****** xsim v2018.1 (64-bit)
+
+  **** SW Build 2188600 on Wed Apr  4 18:40:38 MDT 2018
+
+  **** IP Build 2185939 on Wed Apr  4 20:55:05 MDT 2018
+
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+
+
+source xsim.dir/sim_tb/xsim_script.tcl
+
+# xsim {sim_tb} -autoloadwcfg -tclbatch {run.tcl}
+
+Vivado Simulator 2018.1
+
+Time resolution is 1 ps
+
+source run.tcl
+
+## run all
+
+PASS: exp=0 prefetch=1 cross=1 stress=0 cycles=1059
+
+$finish called at time : 13230 ns : File "C:/fa36tmp/p32120_matrix_custom_V4_RH_e0p1c1_normal/work/src/tb_p35_full.sv" Line 615
+
+## quit
+
+INFO: [Common 17-206] Exiting xsim at Mon Dec 21 20:32:46 2026...
+
+
+--- stderr ---
+
+
+# === source: official unmodified tb_flash_attention.v + simple_sram_8port.v (XSim 2018.1) ===
+# Phase 3.6 version=V4-RH(joint) manifest=V4-RH.json build_id=p36-joint-590ef4d17082 formal_top=rtl/phase3/flash_attention_top.v exp=0 prefetch=1 cross=1 profile=normal case=sample; cfg=e0p1c1
+# xsim run rc=0 duration_s=12.218 timed_out=False snapshot=sim_tb
+--- stdout ---
+
+
+****** xsim v2018.1 (64-bit)
+
+  **** SW Build 2188600 on Wed Apr  4 18:40:38 MDT 2018
+
+  **** IP Build 2185939 on Wed Apr  4 20:55:05 MDT 2018
+
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+
+
+source xsim.dir/sim_tb/xsim_script.tcl
+
+# xsim {sim_tb} -autoloadwcfg -tclbatch {run.tcl}
+
+Vivado Simulator 2018.1
+
+Time resolution is 1 ps
+
+source run.tcl
+
+## run all
+
+PASS: all 512 output words match golden (1059 compute cycles)
+
+$finish called at time : 13190 ns : File "C:/fa36tmp/p32120_matrix_official_V4_RH_e0p1c1/work/src/tb_flash_attention.v" Line 200
+
+## quit
+
+INFO: [Common 17-206] Exiting xsim at Mon Dec 21 20:33:17 2026...
+
+
+--- stderr ---
+
+
+--- custom summary ---
+exp_mode=0
+prefetch=1
+cross=1
+stress=0
+status=PASS
+cycles=1059
+read_q=64
+read_k=128
+read_v=128
+writes=64
+unique_words=512
+mac=16384
+mismatches=0
+first_mismatch=-1
+dup=0
+bad_addr=0
+bad_region=0
+post_done_wr=0
+protocol_errors=0
+errors_dut=0
+errors_total=0
+dut_cycles=1059
+done_cycle=1059
+first_write_cycle=507
+last_write_cycle=1057
+dut_writes=64
+dut_unique=512
+dut_read_q=64
+dut_read_k=128
+dut_read_v=128
+fifo_peak=1
+arb_conflict_cycles=0
+arb_max_read_block=0
+first_conflict_cycle=0
+bank_wait_cycles=79
+write_bp_cycles=0
+prefetch_overlap_cycles=230
+wait_cycles=143
+stress_row_bp_hits=0
+stress_row_bp_cycles=0
+stress_pause_hits=0
+stress_pause_cycles=0
+stress_sm_stall_hits=0
+stress_sm_stall_cycles=0
+stress_k1_delay_hit=0
+stress_k1_delay_cycles=0
+stress_write_hold_hit=0
+stress_write_hold_cycles=0
+stress_cross_delay_hit=0
+stress_cross_delay_cycles=0
+vpu_mul_lanes=1222
+vpu_bypass_lanes=330
+vpu_zero_lanes=0
+vpu_beats_mode0=2
+vpu_beats_mode1=64
+vpu_beats_mode2=64
+vpu_beats_mode3=64
+hist_writes=64
+u1_writes=64
+u_merges=64
+corr_enq=64
+inv_tx=2
+inv_even_out=8
+inv_odd_out=8
+sm_go_count=2
+sm_exp_batches=17
+sm_alpha_batches=1
+sm_p_batches=16
+sm_valid_batches=16
+sm_txn_go=4
+sm_txn_alpha=2
+sm_txn_p=32
+sm_grp0_exp=17
+sm_grp0_p=16
+sm_grp1_exp=17
+sm_grp1_p=16
+

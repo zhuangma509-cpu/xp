@@ -1,0 +1,141 @@
+{
+  "out": "C:\\fa4c\\pkg\\runs\\icarus\\datasets",
+  "all200": {
+    "tag": "all200_mid_to_tile4",
+    "frames": 200,
+    "raw_input": "inputs/raw/qkv.npy + inputs/raw/fresh.npy [200,3,16,32]",
+    "k_source": "frame indices 0..199, channel 1",
+    "q_source": "inputs/baseline4b/results/codes.npy[:,0]",
+    "mid_expected_source": "independent model/model4c.py encode_mid_codes (checked equal to 4B mid.npy)",
+    "tile_expected_source": "inputs/baseline4b/results/model.npy[1] (checked equal to independent tile4_expected)",
+    "counts": {
+      "mid_input_words": 25600,
+      "mid_output_words": 25600,
+      "mid_codes": 102400,
+      "q_words": 102400,
+      "tile_blocks": 3200,
+      "tile_rows": 12800,
+      "tile_scores": 51200
+    },
+    "direct_expected_source": "independent model4c encode_direct_codes(raw K) (checked equal to 4B codes.npy[:,1])",
+    "hashes": {
+      "mid_in.txt": "c76545a96d79b7bd6f110b9dc34fb5369313fefd8b15f0557b8d0a9630445c7a",
+      "mid_exp.txt": "09815bdfc60cdf8d7764a00eb2f38f96691cac440057a9a3925d350a7dbad488",
+      "direct_exp.txt": "fecbe51523f2156d4541503af21a2f2cb2075dd507fd295f65ad65351a0acfe4",
+      "q_words.txt": "e7ac68cb75d6c19a64b05b5d4ab6a967c5b30fbdefef55d40c795ffeb68bd2c5",
+      "tile_sum_exp.txt": "b5ff129741f25b4e644779f40a813268d522febbbaccc9b1047c5aca0ea8fd02"
+    }
+  },
+  "cases": {
+    "sample": {
+      "tag": "sample",
+      "raw_indices": [
+        0
+      ],
+      "names": [
+        "sample"
+      ],
+      "frames": 1,
+      "beats_per_frame": 128,
+      "input_words": 128,
+      "expected_mid_words": 128,
+      "independent_mid_matches_4b": true,
+      "hashes": {
+        "input.txt": "be032fe1d3476382408aa1847cd7353f00d3bea58f0003c8edf3d8f23a55f15c",
+        "expected_mid.txt": "f89545bb51458d8b49172594ed43c191bdf61d5aa9268c93a7e66dcc06fca5b1"
+      }
+    },
+    "edge_k_lsb": {
+      "tag": "edge_k_lsb",
+      "raw_indices": [
+        146
+      ],
+      "names": [
+        "edge_k_lsb"
+      ],
+      "frames": 1,
+      "beats_per_frame": 128,
+      "input_words": 128,
+      "expected_mid_words": 128,
+      "independent_mid_matches_4b": true,
+      "hashes": {
+        "input.txt": "57cf66343b358ac0f9d9886969b173112ae8113a2d135359cf1e9cf87e69340a",
+        "expected_mid.txt": "92176021ce7291b3341417ad1d817e9d0e8e10ec011b39b20d988b29f689551c"
+      }
+    },
+    "fresh_near_00": {
+      "tag": "fresh_near_00",
+      "raw_indices": [
+        176
+      ],
+      "names": [
+        "fresh_near_00"
+      ],
+      "frames": 1,
+      "beats_per_frame": 128,
+      "input_words": 128,
+      "expected_mid_words": 128,
+      "independent_mid_matches_4b": true,
+      "hashes": {
+        "input.txt": "be89e474d79958c215e492cfe3fbfa3237eebc082f177b84ddb954677a7ff0c2",
+        "expected_mid.txt": "790d1bf3bdc3a376b9f79026aeca3462383fb66aefe8ff2895115933fbfaa05d"
+      }
+    },
+    "fresh_wide_02": {
+      "tag": "fresh_wide_02",
+      "raw_indices": [
+        170
+      ],
+      "names": [
+        "fresh_wide_02"
+      ],
+      "frames": 1,
+      "beats_per_frame": 128,
+      "input_words": 128,
+      "expected_mid_words": 128,
+      "independent_mid_matches_4b": true,
+      "hashes": {
+        "input.txt": "fd4d87d05d6d3b7d79def2f706624ead1141b65a612c7cee0f589bbaed127648",
+        "expected_mid.txt": "f0330e2b47b664821c7ffec98fb382bc6fb07fa892ffaf4a7657b2faeb33cc73"
+      }
+    }
+  },
+  "consecutive_0_1": {
+    "tag": "consecutive_0_1",
+    "raw_indices": [
+      0,
+      1
+    ],
+    "names": [
+      "sample",
+      "zero"
+    ],
+    "frames": 2,
+    "beats_per_frame": 128,
+    "input_words": 256,
+    "expected_mid_words": 256,
+    "independent_mid_matches_4b": true,
+    "hashes": {
+      "input.txt": "b6ee03b3807e6e2b46186e03dc658a32e573ff6b6ee5accc363c2ce100c51a5d",
+      "expected_mid.txt": "bc50eb75dd6b3d973e0dcd2d0fe9fe350fdc1a9d4bed83c23eaf0b67925d94dd"
+    }
+  },
+  "ctrl": {
+    "names": [
+      "constant_col",
+      "odd_extreme_sum",
+      "last_row_refresh",
+      "cross_block_extreme",
+      "pos_neg_residual",
+      "bubbles_data",
+      "consecutive_a",
+      "consecutive_b"
+    ],
+    "hashes": {
+      "ctrl_in.txt": "5ab41509245f2c865cd3aed0ccdb48626f07898af8d88e817cfee80b0226a33c",
+      "ctrl_exp.txt": "e114ee479cb4baf4c21c9b33829fee0464c51623fab16a63e83f802808004ad7",
+      "consecutive_in.txt": "345da74e8b5fd69ed56bf1e525d7717310298f57310d136be268ead01340d950",
+      "consecutive_exp.txt": "28feb9541184651df8717337125a72c0e1bc4a9bbee4739165cec395cc03c6a0"
+    }
+  }
+}

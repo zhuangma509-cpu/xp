@@ -1,0 +1,11 @@
+# Phase 5 Closeout Corrections (Phase 6 Section 2)
+
+- Original frozen `FlashAttention_Phase5_Review.zip` (SHA-256 `4b6012ae8f006d945a58c03efbf16f0f7ac856508da42dca070edbc00ab8dd6a`) is untouched.
+- All files under `evidence/` and `4c_closeout/` are **100% byte-identical** to the original Phase 5 archive (`0` modified files).
+- Three exact corrections applied and propagated across scripts, parameters, tables, figures, reports, verifier, and manifest:
+  1. **2.1 Model provenance & validation framing**: fixed `model/events_params.csv` (`P33`/`P34`/`P36` real P=0/C=0 trace paths/lines & frozen RTL rules, added `P34b` `request_v1_late_latency`, 47 rows total); reframed normal P/C exact hits as switch-configuration consistency checks (`switch_consistency_check_normal`, not 7 independent holdout validations; E1 identical cycles not an independent architectural change); fixed `model_scheduler.py` per-block MAC notes (`QK=2048`, `PV feature=512`, `PV block=2048`, frame `8192`); explicitly documented aggregate backend/FIFO abstraction boundary and PV prepare/wait vs effective compute start.
+  2. **2.2 K-priority traversal cost**: preserved conditional `384->320 beats` / `6144->5120 B` estimate (no whole-chip speedup claim); replaced unproven `1400 B` lower-bound claim with frozen RTL core numerical state for 1 extra Q group (`u_mem 1120 B + d1_arr 19 B + m0 37 B = 9408 bit = 1176 B`, excluding valid/tag/control/mux/port overhead, NOT complete hardware cost); reframed `1400 B` (`u_mem+hist_mem`) and `1796 B` (full slice) as implementation-specific storage-duplication estimates rather than strict lower bounds; added loader `q/a/b_cache` (`3 x 512 B`) capacity & cross-Q-group overwrite analysis (`results/traversal_traffic.csv`, 31 rows).
+  3. **2.3 Figure 3 annotation**: fixed Panel A x-axis from `words / 128-bit beat` to `words per beat, UQ8.8` with explicit tick labels `4 (64-bit, hyp.)`, `8 (128-bit, actual)`, `16 (256-bit, hyp.)`, and explicit measured (`s=8, M=8 T=1059`) vs model-estimate (`1027`, `2187`, etc.) labels.
+
+- Total modified files vs original Phase 5 (excluding `manifest.sha256` and these closeout diff files): `31`. Full old/new SHA-256 table in `closeout_diff_hashes.csv`.
+- Re-verification after sealing manifest: G0-G6 `PHASE5 VERIFY PASS`, 6/6 negative tests `NEGATIVE TESTS PASS`.

@@ -1,0 +1,31 @@
+{
+  "rng": "numpy.random.default_rng(42317)",
+  "amps": [
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    96,
+    256
+  ],
+  "per_amp": 12,
+  "cases": 96,
+  "order": "for amp in amps, for j in 0..11: Q,K,V rng.integers(0,256*amp,(16,32),int64); j%3=0 normal,1 near (K[8:16]=clip(K[0:8]+rng.integers(-2,3,(8,32)),0,65535)),2 outlier (K[j,0]=65535,V[j,1]=65535)",
+  "stress.npy": {
+    "sha256": "35f709916879f6699f475ae3c656d108fc6919884424d84e19def057f4e5e1ff",
+    "bytes": 1179776,
+    "shape": [
+      96,
+      3,
+      16,
+      32
+    ],
+    "dtype": "int64"
+  },
+  "stress_meta.csv": {
+    "sha256": "74c53bcabcd6089a4deaef0925969da140ab0f3540994f2ef53e41389464440a",
+    "rows": 96
+  }
+}

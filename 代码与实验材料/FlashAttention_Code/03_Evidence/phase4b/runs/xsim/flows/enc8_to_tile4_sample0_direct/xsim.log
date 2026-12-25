@@ -1,0 +1,23 @@
+#-----------------------------------------------------------
+# xsim v2018.1 (64-bit)
+# SW Build 2188600 on Wed Apr  4 18:40:38 MDT 2018
+# IP Build 2185939 on Wed Apr  4 20:55:05 MDT 2018
+# Start of session at: Tue Dec 22 19:12:07 2026
+# Process ID: 32124
+# Current directory: C:/fa4b_work/xs_flow_enc_to_tile4
+# Command line: xsim.exe -mode tcl -source {xsim.dir/sim_tb/xsim_script.tcl}
+# Log file: C:/fa4b_work/xs_flow_enc_to_tile4/xsim.log
+# Journal file: C:/fa4b_work/xs_flow_enc_to_tile4\xsim.jou
+#-----------------------------------------------------------
+source xsim.dir/sim_tb/xsim_script.tcl
+# xsim {sim_tb} -testplusarg "RAW=raw_qk.txt" -testplusarg "CODES=expected_codes.txt" -testplusarg "EXP=expected_scores.txt" -testplusarg "OUT=flow_trace.txt" -autoloadwcfg -tclbatch {run.tcl}
+Vivado Simulator 2018.1
+Time resolution is 1 ps
+source run.tcl
+## log_wave -r /*
+## run all
+ENC_PHASE PASS count=1024 first_code=3a last_code=39 errors=0
+PASS enc_to_tile4 enc_count=1024 total_rows=64 scores=256 first_row_edge=35 last_row_edge=518 errors=0
+$finish called at time : 15506 ns : File "C:/fa4b_work/xs_flow_enc_to_tile4/tb_enc_to_tile4.v" Line 196
+## quit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 22 19:12:19 2026...

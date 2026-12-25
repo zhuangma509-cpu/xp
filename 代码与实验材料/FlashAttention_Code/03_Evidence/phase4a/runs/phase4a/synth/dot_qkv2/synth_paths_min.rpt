@@ -1,0 +1,644 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2018.1 (win64) Build 2188600 Wed Apr  4 18:40:38 MDT 2018
+| Date         : Tue Dec 22 12:57:48 2026
+| Host         : LAPTOP-VB5LG4O6 running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type min -max_paths 15 -sort_by slack -input_pins -file synth_paths_min.rpt
+| Design       : synth_dot_qkv2
+| Device       : 7a35t-cpg236
+| Speed File   : -1  PRODUCTION 1.21 2018-02-08
+------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.272ns  (arrival time - required time)
+  Source:                 u_dot/in_count_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dot/in_count_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.349ns  (logic 0.210ns (60.227%)  route 0.139ns (39.773%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.410     0.410    u_dot/clk
+                         FDRE                                         r  u_dot/in_count_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dot/in_count_reg[3]/Q
+                         net (fo=3, unplaced)         0.139     0.661    u_dot/in_count[3]
+                                                                      r  u_dot/in_count[4]_i_1/I4
+                         LUT5 (Prop_lut5_I4_O)        0.098     0.759 r  u_dot/in_count[4]_i_1/O
+                         net (fo=1, unplaced)         0.000     0.759    u_dot/in_count[4]_i_1_n_0
+                         FDRE                                         r  u_dot/in_count_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.432     0.432    u_dot/clk
+                         FDRE                                         r  u_dot/in_count_reg[4]/C
+                         clock pessimism              0.000     0.432    
+                         FDRE (Hold_fdre_C_D)         0.055     0.487    u_dot/in_count_reg[4]
+  -------------------------------------------------------------------
+                         required time                         -0.487    
+                         arrival time                           0.759    
+  -------------------------------------------------------------------
+                         slack                                  0.272    
+
+Slack (MET) :             0.275ns  (arrival time - required time)
+  Source:                 u_dot/in_count_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dot/in_count_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.352ns  (logic 0.213ns (60.566%)  route 0.139ns (39.434%))
+  Logic Levels:           1  (LUT4=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.410     0.410    u_dot/clk
+                         FDRE                                         r  u_dot/in_count_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dot/in_count_reg[3]/Q
+                         net (fo=3, unplaced)         0.139     0.661    u_dot/in_count[3]
+                                                                      r  u_dot/in_count[3]_i_1/I3
+                         LUT4 (Prop_lut4_I3_O)        0.101     0.762 r  u_dot/in_count[3]_i_1/O
+                         net (fo=1, unplaced)         0.000     0.762    u_dot/in_count[3]_i_1_n_0
+                         FDRE                                         r  u_dot/in_count_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.432     0.432    u_dot/clk
+                         FDRE                                         r  u_dot/in_count_reg[3]/C
+                         clock pessimism              0.000     0.432    
+                         FDRE (Hold_fdre_C_D)         0.055     0.487    u_dot/in_count_reg[3]
+  -------------------------------------------------------------------
+                         required time                         -0.487    
+                         arrival time                           0.762    
+  -------------------------------------------------------------------
+                         slack                                  0.275    
+
+Slack (MET) :             0.276ns  (arrival time - required time)
+  Source:                 u_dot/in_count_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dot/in_count_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.353ns  (logic 0.210ns (59.508%)  route 0.143ns (40.492%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.410     0.410    u_dot/clk
+                         FDRE                                         r  u_dot/in_count_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dot/in_count_reg[1]/Q
+                         net (fo=5, unplaced)         0.143     0.665    u_dot/in_count[1]
+                                                                      r  u_dot/in_count[1]_i_1/I1
+                         LUT2 (Prop_lut2_I1_O)        0.098     0.763 r  u_dot/in_count[1]_i_1/O
+                         net (fo=1, unplaced)         0.000     0.763    u_dot/in_count[1]_i_1_n_0
+                         FDRE                                         r  u_dot/in_count_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.432     0.432    u_dot/clk
+                         FDRE                                         r  u_dot/in_count_reg[1]/C
+                         clock pessimism              0.000     0.432    
+                         FDRE (Hold_fdre_C_D)         0.055     0.487    u_dot/in_count_reg[1]
+  -------------------------------------------------------------------
+                         required time                         -0.487    
+                         arrival time                           0.763    
+  -------------------------------------------------------------------
+                         slack                                  0.276    
+
+Slack (MET) :             0.276ns  (arrival time - required time)
+  Source:                 u_dot/in_count_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dot/in_count_reg[2]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.353ns  (logic 0.210ns (59.508%)  route 0.143ns (40.492%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.410     0.410    u_dot/clk
+                         FDRE                                         r  u_dot/in_count_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dot/in_count_reg[1]/Q
+                         net (fo=5, unplaced)         0.143     0.665    u_dot/in_count[1]
+                                                                      r  u_dot/in_count[2]_i_1/I2
+                         LUT3 (Prop_lut3_I2_O)        0.098     0.763 r  u_dot/in_count[2]_i_1/O
+                         net (fo=1, unplaced)         0.000     0.763    u_dot/in_count[2]_i_1_n_0
+                         FDRE                                         r  u_dot/in_count_reg[2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.432     0.432    u_dot/clk
+                         FDRE                                         r  u_dot/in_count_reg[2]/C
+                         clock pessimism              0.000     0.432    
+                         FDRE (Hold_fdre_C_D)         0.055     0.487    u_dot/in_count_reg[2]
+  -------------------------------------------------------------------
+                         required time                         -0.487    
+                         arrival time                           0.763    
+  -------------------------------------------------------------------
+                         slack                                  0.276    
+
+Slack (MET) :             0.281ns  (arrival time - required time)
+  Source:                 u_dot/in_count_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dot/in_count_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.358ns  (logic 0.213ns (59.567%)  route 0.145ns (40.433%))
+  Logic Levels:           1  (LUT1=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.410     0.410    u_dot/clk
+                         FDRE                                         r  u_dot/in_count_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 f  u_dot/in_count_reg[0]/Q
+                         net (fo=6, unplaced)         0.145     0.667    u_dot/in_count[0]
+                                                                      f  u_dot/in_count[0]_i_1/I0
+                         LUT1 (Prop_lut1_I0_O)        0.101     0.768 r  u_dot/in_count[0]_i_1/O
+                         net (fo=1, unplaced)         0.000     0.768    u_dot/in_count[0]_i_1_n_0
+                         FDRE                                         r  u_dot/in_count_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.432     0.432    u_dot/clk
+                         FDRE                                         r  u_dot/in_count_reg[0]/C
+                         clock pessimism              0.000     0.432    
+                         FDRE (Hold_fdre_C_D)         0.055     0.487    u_dot/in_count_reg[0]
+  -------------------------------------------------------------------
+                         required time                         -0.487    
+                         arrival time                           0.768    
+  -------------------------------------------------------------------
+                         slack                                  0.281    
+
+Slack (MET) :             0.342ns  (arrival time - required time)
+  Source:                 u_dot/prod_valid_r_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dot/out_valid_r_reg/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.418ns  (logic 0.210ns (50.212%)  route 0.208ns (49.789%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.410     0.410    u_dot/clk
+                         FDRE                                         r  u_dot/prod_valid_r_reg/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dot/prod_valid_r_reg/Q
+                         net (fo=4, unplaced)         0.208     0.730    u_dot/prod_valid_r
+                                                                      r  u_dot/out_valid_r_i_1/I1
+                         LUT3 (Prop_lut3_I1_O)        0.098     0.828 r  u_dot/out_valid_r_i_1/O
+                         net (fo=1, unplaced)         0.000     0.828    u_dot/out_valid_r_i_1_n_0
+                         FDRE                                         r  u_dot/out_valid_r_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.432     0.432    u_dot/clk
+                         FDRE                                         r  u_dot/out_valid_r_reg/C
+                         clock pessimism              0.000     0.432    
+                         FDRE (Hold_fdre_C_D)         0.055     0.487    u_dot/out_valid_r_reg
+  -------------------------------------------------------------------
+                         required time                         -0.487    
+                         arrival time                           0.828    
+  -------------------------------------------------------------------
+                         slack                                  0.342    
+
+Slack (MET) :             0.422ns  (arrival time - required time)
+  Source:                 u_dot/in_count_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dot/prod_last_r_reg/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.498ns  (logic 0.210ns (42.142%)  route 0.288ns (57.858%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.410     0.410    u_dot/clk
+                         FDRE                                         r  u_dot/in_count_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dot/in_count_reg[3]/Q
+                         net (fo=3, unplaced)         0.288     0.810    u_dot/in_count[3]
+                                                                      r  u_dot/prod_last_r_i_1/I1
+                         LUT5 (Prop_lut5_I1_O)        0.098     0.908 r  u_dot/prod_last_r_i_1/O
+                         net (fo=1, unplaced)         0.000     0.908    u_dot/prod_last_r_i_1_n_0
+                         FDRE                                         r  u_dot/prod_last_r_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.432     0.432    u_dot/clk
+                         FDRE                                         r  u_dot/prod_last_r_reg/C
+                         clock pessimism              0.000     0.432    
+                         FDRE (Hold_fdre_C_D)         0.055     0.487    u_dot/prod_last_r_reg
+  -------------------------------------------------------------------
+                         required time                         -0.487    
+                         arrival time                           0.908    
+  -------------------------------------------------------------------
+                         slack                                  0.422    
+
+Slack (MET) :             0.438ns  (arrival time - required time)
+  Source:                 u_dot/prod_valid_r_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dot/next_sum/CEC
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.449ns  (logic 0.112ns (24.939%)  route 0.337ns (75.061%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.410     0.410    u_dot/clk
+                         FDRE                                         r  u_dot/prod_valid_r_reg/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dot/prod_valid_r_reg/Q
+                         net (fo=4, unplaced)         0.337     0.859    u_dot/prod_valid_r
+                         DSP48E1                                      r  u_dot/next_sum/CEC
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.432     0.432    u_dot/clk
+                         DSP48E1                                      r  u_dot/next_sum/CLK
+                         clock pessimism              0.000     0.432    
+                         DSP48E1 (Hold_dsp48e1_CLK_CEC)
+                                                     -0.010     0.422    u_dot/next_sum
+  -------------------------------------------------------------------
+                         required time                         -0.422    
+                         arrival time                           0.859    
+  -------------------------------------------------------------------
+                         slack                                  0.438    
+
+Slack (MET) :             0.627ns  (arrival time - required time)
+  Source:                 u_dot/prod_last_r_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dot/sum_r_reg[0]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.575ns  (logic 0.210ns (36.493%)  route 0.365ns (63.507%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.410     0.410    u_dot/clk
+                         FDRE                                         r  u_dot/prod_last_r_reg/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dot/prod_last_r_reg/Q
+                         net (fo=3, unplaced)         0.139     0.661    u_dot/prod_last_r
+                                                                      r  u_dot/sum_r[24]_i_2/I1
+                         LUT2 (Prop_lut2_I1_O)        0.098     0.759 r  u_dot/sum_r[24]_i_2/O
+                         net (fo=25, unplaced)        0.227     0.986    u_dot/acc_r
+                         FDRE                                         r  u_dot/sum_r_reg[0]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.432     0.432    u_dot/clk
+                         FDRE                                         r  u_dot/sum_r_reg[0]/C
+                         clock pessimism              0.000     0.432    
+                         FDRE (Hold_fdre_C_CE)       -0.073     0.359    u_dot/sum_r_reg[0]
+  -------------------------------------------------------------------
+                         required time                         -0.359    
+                         arrival time                           0.986    
+  -------------------------------------------------------------------
+                         slack                                  0.627    
+
+Slack (MET) :             0.627ns  (arrival time - required time)
+  Source:                 u_dot/prod_last_r_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dot/sum_r_reg[10]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.575ns  (logic 0.210ns (36.493%)  route 0.365ns (63.507%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.410     0.410    u_dot/clk
+                         FDRE                                         r  u_dot/prod_last_r_reg/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dot/prod_last_r_reg/Q
+                         net (fo=3, unplaced)         0.139     0.661    u_dot/prod_last_r
+                                                                      r  u_dot/sum_r[24]_i_2/I1
+                         LUT2 (Prop_lut2_I1_O)        0.098     0.759 r  u_dot/sum_r[24]_i_2/O
+                         net (fo=25, unplaced)        0.227     0.986    u_dot/acc_r
+                         FDRE                                         r  u_dot/sum_r_reg[10]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.432     0.432    u_dot/clk
+                         FDRE                                         r  u_dot/sum_r_reg[10]/C
+                         clock pessimism              0.000     0.432    
+                         FDRE (Hold_fdre_C_CE)       -0.073     0.359    u_dot/sum_r_reg[10]
+  -------------------------------------------------------------------
+                         required time                         -0.359    
+                         arrival time                           0.986    
+  -------------------------------------------------------------------
+                         slack                                  0.627    
+
+Slack (MET) :             0.627ns  (arrival time - required time)
+  Source:                 u_dot/prod_last_r_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dot/sum_r_reg[11]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.575ns  (logic 0.210ns (36.493%)  route 0.365ns (63.507%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.410     0.410    u_dot/clk
+                         FDRE                                         r  u_dot/prod_last_r_reg/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dot/prod_last_r_reg/Q
+                         net (fo=3, unplaced)         0.139     0.661    u_dot/prod_last_r
+                                                                      r  u_dot/sum_r[24]_i_2/I1
+                         LUT2 (Prop_lut2_I1_O)        0.098     0.759 r  u_dot/sum_r[24]_i_2/O
+                         net (fo=25, unplaced)        0.227     0.986    u_dot/acc_r
+                         FDRE                                         r  u_dot/sum_r_reg[11]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.432     0.432    u_dot/clk
+                         FDRE                                         r  u_dot/sum_r_reg[11]/C
+                         clock pessimism              0.000     0.432    
+                         FDRE (Hold_fdre_C_CE)       -0.073     0.359    u_dot/sum_r_reg[11]
+  -------------------------------------------------------------------
+                         required time                         -0.359    
+                         arrival time                           0.986    
+  -------------------------------------------------------------------
+                         slack                                  0.627    
+
+Slack (MET) :             0.627ns  (arrival time - required time)
+  Source:                 u_dot/prod_last_r_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dot/sum_r_reg[12]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.575ns  (logic 0.210ns (36.493%)  route 0.365ns (63.507%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.410     0.410    u_dot/clk
+                         FDRE                                         r  u_dot/prod_last_r_reg/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dot/prod_last_r_reg/Q
+                         net (fo=3, unplaced)         0.139     0.661    u_dot/prod_last_r
+                                                                      r  u_dot/sum_r[24]_i_2/I1
+                         LUT2 (Prop_lut2_I1_O)        0.098     0.759 r  u_dot/sum_r[24]_i_2/O
+                         net (fo=25, unplaced)        0.227     0.986    u_dot/acc_r
+                         FDRE                                         r  u_dot/sum_r_reg[12]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.432     0.432    u_dot/clk
+                         FDRE                                         r  u_dot/sum_r_reg[12]/C
+                         clock pessimism              0.000     0.432    
+                         FDRE (Hold_fdre_C_CE)       -0.073     0.359    u_dot/sum_r_reg[12]
+  -------------------------------------------------------------------
+                         required time                         -0.359    
+                         arrival time                           0.986    
+  -------------------------------------------------------------------
+                         slack                                  0.627    
+
+Slack (MET) :             0.627ns  (arrival time - required time)
+  Source:                 u_dot/prod_last_r_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dot/sum_r_reg[13]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.575ns  (logic 0.210ns (36.493%)  route 0.365ns (63.507%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.410     0.410    u_dot/clk
+                         FDRE                                         r  u_dot/prod_last_r_reg/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dot/prod_last_r_reg/Q
+                         net (fo=3, unplaced)         0.139     0.661    u_dot/prod_last_r
+                                                                      r  u_dot/sum_r[24]_i_2/I1
+                         LUT2 (Prop_lut2_I1_O)        0.098     0.759 r  u_dot/sum_r[24]_i_2/O
+                         net (fo=25, unplaced)        0.227     0.986    u_dot/acc_r
+                         FDRE                                         r  u_dot/sum_r_reg[13]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.432     0.432    u_dot/clk
+                         FDRE                                         r  u_dot/sum_r_reg[13]/C
+                         clock pessimism              0.000     0.432    
+                         FDRE (Hold_fdre_C_CE)       -0.073     0.359    u_dot/sum_r_reg[13]
+  -------------------------------------------------------------------
+                         required time                         -0.359    
+                         arrival time                           0.986    
+  -------------------------------------------------------------------
+                         slack                                  0.627    
+
+Slack (MET) :             0.627ns  (arrival time - required time)
+  Source:                 u_dot/prod_last_r_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dot/sum_r_reg[14]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.575ns  (logic 0.210ns (36.493%)  route 0.365ns (63.507%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.410     0.410    u_dot/clk
+                         FDRE                                         r  u_dot/prod_last_r_reg/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dot/prod_last_r_reg/Q
+                         net (fo=3, unplaced)         0.139     0.661    u_dot/prod_last_r
+                                                                      r  u_dot/sum_r[24]_i_2/I1
+                         LUT2 (Prop_lut2_I1_O)        0.098     0.759 r  u_dot/sum_r[24]_i_2/O
+                         net (fo=25, unplaced)        0.227     0.986    u_dot/acc_r
+                         FDRE                                         r  u_dot/sum_r_reg[14]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.432     0.432    u_dot/clk
+                         FDRE                                         r  u_dot/sum_r_reg[14]/C
+                         clock pessimism              0.000     0.432    
+                         FDRE (Hold_fdre_C_CE)       -0.073     0.359    u_dot/sum_r_reg[14]
+  -------------------------------------------------------------------
+                         required time                         -0.359    
+                         arrival time                           0.986    
+  -------------------------------------------------------------------
+                         slack                                  0.627    
+
+Slack (MET) :             0.627ns  (arrival time - required time)
+  Source:                 u_dot/prod_last_r_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_dot/sum_r_reg[15]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.575ns  (logic 0.210ns (36.493%)  route 0.365ns (63.507%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.410     0.410    u_dot/clk
+                         FDRE                                         r  u_dot/prod_last_r_reg/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.112     0.522 r  u_dot/prod_last_r_reg/Q
+                         net (fo=3, unplaced)         0.139     0.661    u_dot/prod_last_r
+                                                                      r  u_dot/sum_r[24]_i_2/I1
+                         LUT2 (Prop_lut2_I1_O)        0.098     0.759 r  u_dot/sum_r[24]_i_2/O
+                         net (fo=25, unplaced)        0.227     0.986    u_dot/acc_r
+                         FDRE                                         r  u_dot/sum_r_reg[15]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=33, unset)           0.432     0.432    u_dot/clk
+                         FDRE                                         r  u_dot/sum_r_reg[15]/C
+                         clock pessimism              0.000     0.432    
+                         FDRE (Hold_fdre_C_CE)       -0.073     0.359    u_dot/sum_r_reg[15]
+  -------------------------------------------------------------------
+                         required time                         -0.359    
+                         arrival time                           0.986    
+  -------------------------------------------------------------------
+                         slack                                  0.627    
+
+
+
+

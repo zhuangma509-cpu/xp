@@ -1,0 +1,57 @@
+#-----------------------------------------------------------
+# Vivado v2018.1 (64-bit)
+# SW Build 2188600 on Wed Apr  4 18:40:38 MDT 2018
+# IP Build 2185939 on Wed Apr  4 20:55:05 MDT 2018
+# Start of session at: Tue Dec 22 10:17:10 2026
+# Process ID: 12316
+# Current directory: C:/fa361/work/preflight
+# Command line: vivado.exe -mode batch -nojournal -log vivado.log -source C:/fa361/qa361/checkpoint_probe.tcl
+# Log file: C:/fa361/work/preflight/vivado.log
+# Journal file: 
+#-----------------------------------------------------------
+source C:/fa361/qa361/checkpoint_probe.tcl
+# set_param general.maxThreads 4
+# open_checkpoint C:/fa361/input/V4-RH_lut_10ns/route.dcp
+Command: open_checkpoint C:/fa361/input/V4-RH_lut_10ns/route.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.073 . Memory (MB): peak = 241.133 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 2489 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2018.1
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+Reading XDEF placement.
+Reading placer database...
+Reading XDEF routing.
+Read XDEF File: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1308.578 ; gain = 26.164
+Restored from archive | CPU: 5.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1308.578 ; gain = 26.164
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 66 instances were transformed.
+  RAM32M => RAM32M (RAMD32, RAMD32, RAMD32, RAMD32, RAMD32, RAMD32, RAMS32, RAMS32): 66 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2018.1 (64-bit) build 2188600
+open_checkpoint: Time (s): cpu = 00:00:43 ; elapsed = 00:00:54 . Memory (MB): peak = 1308.578 ; gain = 1075.875
+# puts "P361_PROBE design=[get_property NAME [current_design]]"
+P361_PROBE design=checkpoint_route
+# puts "P361_PROBE part=[get_property PART [current_design]]"
+P361_PROBE part=xc7a35tcpg236-1
+# puts "P361_PROBE clocks=[get_clocks]"
+P361_PROBE clocks=clk
+# puts "P361_PROBE period=[get_property PERIOD [get_clocks clk]]"
+P361_PROBE period=10.000
+# puts "P361_PROBE hd_clk_src=[get_property HD.CLK_SRC [get_ports clk]]"
+P361_PROBE hd_clk_src=
+# puts "P361_PROBE top=[llength [get_ports *]] outputs=[llength [all_outputs]] inputs=[llength [all_inputs]]"
+P361_PROBE top=402 outputs=227 inputs=175
+# puts "P361_PROBE unrouted=[llength [get_nets -hierarchical -quiet -filter {ROUTE_STATUS == UNROUTED}]]"
+P361_PROBE unrouted=0
+# close_design
+# exit 0
+INFO: [Common 17-206] Exiting Vivado at Tue Dec 22 10:18:23 2026...

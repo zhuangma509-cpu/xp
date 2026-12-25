@@ -1,0 +1,183 @@
+{
+  "schema": "phase4b_negative_mutations_v1",
+  "formal_hashes_before": {
+    "rtl/fp8.v": "d8f5c31cc32b25b378bddf04795cb7c9dace7ad2dd00153d86c4305385b50c22",
+    "rtl/tile.v": "cbd853e0fd1568bee051c75fb45b9e3241ae81ad15ce5f642a28d38131b88b19",
+    "tb/tb_enc8.v": "72e81555f0c44161b310d518b98d23f80b8d24aa20d46a4cd44bd5b2997853dd",
+    "tb/tb_tile_stream.v": "9344a4d61f454b963ad50a9746e1fabe6c2c76d22e4873c12cd94cfa831c51e8"
+  },
+  "formal_hashes_after": {
+    "rtl/fp8.v": "d8f5c31cc32b25b378bddf04795cb7c9dace7ad2dd00153d86c4305385b50c22",
+    "rtl/tile.v": "cbd853e0fd1568bee051c75fb45b9e3241ae81ad15ce5f642a28d38131b88b19",
+    "tb/tb_enc8.v": "72e81555f0c44161b310d518b98d23f80b8d24aa20d46a4cd44bd5b2997853dd",
+    "tb/tb_tile_stream.v": "9344a4d61f454b963ad50a9746e1fabe6c2c76d22e4873c12cd94cfa831c51e8"
+  },
+  "formal_unchanged": true,
+  "mutations_isolated_under": "runs/negative_mutations/",
+  "not_used_in_synthesis": true,
+  "cases": [
+    {
+      "name": "quant_tie_checker",
+      "expected_location": {
+        "raw_index": 19,
+        "raw_hex": "0013",
+        "output_edge": 20
+      },
+      "first_mismatch": {
+        "raw_index": 19,
+        "raw_hex": "0013",
+        "output_edge": 20,
+        "expected_code": "0x1a",
+        "actual_code": "0x19"
+      },
+      "mismatch_count": 48,
+      "sample_mismatches": [
+        {
+          "raw_index": 19,
+          "raw_hex": "0013",
+          "output_edge": 20,
+          "expected_code": "0x1a",
+          "actual_code": "0x19"
+        },
+        {
+          "raw_index": 23,
+          "raw_hex": "0017",
+          "output_edge": 24,
+          "expected_code": "0x1c",
+          "actual_code": "0x1b"
+        },
+        {
+          "raw_index": 27,
+          "raw_hex": "001b",
+          "output_edge": 28,
+          "expected_code": "0x1e",
+          "actual_code": "0x1d"
+        },
+        {
+          "raw_index": 31,
+          "raw_hex": "001f",
+          "output_edge": 32,
+          "expected_code": "0x20",
+          "actual_code": "0x1f"
+        },
+        {
+          "raw_index": 38,
+          "raw_hex": "0026",
+          "output_edge": 39,
+          "expected_code": "0x22",
+          "actual_code": "0x21"
+        }
+      ],
+      "tb_reported_mismatch": true,
+      "expected_rc_nonzero": true,
+      "checker_rc": 1,
+      "expected_error_at_expected_location": true
+    },
+    {
+      "name": "array_channel_order_checker",
+      "expected_location": {
+        "block": 0,
+        "row": 0,
+        "col": 0,
+        "output_edge": 35
+      },
+      "first_mismatch": {
+        "row_line": 0,
+        "row_id": 0,
+        "col": 0,
+        "output_edge": 35,
+        "expected_raw": 4683392,
+        "actual_raw": 4942848,
+        "expected_signed": 4683392,
+        "actual_signed": 4942848
+      },
+      "mismatch_count": 16,
+      "sample_mismatches": [
+        {
+          "row_line": 0,
+          "row_id": 0,
+          "col": 0,
+          "output_edge": 35,
+          "expected_raw": 4683392,
+          "actual_raw": 4942848,
+          "expected_signed": 4683392,
+          "actual_signed": 4942848
+        },
+        {
+          "row_line": 0,
+          "row_id": 0,
+          "col": 1,
+          "output_edge": 35,
+          "expected_raw": 5263232,
+          "actual_raw": 5265696,
+          "expected_signed": 5263232,
+          "actual_signed": 5265696
+        },
+        {
+          "row_line": 0,
+          "row_id": 0,
+          "col": 2,
+          "output_edge": 35,
+          "expected_raw": 5265696,
+          "actual_raw": 5263232,
+          "expected_signed": 5265696,
+          "actual_signed": 5263232
+        },
+        {
+          "row_line": 0,
+          "row_id": 0,
+          "col": 3,
+          "output_edge": 35,
+          "expected_raw": 4942848,
+          "actual_raw": 4683392,
+          "expected_signed": 4942848,
+          "actual_signed": 4683392
+        },
+        {
+          "row_line": 1,
+          "row_id": 1,
+          "col": 0,
+          "output_edge": 36,
+          "expected_raw": 4659668,
+          "actual_raw": 5580272,
+          "expected_signed": 4659668,
+          "actual_signed": 5580272
+        },
+        {
+          "row_line": 1,
+          "row_id": 1,
+          "col": 1,
+          "output_edge": 36,
+          "expected_raw": 5156608,
+          "actual_raw": 4556928,
+          "expected_signed": 5156608,
+          "actual_signed": 4556928
+        },
+        {
+          "row_line": 1,
+          "row_id": 1,
+          "col": 2,
+          "output_edge": 36,
+          "expected_raw": 4556928,
+          "actual_raw": 5156608,
+          "expected_signed": 4556928,
+          "actual_signed": 5156608
+        },
+        {
+          "row_line": 1,
+          "row_id": 1,
+          "col": 3,
+          "output_edge": 36,
+          "expected_raw": 5580272,
+          "actual_raw": 4659668,
+          "expected_signed": 5580272,
+          "actual_signed": 4659668
+        }
+      ],
+      "tb_reported_mismatch": true,
+      "checker_rc": 1,
+      "expected_error_at_expected_location": true
+    }
+  ],
+  "all_expected_failures_observed": true
+}

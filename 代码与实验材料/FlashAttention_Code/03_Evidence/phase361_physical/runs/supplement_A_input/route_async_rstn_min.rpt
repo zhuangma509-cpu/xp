@@ -1,0 +1,936 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2018.1 (win64) Build 2188600 Wed Apr  4 18:40:38 MDT 2018
+| Date         : Tue Dec 22 10:46:49 2026
+| Host         : LAPTOP-VB5LG4O6 running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type min -from [get_ports rst_n] -max_paths 20 -nworst 1 -input_pins -sort_by slack -file {C:\fa361\work\supp2_A_in/route_async_rstn_min.rpt}
+| Design       : flash_attention_top
+| Device       : 7a35t-cpg236
+| Speed File   : -1  PRODUCTION 1.21 2018-02-08
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             1.672ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/seen_words_reg[13]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.360ns  (logic 0.100ns (7.355%)  route 1.260ns (92.645%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            2.000ns
+  Clock Path Skew:        1.807ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.807ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  2.000     2.000    
+                                                      0.000     2.000 r  rst_n (IN)
+                         net (fo=33, unset)           0.924     2.924    u_core/rst_n
+    SLICE_X2Y145                                                      r  u_core/seen_words[509]_i_2/I0
+    SLICE_X2Y145         LUT1 (Prop_lut1_I0_O)        0.100     3.024 f  u_core/seen_words[509]_i_2/O
+                         net (fo=64, routed)          0.335     3.360    u_core/seen_words[509]_i_2_n_0
+    SLICE_X2Y146         FDCE                                         f  u_core/seen_words_reg[13]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.807     1.807    u_core/clk
+    SLICE_X2Y146         FDCE                                         r  u_core/seen_words_reg[13]/C
+                         clock pessimism              0.000     1.807    
+                         clock uncertainty            0.035     1.842    
+    SLICE_X2Y146         FDCE (Remov_fdce_C_CLR)     -0.155     1.687    u_core/seen_words_reg[13]
+  -------------------------------------------------------------------
+                         required time                         -1.687    
+                         arrival time                           3.360    
+  -------------------------------------------------------------------
+                         slack                                  1.672    
+
+Slack (MET) :             1.672ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/seen_words_reg[29]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.360ns  (logic 0.100ns (7.355%)  route 1.260ns (92.645%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            2.000ns
+  Clock Path Skew:        1.807ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.807ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  2.000     2.000    
+                                                      0.000     2.000 r  rst_n (IN)
+                         net (fo=33, unset)           0.924     2.924    u_core/rst_n
+    SLICE_X2Y145                                                      r  u_core/seen_words[509]_i_2/I0
+    SLICE_X2Y145         LUT1 (Prop_lut1_I0_O)        0.100     3.024 f  u_core/seen_words[509]_i_2/O
+                         net (fo=64, routed)          0.335     3.360    u_core/seen_words[509]_i_2_n_0
+    SLICE_X2Y146         FDCE                                         f  u_core/seen_words_reg[29]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.807     1.807    u_core/clk
+    SLICE_X2Y146         FDCE                                         r  u_core/seen_words_reg[29]/C
+                         clock pessimism              0.000     1.807    
+                         clock uncertainty            0.035     1.842    
+    SLICE_X2Y146         FDCE (Remov_fdce_C_CLR)     -0.155     1.687    u_core/seen_words_reg[29]
+  -------------------------------------------------------------------
+                         required time                         -1.687    
+                         arrival time                           3.360    
+  -------------------------------------------------------------------
+                         slack                                  1.672    
+
+Slack (MET) :             1.707ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/seen_words_reg[12]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.333ns  (logic 0.100ns (7.504%)  route 1.233ns (92.496%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            2.000ns
+  Clock Path Skew:        1.798ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.798ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  2.000     2.000    
+                                                      0.000     2.000 r  rst_n (IN)
+                         net (fo=33, unset)           0.924     2.924    u_core/rst_n
+    SLICE_X1Y131                                                      r  u_core/seen_words[508]_i_2/I0
+    SLICE_X1Y131         LUT1 (Prop_lut1_I0_O)        0.100     3.024 f  u_core/seen_words[508]_i_2/O
+                         net (fo=64, routed)          0.308     3.333    u_core/seen_words[508]_i_2_n_0
+    SLICE_X1Y132         FDCE                                         f  u_core/seen_words_reg[12]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.798     1.798    u_core/clk
+    SLICE_X1Y132         FDCE                                         r  u_core/seen_words_reg[12]/C
+                         clock pessimism              0.000     1.798    
+                         clock uncertainty            0.035     1.833    
+    SLICE_X1Y132         FDCE (Remov_fdce_C_CLR)     -0.208     1.625    u_core/seen_words_reg[12]
+  -------------------------------------------------------------------
+                         required time                         -1.625    
+                         arrival time                           3.333    
+  -------------------------------------------------------------------
+                         slack                                  1.707    
+
+Slack (MET) :             1.707ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/seen_words_reg[20]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.333ns  (logic 0.100ns (7.504%)  route 1.233ns (92.496%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            2.000ns
+  Clock Path Skew:        1.798ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.798ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  2.000     2.000    
+                                                      0.000     2.000 r  rst_n (IN)
+                         net (fo=33, unset)           0.924     2.924    u_core/rst_n
+    SLICE_X1Y131                                                      r  u_core/seen_words[508]_i_2/I0
+    SLICE_X1Y131         LUT1 (Prop_lut1_I0_O)        0.100     3.024 f  u_core/seen_words[508]_i_2/O
+                         net (fo=64, routed)          0.308     3.333    u_core/seen_words[508]_i_2_n_0
+    SLICE_X1Y132         FDCE                                         f  u_core/seen_words_reg[20]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.798     1.798    u_core/clk
+    SLICE_X1Y132         FDCE                                         r  u_core/seen_words_reg[20]/C
+                         clock pessimism              0.000     1.798    
+                         clock uncertainty            0.035     1.833    
+    SLICE_X1Y132         FDCE (Remov_fdce_C_CLR)     -0.208     1.625    u_core/seen_words_reg[20]
+  -------------------------------------------------------------------
+                         required time                         -1.625    
+                         arrival time                           3.333    
+  -------------------------------------------------------------------
+                         slack                                  1.707    
+
+Slack (MET) :             1.707ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/seen_words_reg[28]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.333ns  (logic 0.100ns (7.504%)  route 1.233ns (92.496%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            2.000ns
+  Clock Path Skew:        1.798ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.798ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  2.000     2.000    
+                                                      0.000     2.000 r  rst_n (IN)
+                         net (fo=33, unset)           0.924     2.924    u_core/rst_n
+    SLICE_X1Y131                                                      r  u_core/seen_words[508]_i_2/I0
+    SLICE_X1Y131         LUT1 (Prop_lut1_I0_O)        0.100     3.024 f  u_core/seen_words[508]_i_2/O
+                         net (fo=64, routed)          0.308     3.333    u_core/seen_words[508]_i_2_n_0
+    SLICE_X1Y132         FDCE                                         f  u_core/seen_words_reg[28]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.798     1.798    u_core/clk
+    SLICE_X1Y132         FDCE                                         r  u_core/seen_words_reg[28]/C
+                         clock pessimism              0.000     1.798    
+                         clock uncertainty            0.035     1.833    
+    SLICE_X1Y132         FDCE (Remov_fdce_C_CLR)     -0.208     1.625    u_core/seen_words_reg[28]
+  -------------------------------------------------------------------
+                         required time                         -1.625    
+                         arrival time                           3.333    
+  -------------------------------------------------------------------
+                         slack                                  1.707    
+
+Slack (MET) :             1.725ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/seen_words_reg[109]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.360ns  (logic 0.100ns (7.355%)  route 1.260ns (92.645%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            2.000ns
+  Clock Path Skew:        1.807ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.807ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  2.000     2.000    
+                                                      0.000     2.000 r  rst_n (IN)
+                         net (fo=33, unset)           0.924     2.924    u_core/rst_n
+    SLICE_X2Y145                                                      r  u_core/seen_words[509]_i_2/I0
+    SLICE_X2Y145         LUT1 (Prop_lut1_I0_O)        0.100     3.024 f  u_core/seen_words[509]_i_2/O
+                         net (fo=64, routed)          0.335     3.360    u_core/seen_words[509]_i_2_n_0
+    SLICE_X3Y146         FDCE                                         f  u_core/seen_words_reg[109]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.807     1.807    u_core/clk
+    SLICE_X3Y146         FDCE                                         r  u_core/seen_words_reg[109]/C
+                         clock pessimism              0.000     1.807    
+                         clock uncertainty            0.035     1.842    
+    SLICE_X3Y146         FDCE (Remov_fdce_C_CLR)     -0.208     1.634    u_core/seen_words_reg[109]
+  -------------------------------------------------------------------
+                         required time                         -1.634    
+                         arrival time                           3.360    
+  -------------------------------------------------------------------
+                         slack                                  1.725    
+
+Slack (MET) :             1.725ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/seen_words_reg[21]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.360ns  (logic 0.100ns (7.355%)  route 1.260ns (92.645%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            2.000ns
+  Clock Path Skew:        1.807ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.807ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  2.000     2.000    
+                                                      0.000     2.000 r  rst_n (IN)
+                         net (fo=33, unset)           0.924     2.924    u_core/rst_n
+    SLICE_X2Y145                                                      r  u_core/seen_words[509]_i_2/I0
+    SLICE_X2Y145         LUT1 (Prop_lut1_I0_O)        0.100     3.024 f  u_core/seen_words[509]_i_2/O
+                         net (fo=64, routed)          0.335     3.360    u_core/seen_words[509]_i_2_n_0
+    SLICE_X3Y146         FDCE                                         f  u_core/seen_words_reg[21]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.807     1.807    u_core/clk
+    SLICE_X3Y146         FDCE                                         r  u_core/seen_words_reg[21]/C
+                         clock pessimism              0.000     1.807    
+                         clock uncertainty            0.035     1.842    
+    SLICE_X3Y146         FDCE (Remov_fdce_C_CLR)     -0.208     1.634    u_core/seen_words_reg[21]
+  -------------------------------------------------------------------
+                         required time                         -1.634    
+                         arrival time                           3.360    
+  -------------------------------------------------------------------
+                         slack                                  1.725    
+
+Slack (MET) :             1.725ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/seen_words_reg[61]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.360ns  (logic 0.100ns (7.355%)  route 1.260ns (92.645%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            2.000ns
+  Clock Path Skew:        1.807ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.807ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  2.000     2.000    
+                                                      0.000     2.000 r  rst_n (IN)
+                         net (fo=33, unset)           0.924     2.924    u_core/rst_n
+    SLICE_X2Y145                                                      r  u_core/seen_words[509]_i_2/I0
+    SLICE_X2Y145         LUT1 (Prop_lut1_I0_O)        0.100     3.024 f  u_core/seen_words[509]_i_2/O
+                         net (fo=64, routed)          0.335     3.360    u_core/seen_words[509]_i_2_n_0
+    SLICE_X3Y146         FDCE                                         f  u_core/seen_words_reg[61]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.807     1.807    u_core/clk
+    SLICE_X3Y146         FDCE                                         r  u_core/seen_words_reg[61]/C
+                         clock pessimism              0.000     1.807    
+                         clock uncertainty            0.035     1.842    
+    SLICE_X3Y146         FDCE (Remov_fdce_C_CLR)     -0.208     1.634    u_core/seen_words_reg[61]
+  -------------------------------------------------------------------
+                         required time                         -1.634    
+                         arrival time                           3.360    
+  -------------------------------------------------------------------
+                         slack                                  1.725    
+
+Slack (MET) :             1.725ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/seen_words_reg[93]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.360ns  (logic 0.100ns (7.355%)  route 1.260ns (92.645%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            2.000ns
+  Clock Path Skew:        1.807ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.807ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  2.000     2.000    
+                                                      0.000     2.000 r  rst_n (IN)
+                         net (fo=33, unset)           0.924     2.924    u_core/rst_n
+    SLICE_X2Y145                                                      r  u_core/seen_words[509]_i_2/I0
+    SLICE_X2Y145         LUT1 (Prop_lut1_I0_O)        0.100     3.024 f  u_core/seen_words[509]_i_2/O
+                         net (fo=64, routed)          0.335     3.360    u_core/seen_words[509]_i_2_n_0
+    SLICE_X3Y146         FDCE                                         f  u_core/seen_words_reg[93]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        1.807     1.807    u_core/clk
+    SLICE_X3Y146         FDCE                                         r  u_core/seen_words_reg[93]/C
+                         clock pessimism              0.000     1.807    
+                         clock uncertainty            0.035     1.842    
+    SLICE_X3Y146         FDCE (Remov_fdce_C_CLR)     -0.208     1.634    u_core/seen_words_reg[93]
+  -------------------------------------------------------------------
+                         required time                         -1.634    
+                         arrival time                           3.360    
+  -------------------------------------------------------------------
+                         slack                                  1.725    
+
+Slack (MET) :             1.754ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/seen_words_reg[125]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.670ns  (logic 0.045ns (6.713%)  route 0.625ns (93.287%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            2.000ns
+  Clock Path Skew:        0.948ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.948ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  2.000     2.000    
+                                                      0.000     2.000 r  rst_n (IN)
+                         net (fo=33, unset)           0.410     2.410    u_core/rst_n
+    SLICE_X2Y145                                                      r  u_core/seen_words[509]_i_2/I0
+    SLICE_X2Y145         LUT1 (Prop_lut1_I0_O)        0.045     2.455 f  u_core/seen_words[509]_i_2/O
+                         net (fo=64, routed)          0.215     2.670    u_core/seen_words[509]_i_2_n_0
+    SLICE_X2Y145         FDCE                                         f  u_core/seen_words_reg[125]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        0.948     0.948    u_core/clk
+    SLICE_X2Y145         FDCE                                         r  u_core/seen_words_reg[125]/C
+                         clock pessimism              0.000     0.948    
+                         clock uncertainty            0.035     0.983    
+    SLICE_X2Y145         FDCE (Remov_fdce_C_CLR)     -0.067     0.916    u_core/seen_words_reg[125]
+  -------------------------------------------------------------------
+                         required time                         -0.916    
+                         arrival time                           2.670    
+  -------------------------------------------------------------------
+                         slack                                  1.754    
+
+Slack (MET) :             1.761ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/seen_words_reg[469]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.652ns  (logic 0.045ns (6.900%)  route 0.607ns (93.100%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            2.000ns
+  Clock Path Skew:        0.948ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.948ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  2.000     2.000    
+                                                      0.000     2.000 r  rst_n (IN)
+                         net (fo=33, unset)           0.410     2.410    u_core/rst_n
+    SLICE_X2Y145                                                      r  u_core/seen_words[509]_i_2/I0
+    SLICE_X2Y145         LUT1 (Prop_lut1_I0_O)        0.045     2.455 f  u_core/seen_words[509]_i_2/O
+                         net (fo=64, routed)          0.197     2.652    u_core/seen_words[509]_i_2_n_0
+    SLICE_X1Y144         FDCE                                         f  u_core/seen_words_reg[469]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        0.948     0.948    u_core/clk
+    SLICE_X1Y144         FDCE                                         r  u_core/seen_words_reg[469]/C
+                         clock pessimism              0.000     0.948    
+                         clock uncertainty            0.035     0.983    
+    SLICE_X1Y144         FDCE (Remov_fdce_C_CLR)     -0.092     0.891    u_core/seen_words_reg[469]
+  -------------------------------------------------------------------
+                         required time                         -0.891    
+                         arrival time                           2.652    
+  -------------------------------------------------------------------
+                         slack                                  1.761    
+
+Slack (MET) :             1.761ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/seen_words_reg[485]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.652ns  (logic 0.045ns (6.900%)  route 0.607ns (93.100%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            2.000ns
+  Clock Path Skew:        0.948ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.948ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  2.000     2.000    
+                                                      0.000     2.000 r  rst_n (IN)
+                         net (fo=33, unset)           0.410     2.410    u_core/rst_n
+    SLICE_X2Y145                                                      r  u_core/seen_words[509]_i_2/I0
+    SLICE_X2Y145         LUT1 (Prop_lut1_I0_O)        0.045     2.455 f  u_core/seen_words[509]_i_2/O
+                         net (fo=64, routed)          0.197     2.652    u_core/seen_words[509]_i_2_n_0
+    SLICE_X1Y144         FDCE                                         f  u_core/seen_words_reg[485]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        0.948     0.948    u_core/clk
+    SLICE_X1Y144         FDCE                                         r  u_core/seen_words_reg[485]/C
+                         clock pessimism              0.000     0.948    
+                         clock uncertainty            0.035     0.983    
+    SLICE_X1Y144         FDCE (Remov_fdce_C_CLR)     -0.092     0.891    u_core/seen_words_reg[485]
+  -------------------------------------------------------------------
+                         required time                         -0.891    
+                         arrival time                           2.652    
+  -------------------------------------------------------------------
+                         slack                                  1.761    
+
+Slack (MET) :             1.761ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/seen_words_reg[493]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.652ns  (logic 0.045ns (6.900%)  route 0.607ns (93.100%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            2.000ns
+  Clock Path Skew:        0.948ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.948ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  2.000     2.000    
+                                                      0.000     2.000 r  rst_n (IN)
+                         net (fo=33, unset)           0.410     2.410    u_core/rst_n
+    SLICE_X2Y145                                                      r  u_core/seen_words[509]_i_2/I0
+    SLICE_X2Y145         LUT1 (Prop_lut1_I0_O)        0.045     2.455 f  u_core/seen_words[509]_i_2/O
+                         net (fo=64, routed)          0.197     2.652    u_core/seen_words[509]_i_2_n_0
+    SLICE_X1Y144         FDCE                                         f  u_core/seen_words_reg[493]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        0.948     0.948    u_core/clk
+    SLICE_X1Y144         FDCE                                         r  u_core/seen_words_reg[493]/C
+                         clock pessimism              0.000     0.948    
+                         clock uncertainty            0.035     0.983    
+    SLICE_X1Y144         FDCE (Remov_fdce_C_CLR)     -0.092     0.891    u_core/seen_words_reg[493]
+  -------------------------------------------------------------------
+                         required time                         -0.891    
+                         arrival time                           2.652    
+  -------------------------------------------------------------------
+                         slack                                  1.761    
+
+Slack (MET) :             1.762ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/seen_words_reg[397]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.678ns  (logic 0.045ns (6.635%)  route 0.633ns (93.365%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            2.000ns
+  Clock Path Skew:        0.948ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.948ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  2.000     2.000    
+                                                      0.000     2.000 r  rst_n (IN)
+                         net (fo=33, unset)           0.410     2.410    u_core/rst_n
+    SLICE_X2Y145                                                      r  u_core/seen_words[509]_i_2/I0
+    SLICE_X2Y145         LUT1 (Prop_lut1_I0_O)        0.045     2.455 f  u_core/seen_words[509]_i_2/O
+                         net (fo=64, routed)          0.223     2.678    u_core/seen_words[509]_i_2_n_0
+    SLICE_X2Y143         FDCE                                         f  u_core/seen_words_reg[397]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        0.948     0.948    u_core/clk
+    SLICE_X2Y143         FDCE                                         r  u_core/seen_words_reg[397]/C
+                         clock pessimism              0.000     0.948    
+                         clock uncertainty            0.035     0.983    
+    SLICE_X2Y143         FDCE (Remov_fdce_C_CLR)     -0.067     0.916    u_core/seen_words_reg[397]
+  -------------------------------------------------------------------
+                         required time                         -0.916    
+                         arrival time                           2.678    
+  -------------------------------------------------------------------
+                         slack                                  1.762    
+
+Slack (MET) :             1.762ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/seen_words_reg[445]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.678ns  (logic 0.045ns (6.635%)  route 0.633ns (93.365%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            2.000ns
+  Clock Path Skew:        0.948ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.948ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  2.000     2.000    
+                                                      0.000     2.000 r  rst_n (IN)
+                         net (fo=33, unset)           0.410     2.410    u_core/rst_n
+    SLICE_X2Y145                                                      r  u_core/seen_words[509]_i_2/I0
+    SLICE_X2Y145         LUT1 (Prop_lut1_I0_O)        0.045     2.455 f  u_core/seen_words[509]_i_2/O
+                         net (fo=64, routed)          0.223     2.678    u_core/seen_words[509]_i_2_n_0
+    SLICE_X2Y143         FDCE                                         f  u_core/seen_words_reg[445]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        0.948     0.948    u_core/clk
+    SLICE_X2Y143         FDCE                                         r  u_core/seen_words_reg[445]/C
+                         clock pessimism              0.000     0.948    
+                         clock uncertainty            0.035     0.983    
+    SLICE_X2Y143         FDCE (Remov_fdce_C_CLR)     -0.067     0.916    u_core/seen_words_reg[445]
+  -------------------------------------------------------------------
+                         required time                         -0.916    
+                         arrival time                           2.678    
+  -------------------------------------------------------------------
+                         slack                                  1.762    
+
+Slack (MET) :             1.762ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/seen_words_reg[477]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.678ns  (logic 0.045ns (6.635%)  route 0.633ns (93.365%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            2.000ns
+  Clock Path Skew:        0.948ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.948ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  2.000     2.000    
+                                                      0.000     2.000 r  rst_n (IN)
+                         net (fo=33, unset)           0.410     2.410    u_core/rst_n
+    SLICE_X2Y145                                                      r  u_core/seen_words[509]_i_2/I0
+    SLICE_X2Y145         LUT1 (Prop_lut1_I0_O)        0.045     2.455 f  u_core/seen_words[509]_i_2/O
+                         net (fo=64, routed)          0.223     2.678    u_core/seen_words[509]_i_2_n_0
+    SLICE_X2Y143         FDCE                                         f  u_core/seen_words_reg[477]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        0.948     0.948    u_core/clk
+    SLICE_X2Y143         FDCE                                         r  u_core/seen_words_reg[477]/C
+                         clock pessimism              0.000     0.948    
+                         clock uncertainty            0.035     0.983    
+    SLICE_X2Y143         FDCE (Remov_fdce_C_CLR)     -0.067     0.916    u_core/seen_words_reg[477]
+  -------------------------------------------------------------------
+                         required time                         -0.916    
+                         arrival time                           2.678    
+  -------------------------------------------------------------------
+                         slack                                  1.762    
+
+Slack (MET) :             1.770ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/score_buf_reg[1][260]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.603ns  (logic 0.045ns (7.463%)  route 0.558ns (92.537%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            2.000ns
+  Clock Path Skew:        0.865ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.865ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  2.000     2.000    
+                                                      0.000     2.000 r  rst_n (IN)
+                         net (fo=33, unset)           0.410     2.410    u_core/rst_n
+    SLICE_X61Y2                                                       r  u_core/score_buf[0][270]_i_1/I0
+    SLICE_X61Y2          LUT1 (Prop_lut1_I0_O)        0.045     2.455 f  u_core/score_buf[0][270]_i_1/O
+                         net (fo=98, routed)          0.148     2.603    u_core/score_buf[0][270]_i_1_n_0
+    SLICE_X60Y3          FDCE                                         f  u_core/score_buf_reg[1][260]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        0.865     0.865    u_core/clk
+    SLICE_X60Y3          FDCE                                         r  u_core/score_buf_reg[1][260]/C
+                         clock pessimism              0.000     0.865    
+                         clock uncertainty            0.035     0.900    
+    SLICE_X60Y3          FDCE (Remov_fdce_C_CLR)     -0.067     0.833    u_core/score_buf_reg[1][260]
+  -------------------------------------------------------------------
+                         required time                         -0.833    
+                         arrival time                           2.603    
+  -------------------------------------------------------------------
+                         slack                                  1.770    
+
+Slack (MET) :             1.770ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/score_buf_reg[1][261]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.603ns  (logic 0.045ns (7.463%)  route 0.558ns (92.537%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            2.000ns
+  Clock Path Skew:        0.865ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.865ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  2.000     2.000    
+                                                      0.000     2.000 r  rst_n (IN)
+                         net (fo=33, unset)           0.410     2.410    u_core/rst_n
+    SLICE_X61Y2                                                       r  u_core/score_buf[0][270]_i_1/I0
+    SLICE_X61Y2          LUT1 (Prop_lut1_I0_O)        0.045     2.455 f  u_core/score_buf[0][270]_i_1/O
+                         net (fo=98, routed)          0.148     2.603    u_core/score_buf[0][270]_i_1_n_0
+    SLICE_X60Y3          FDCE                                         f  u_core/score_buf_reg[1][261]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        0.865     0.865    u_core/clk
+    SLICE_X60Y3          FDCE                                         r  u_core/score_buf_reg[1][261]/C
+                         clock pessimism              0.000     0.865    
+                         clock uncertainty            0.035     0.900    
+    SLICE_X60Y3          FDCE (Remov_fdce_C_CLR)     -0.067     0.833    u_core/score_buf_reg[1][261]
+  -------------------------------------------------------------------
+                         required time                         -0.833    
+                         arrival time                           2.603    
+  -------------------------------------------------------------------
+                         slack                                  1.770    
+
+Slack (MET) :             1.770ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/score_buf_reg[1][262]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.603ns  (logic 0.045ns (7.463%)  route 0.558ns (92.537%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            2.000ns
+  Clock Path Skew:        0.865ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.865ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  2.000     2.000    
+                                                      0.000     2.000 r  rst_n (IN)
+                         net (fo=33, unset)           0.410     2.410    u_core/rst_n
+    SLICE_X61Y2                                                       r  u_core/score_buf[0][270]_i_1/I0
+    SLICE_X61Y2          LUT1 (Prop_lut1_I0_O)        0.045     2.455 f  u_core/score_buf[0][270]_i_1/O
+                         net (fo=98, routed)          0.148     2.603    u_core/score_buf[0][270]_i_1_n_0
+    SLICE_X60Y3          FDCE                                         f  u_core/score_buf_reg[1][262]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        0.865     0.865    u_core/clk
+    SLICE_X60Y3          FDCE                                         r  u_core/score_buf_reg[1][262]/C
+                         clock pessimism              0.000     0.865    
+                         clock uncertainty            0.035     0.900    
+    SLICE_X60Y3          FDCE (Remov_fdce_C_CLR)     -0.067     0.833    u_core/score_buf_reg[1][262]
+  -------------------------------------------------------------------
+                         required time                         -0.833    
+                         arrival time                           2.603    
+  -------------------------------------------------------------------
+                         slack                                  1.770    
+
+Slack (MET) :             1.770ns  (arrival time - required time)
+  Source:                 rst_n
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/score_buf_reg[1][265]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.603ns  (logic 0.045ns (7.463%)  route 0.558ns (92.537%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            2.000ns
+  Clock Path Skew:        0.865ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.865ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  2.000     2.000    
+                                                      0.000     2.000 r  rst_n (IN)
+                         net (fo=33, unset)           0.410     2.410    u_core/rst_n
+    SLICE_X61Y2                                                       r  u_core/score_buf[0][270]_i_1/I0
+    SLICE_X61Y2          LUT1 (Prop_lut1_I0_O)        0.045     2.455 f  u_core/score_buf[0][270]_i_1/O
+                         net (fo=98, routed)          0.148     2.603    u_core/score_buf[0][270]_i_1_n_0
+    SLICE_X60Y3          FDCE                                         f  u_core/score_buf_reg[1][265]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24920, unset)        0.865     0.865    u_core/clk
+    SLICE_X60Y3          FDCE                                         r  u_core/score_buf_reg[1][265]/C
+                         clock pessimism              0.000     0.865    
+                         clock uncertainty            0.035     0.900    
+    SLICE_X60Y3          FDCE (Remov_fdce_C_CLR)     -0.067     0.833    u_core/score_buf_reg[1][265]
+  -------------------------------------------------------------------
+                         required time                         -0.833    
+                         arrival time                           2.603    
+  -------------------------------------------------------------------
+                         slack                                  1.770    
+
+
+
+

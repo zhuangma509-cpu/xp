@@ -1,0 +1,105 @@
+{
+  "started": "2026-12-22T13:21:55+08:00",
+  "root": ".",
+  "checks": {
+    "qa4a_hashes": {
+      "ok": true,
+      "files": 11
+    },
+    "v4rh_hashes": {
+      "ok": true,
+      "files": 22
+    },
+    "phase36_working_tree_lf_canonical": {
+      "phase36_root": "phase36",
+      "checked": 22,
+      "mismatches": [],
+      "ok": true
+    },
+    "phase36_review_zip": {
+      "path": "FlashAttention_Phase36_Review.zip",
+      "expected_sha256": "3cd23021637fc31dad03fe8ad4e2fa115ed7a6fd718dab9ef0d4a3b7bbc91dae",
+      "actual_sha256": "3cd23021637fc31dad03fe8ad4e2fa115ed7a6fd718dab9ef0d4a3b7bbc91dae",
+      "ok": true
+    },
+    "shared_qkv_legacy_matches_qkv_npy": {
+      "ok": true,
+      "cases": 26
+    },
+    "golden_dual_path_304": {
+      "ok": true,
+      "golden_ok": true,
+      "scalar_ok": true,
+      "expected_files": 52,
+      "cases": 152
+    },
+    "reference_csv_304": {
+      "ok": true,
+      "max_metric_abs_diff": 1.7763568394002505e-15
+    },
+    "ref_model_matches_golden_304": {
+      "ok": true
+    },
+    "phase36_v4rh_icarus_normal_crosscheck": {
+      "rows": {
+        "V4-RH_icarus_sample_e0p1c1_normal": {
+          "status": "PASS",
+          "cycles": "1059",
+          "mismatches": "0",
+          "output_sha": "559169f86fbb3b4f6ff977231b20145716bcd995025bf6007d0d3b4fb72fa9b0",
+          "reference_sha": "559169f86fbb3b4f6ff977231b20145716bcd995025bf6007d0d3b4fb72fa9b0",
+          "ok": true
+        },
+        "V4-RH_icarus_sample_e1p1c1_normal": {
+          "status": "PASS",
+          "cycles": "1059",
+          "mismatches": "0",
+          "output_sha": "db5c60d068ab17aa8299c2e59da7cd29f0ab9d464c097bf65d38765d35cca3d3",
+          "reference_sha": "db5c60d068ab17aa8299c2e59da7cd29f0ab9d464c097bf65d38765d35cca3d3",
+          "ok": true
+        }
+      },
+      "ok": true
+    },
+    "tool_smoke": {
+      "icarus": {
+        "compile_rc": 0,
+        "sim_rc": 0,
+        "pass": true
+      },
+      "xsim": {
+        "compile_rc": 0,
+        "sim_rc": 0,
+        "pass": true
+      }
+    }
+  },
+  "manifest": {
+    "version": "V4-RH",
+    "build_id": "p36-joint-590ef4d17082",
+    "formal_top": "rtl/phase3/flash_attention_top.v",
+    "rtl_count": 16
+  },
+  "tools": {
+    "python": "3.13.16 (tags/v3.13.16:cbc944f, Sep 30 2026, 19:17:50) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.5.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "matplotlib": "3.11.2",
+    "iverilog_yosys": "Icarus Verilog version 12.0 (stable) ()\n\nYosys 0.33 (git sha1 2584903a060)\nUnable to get version from \"/usr/lib/x86_64-linux-gnu/ivl/ivlpp -V\"\nUnable to get version from \"/usr/lib/x86_64-linux-gnu/ivl/ivl -V -C\"/tmp/ivrlh7301e9cf\" -C\"/usr/lib/x86_64-linux-gnu/ivl/vvp.conf\"\"",
+    "xsim_version": {
+      "rc": 0,
+      "text": "Vivado Simulator 2018.1",
+      "argv": [
+        "cmd.exe",
+        "/c",
+        "D:\\Xilinx\\Vivado\\2018.1\\bin\\xvlog.bat -version"
+      ]
+    },
+    "vivado_version": {
+      "rc": 0,
+      "text": "Vivado v2018.1 (64-bit) | SW Build 2188600 on Wed Apr  4 18:40:38 MDT 2018 | IP Build 2185939 on Wed Apr  4 20:55:05 MDT 2018 | Copyright 1986-2018 Xilinx, Inc. All Rights Reserved."
+    }
+  },
+  "finished": "2026-12-22T13:22:37+08:00",
+  "overall_ok": true
+}

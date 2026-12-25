@@ -1,0 +1,28 @@
+ok True rc 0 elapsed 16.938
+lusarg "N=307200" -testplusarg "IN=raw.txt" -testplusarg "EXP=expected.txt" -testplusarg "OUT=actual.txt" -autoloadwcfg -tclbatch {run.tcl}
+Vivado Simulator 2018.1
+Time resolution is 1 ps
+source run.tcl
+## run all
+PASS enc8 n=307200 checks=307200 outputs=307200 first_valid_edge=1 last_valid_edge=307200 latency=1 errors=0
+$finish called at time : 3072056 ns : File "C:/fa4b_work/xs_enc8_sequences/tb_enc8.v" Line 92
+## quit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 22 18:55:12 2026...
+
+{
+  "tag": "enc8/sequences",
+  "simulator": "XSim 2018.1",
+  "ok": true,
+  "rc": 0,
+  "argv": [
+    "cmd.exe",
+    "/c",
+    "D:\\Xilinx\\Vivado\\2018.1\\bin\\xsim.bat sim_tb -tclbatch run.tcl -testplusarg \"N=307200\" -testplusarg \"IN=raw.txt\" -testplusarg \"EXP=expected.txt\" -testplusarg \"OUT=actual.txt\""
+  ],
+  "elapsed_s": 16.938,
+  "note": "raw.txt and expected.txt copied from Icarus enc8 sequences run",
+  "n": 307200,
+  "actual_data_sha256": "fdfe87a9a0f0ec763d6195de9bcde215c3f3c286515bf0c59e1a42bf723896c0",
+  "actual_file_sha256": "6dc5fdea3705ec4d8f549c15d811d3ae8a04ad6ce2ea7394020a9065ce56fc06",
+  "matches_icarus_actual": true
+}

@@ -1,0 +1,39 @@
+{
+  "tag": "dot1/exhaustive",
+  "simulator": "XSim 2018.1",
+  "elapsed_wall_s": 41.6,
+  "rc": 0,
+  "ok": true,
+  "argv": [
+    "cmd.exe",
+    "/c",
+    "D:\\Xilinx\\Vivado\\2018.1\\bin\\xsim.bat sim_tb -tclbatch run.tcl -testplusarg \"PAIRS=pairs.txt\" -testplusarg \"EXP=exp.txt\" -testplusarg \"INV=inv.txt\" -testplusarg \"OUT=out_hex.txt\" -testplusarg \"ERROUT=err_bits.txt\""
+  ],
+  "xsim_compile": {
+    "xvlog_rc": 0
+  },
+  "note": "XSim raw logs in this directory; inputs copied from Icarus dot1 exhaustive",
+  "xsim_out_hex_file_sha256": "3a8e641ad43010ed9d624bc58a4562852d00dcf36ababf6cbdb2a3511b954b2b",
+  "xsim_err_bits_file_sha256": "5d7fc82629cdef516e09b5dc53aadc63e4a45794cace3149558277795f28260c",
+  "icarus_out_hex_file_sha256": "498c68402321b3778880a6d05cd10d1f19171a3fbd8627833f8947218c72bcba",
+  "icarus_err_bits_file_sha256": "d600f8f5822ad6a348a29cafe65b894279e218393a8dd6b1346a5645116f1f0c",
+  "output_files_identical": false,
+  "dots": 65536,
+  "invalid_outputs": 1020,
+  "normalized_comparison": {
+    "method": "split whitespace tokens; ignore raw CRLF/LF byte differences",
+    "out_hex_token_counts": [
+      65536,
+      65536
+    ],
+    "out_hex_tokens_equal": true,
+    "err_bits_token_counts": [
+      65536,
+      65536
+    ],
+    "err_bits_tokens_equal": true,
+    "normalized_out_sha256": "eb716941d844570e560b3d5b56f77a2fa9bbe1aef39bac447a71200322d60231",
+    "normalized_err_sha256": "b7945d55e567a338a304b4af27fc36fbbe84b139d43db8c7615f796c9664e819",
+    "note": "raw file SHA differs only because XSim writes CRLF and Icarus writes LF; parsed 65536 dot results and 65536 error bits match exactly"
+  }
+}

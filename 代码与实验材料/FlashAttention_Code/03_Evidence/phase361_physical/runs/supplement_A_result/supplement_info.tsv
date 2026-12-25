@@ -1,0 +1,13 @@
+kind	name	status	details
+CELL	u_core/u_backend/u_vpu/g_mul[7].u_mul_i_32	MISSING
+CELL	u_core/u_backend/u_vpu/g_mul[7].u_mul_i_32_comp	FOUND	REF=LUT6	LOC=SLICE_X53Y83	BEL=SLICEL.C6LUT	IS_PRIMITIVE=1
+CELL_PINS	u_core/u_backend/u_vpu/g_mul[7].u_mul_i_32_comp	u_core/u_backend/u_vpu/g_mul[7].u_mul_i_32_comp/I0:IN:u_core/u_backend/u_vpu/g_mul[0].u_mul_i_58_n_0;u_core/u_backend/u_vpu/g_mul[7].u_mul_i_32_comp/I1:IN:u_core/u_backend/u_vpu/in_q0[150];u_core/u_backend/u_vpu/g_mul[7].u_mul_i_32_comp/I2:IN:u_core/u_backend/u_vpu/g_mul[0].u_mul_i_60_n_0;u_core/u_backend/u_vpu/g_mul[7].u_mul_i_32_comp/I3:IN:u_core/u_backend/u_vpu/in_u[248];u_core/u_backend/u_vpu/g_mul[7].u_mul_i_32_comp/I4:IN:u_core/u_backend/u_vpu/g_mul[7].u_mul_i_69_n_0;u_core/u_backend/u_vpu/g_mul[7].u_mul_i_32_comp/I5:IN:u_core/u_backend/u_vpu/g_mul[7].use_zero;u_core/u_backend/u_vpu/g_mul[7].u_mul_i_32_comp/O:OUT:u_core/u_backend/u_vpu/g_mul[7].x_lane[3]
+CELL	u_core/u_backend/u_vpu/g_mul[7].u_mul_i_69	MISSING
+CELL	u_core/u_backend/u_vpu/g_mul[7].u_mul_i_69_comp	FOUND	REF=LUT5	LOC=SLICE_X52Y83	BEL=SLICEM.C6LUT	IS_PRIMITIVE=1
+CELL_PINS	u_core/u_backend/u_vpu/g_mul[7].u_mul_i_69_comp	u_core/u_backend/u_vpu/g_mul[7].u_mul_i_69_comp/I0:IN:u_core/u_backend/u_vpu/in_valid;u_core/u_backend/u_vpu/g_mul[7].u_mul_i_69_comp/I1:IN:u_core/u_backend/u_vpu/in_d1[136];u_core/u_backend/u_vpu/g_mul[7].u_mul_i_69_comp/I2:IN:u_core/u_backend/u_vpu/in_mode[1];u_core/u_backend/u_vpu/g_mul[7].u_mul_i_69_comp/I3:IN:u_core/u_backend/u_vpu/in_mode[0];u_core/u_backend/u_vpu/g_mul[7].u_mul_i_69_comp/I4:IN:u_core/u_backend/u_vpu/in_u[248];u_core/u_backend/u_vpu/g_mul[7].u_mul_i_69_comp/O:OUT:u_core/u_backend/u_vpu/g_mul[7].u_mul_i_69_n_0
+NET	u_core/u_backend/u_vpu/g_mul[7].u_mul_i_69_n_0	FOUND	DRIVER=u_core/u_backend/u_vpu/g_mul[7].u_mul_i_69_comp/O	FANOUT_PROP=	LOAD_PINS=1	ROUTE= { CLBLM_M_C CLBLM_LOGIC_OUTS14 NW2BEG2 EL1BEG1 SL1BEG1 IMUX34 CLBLM_L_C6 }  
+NET_LOADS	u_core/u_backend/u_vpu/g_mul[7].u_mul_i_69_n_0	u_core/u_backend/u_vpu/g_mul[7].u_mul_i_32_comp/I4
+NET	u_core/u_backend/u_vpu/g_mul[7].x_lane[3]	FOUND	DRIVER=u_core/u_backend/u_vpu/g_mul[7].u_mul_i_32_comp/O	FANOUT_PROP=	LOAD_PINS=1	ROUTE= { CLBLM_L_C CLBLM_LOGIC_OUTS10 NL1BEG1 EL1BEG0 NR1BEG0 IMUX_L40 DSP_0_B3 }  
+NET_LOADS	u_core/u_backend/u_vpu/g_mul[7].x_lane[3]	u_core/u_backend/u_vpu/g_mul[7].u_mul/x[3]
+TRACK	orig_worst_out	REPORT_RC=0	file=C:\fa361\work\supp2_A_out/route_track_orig_worst_out.rpt	err=	from=u_core/u_backend/pending_row_reg[0]/C	to=u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg/B[3]
+TRACK_VALUES	orig_worst_out	slack=0.654	logic_levels=6	data_path_delay=7.365	endpoint=u_core/u_backend/u_vpu/g_mul[7].u_mul/lo_reg/B[3]

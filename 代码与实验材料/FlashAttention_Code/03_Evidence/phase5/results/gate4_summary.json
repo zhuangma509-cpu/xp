@@ -1,0 +1,42 @@
+{
+  "tool": "scripts/phase5/build_gate4.py",
+  "array_scaling_rows": 5,
+  "schedule_ablation_rows": 58,
+  "overlap_windows_rows": 8,
+  "schedule_model_rows": 18,
+  "schedule_model_feasible_rows": 12,
+  "schedule_model_infeasible_rows": 6,
+  "schedule_events_rows": 642,
+  "events_params_rows": 47,
+  "model_validation_rows": 34,
+  "traversal_traffic_rows": 31,
+  "preprocess_boundary_rows": 2,
+  "schedule_model_cycles": {
+    "SCHED_S4_strict_serial_M4": 2792,
+    "SCHED_S4_strict_serial_M8": 2450,
+    "SCHED_S4_strict_serial_M16": 2286,
+    "SCHED_S4_constrained_prefetch_pipeline_M4": 2267,
+    "SCHED_S4_constrained_prefetch_pipeline_M8": 2187,
+    "SCHED_S4_constrained_prefetch_pipeline_M16": 2155,
+    "SCHED_S8_strict_serial_M4": 1664,
+    "SCHED_S8_strict_serial_M8": 1322,
+    "SCHED_S8_strict_serial_M16": 1158,
+    "SCHED_S8_constrained_prefetch_pipeline_M4": 1139,
+    "SCHED_S8_constrained_prefetch_pipeline_M8": 1059,
+    "SCHED_S8_constrained_prefetch_pipeline_M16": 1027
+  },
+  "infeasible_constraint": "s16 same mapping DSP272>device90; six rows blank time",
+  "files": [
+    "results/array_scaling.csv",
+    "results/schedule_ablation.csv",
+    "results/overlap_windows.csv",
+    "results/schedule_model.csv",
+    "results/schedule_events.csv",
+    "model/events_params.csv",
+    "results/model_validation.csv",
+    "results/traversal_traffic.csv",
+    "results/preprocess_boundary.csv",
+    "model/assumptions.md",
+    "model/dependency_graph.md"
+  ]
+}

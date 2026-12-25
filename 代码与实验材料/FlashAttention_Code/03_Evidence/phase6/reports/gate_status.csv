@@ -1,0 +1,8 @@
+gate,requirement,status,evidence_paths,notes
+H0,原冻结版本没有修改，来源可核验,PASS,reports/source_hashes.csv; Phase5_closeout/reports/source_ledger.csv,7 个历史冻结审查包（Phase3.5/3.6/3.6.1/4A/4B/4C/5）SHA-256 全部未变；16 个 V4-RH 正式 RTL 与官方 TB/SRAM/QKV 逐字节一致
+H1,Phase5 三项修正传播，修正版验证通过,PASS,Phase5_closeout/CLOSEOUT_CHANGES.md; Phase5_closeout/closeout_diff_hashes.csv; Phase5_closeout/runs/final_reverify_pkg/verify_result.json,2.1 模型来源与开关一致性复核口径、2.2 K 优先 1176 B 核心数值字段与 loader 缓存覆盖、2.3 Fig3 横轴与模型标注已逐项传播；原 evidence/ 与 4c_closeout/ 0 文件改动；G0–G6 PASS，6/6 负例 PASS
+H2,正式编译闭包完整，接口和源码身份正确,PASS,submission_candidate/manifests/V4-RH.json; submission_candidate/filelist_synth.f; submission_candidate/filelist_sim.f; submission_candidate/scripts/verify_candidate.py,16 个正式可综合 RTL 与 18 个仿真清单严格分离；0 重复模块名、0 FP8/XOR/验证封装混入综合源；ROM 与 Golden 校验通过
+H3,两模式官方样例 512 字逐项核验，保存两仿真器证据,PASS,runs/official_icarus_lut/; runs/official_icarus_base2/; runs/official_xsim_lut/; runs/official_xsim_base2/,干净解压后 Icarus(WSL) 与 Vivado 2018.1 XSim 下 LUT 与 BASE2 共 4 组全部 PASS：512/512 逐字匹配，均实测 1059 compute cycles，0 mismatch
+H4,负例失败，最终清单和干净提取复验,PASS,runs/negative_check/; submission_candidate/manifest.sha256; manifest.sha256; verify_phase6.py,LUT 与 BASE2 隔离篡改 index=257 均检出 rc=1、mismatches=1、首错定位 257，原文件未改；最终 ZIP 解压至全新短路径执行 verify_phase6.py 全项 H0–H6 PASS
+H5,报告证据可溯源，实测/理论分类一致,PASS,report_evidence/claim_ledger.csv; report_evidence/report_index.md; report_evidence/advanced_and_ai_index.md; report_evidence/figures/; report_evidence/tables/,18 条台账严格区分 实际仿真/物理/解析/模型，所有源路径与行号经程序校验；第 27 页进阶学术与 AI 原始 trace 合规交接项目方
+H6,不包含密钥、许可证、无关私人内容,PASS,verify_phase6.py (gate_h6),全包扫描 0 个人绝对路径、0 密钥/凭据/许可证、0 编译二进制垃圾（.vvp/.dcp/.bit/.pyc）

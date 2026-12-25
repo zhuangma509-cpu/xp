@@ -1,0 +1,103 @@
+{
+  "name": "QKV2",
+  "params": {
+    "name": "QKV2",
+    "W": 10,
+    "SUM_F": 4,
+    "SHIFT": 12,
+    "frac": 2,
+    "model_config": "QKV2",
+    "wrapper": "tb_dot32_xsim_qkv2"
+  },
+  "meta": {
+    "version": {
+      "name": "QKV2",
+      "W": 10,
+      "SUM_F": 4,
+      "SHIFT": 12,
+      "frac": 2,
+      "model_config": "QKV2",
+      "wrapper": "tb_dot32_xsim_qkv2"
+    },
+    "cases": 152,
+    "dots_full": 38912,
+    "beats_full": 1245184,
+    "qkv_narrow_bits": 10,
+    "acc_width": 25,
+    "mult_pipeline_stages": 1,
+    "accumulator_stage": 1,
+    "II": 1,
+    "first_latency_edges": 33,
+    "first_latency_periods": 32,
+    "last_beat_to_out_valid_cycles": 1,
+    "expected_formula": "S_raw = (sum_{h=0..31} q_narrow[row,h] * k_narrow[key,h]) << SHIFT",
+    "model_crosscheck_all_cases": true,
+    "model_config": "QKV2",
+    "xsim_cases": [
+      "sample",
+      "max",
+      "edge_k_lsb"
+    ],
+    "build_sha256": {
+      "q_narrow.mem": "89e0fc2cea5ece7126a91060a590e5a9a3714c48fcf13276f24e760a35a54679",
+      "k_narrow.mem": "4db38d5a80419746e78a32bdabbbe48ee54ac5b77065001b96843dc2c52141c3",
+      "exp_s_raw.mem": "3ea4b85853ca84d2f1697bf6507cd7f888f130f4ca47d41f3d5a39e33cfa2f03"
+    },
+    "xsim_build_sha256": {
+      "q_narrow.mem": "a34f55cc8cc4afc3302e1ffd6dec552060371b3ca585c36f1402077dad87f3e6",
+      "k_narrow.mem": "200c963840008036b3f73d8245fa07a987d436f7655d0ca2fd6cf8d5e51d084a",
+      "exp_s_raw.mem": "f2ddcabdc293b6fb32464d14acfcc9495d01cf87225e14467e4a6dadc002a25e"
+    },
+    "input_sha256": "6bc6a20ac7562db7a7430ab81d9b84a0b1d1112327b4933b6a7f27ee17874c80"
+  },
+  "iverilog_full": {
+    "sim": "icarus",
+    "scope": "full",
+    "compile_rc": 0,
+    "sim_rc": 0,
+    "pass": true,
+    "dots": 38912,
+    "beats": 1245184,
+    "assertions": 38913,
+    "errors": 0,
+    "compile_s": 4.216,
+    "sim_s": 7.808,
+    "log": "runs/phase4a/dot/QKV2/iverilog_full_sim.log"
+  },
+  "iverilog_control": {
+    "sim": "icarus",
+    "scope": "directed_control",
+    "compile_rc": 0,
+    "sim_rc": 0,
+    "pass": true,
+    "transactions": 6,
+    "bubbles": 31,
+    "assertions": 16,
+    "first_latency_edges": 33,
+    "first_latency_periods": 32,
+    "last_beat_to_out_valid": 1,
+    "errors": 0,
+    "compile_s": 0.631,
+    "sim_s": 0.602,
+    "log": "runs/phase4a/dot/QKV2/iverilog_control_sim.log"
+  },
+  "xsim": {
+    "sim": "xsim",
+    "scope": "subset_sample_max_edge_k_lsb",
+    "top": "tb_dot32_xsim_qkv2",
+    "compile": {
+      "rc": 0,
+      "xvlog_rc": 0,
+      "xelab_rc": 0,
+      "duration_s": 16.327
+    },
+    "sim_rc": 0,
+    "pass": true,
+    "dots": 768,
+    "beats": 24576,
+    "assertions": 769,
+    "errors": 0,
+    "log": "runs/phase4a/dot/QKV2/xsim_case/xsim/xsim.log"
+  },
+  "elapsed_s": 47.328
+}

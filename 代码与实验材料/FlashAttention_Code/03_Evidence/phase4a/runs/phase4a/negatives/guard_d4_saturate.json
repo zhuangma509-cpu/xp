@@ -1,0 +1,37 @@
+{
+  "example": "GUARD_D4 all-equal scores",
+  "input": "runs/phase4a/negatives/guard_d4_input.npy",
+  "shape": [
+    3,
+    16,
+    32
+  ],
+  "q_fill_code": 256,
+  "k_fill_code": 256,
+  "v_pattern": "((arange(512).reshape(16,32)*12345+7) mod 65536)",
+  "exp_mode": "lut",
+  "config": "GUARD_D4 (site D, UQ5.16 -> UQ4.16 RNE, wrap=saturation target)",
+  "D_pre_raw_unique": [
+    1048576
+  ],
+  "D_pre_uq5_16_value": 16.0,
+  "target_max_raw_M": 1048575,
+  "correct_narrow": 1048575,
+  "correct_backfill_D": 1048575,
+  "correct_D_saturated_rows": 16,
+  "correct_site_sat": 16,
+  "hypothetical_wrap_narrow": 0,
+  "hypothetical_wrap_D": 0,
+  "correct_output_sha256": "9a8a1eed39027de3c8c3532e59c2363ce556ce11da32067806d28f9ce9005393",
+  "correct_output_code_sample": [
+    13687,
+    26032,
+    38377,
+    50722,
+    34395,
+    22164,
+    22221,
+    34566
+  ],
+  "note": "D_pre=2^20 exceeds 20-bit max 2^20-1 by 1: correct RNE+saturation clamps to 1048575. A 20-bit wrap gives D=0; the wrap path below must error-exit (rc=2) and must not replace D with 1."
+}

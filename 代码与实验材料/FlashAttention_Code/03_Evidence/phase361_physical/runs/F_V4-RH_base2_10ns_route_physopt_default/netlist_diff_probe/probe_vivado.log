@@ -1,0 +1,128 @@
+#-----------------------------------------------------------
+# Vivado v2018.1 (64-bit)
+# SW Build 2188600 on Wed Apr  4 18:40:38 MDT 2018
+# IP Build 2185939 on Wed Apr  4 20:55:05 MDT 2018
+# Start of session at: Tue Dec 22 11:04:49 2026
+# Process ID: 2156
+# Current directory: C:/fa361/work/f_diff_probe2
+# Command line: vivado.exe -mode batch -nojournal -log vivado.log -source C:/fa361/qa361/f_diff_probe2.tcl
+# Log file: C:/fa361/work/f_diff_probe2/vivado.log
+# Journal file: 
+#-----------------------------------------------------------
+source C:/fa361/qa361/f_diff_probe2.tcl
+# proc probe {tag dcp out} {
+#   open_checkpoint $dcp
+#   set f [open $out w]
+#   set part ""; catch {set part [get_property PART [current_design]]}
+#   puts $f "tag=$tag dcp=$dcp part=$part"
+#   set comps [lsort [get_cells -hierarchical -quiet -filter {NAME =~ *_comp || NAME =~ *_comp_*}]]
+#   puts $f "COMP_CELLS_COUNT=[llength $comps]"
+#   foreach c $comps {
+#     set nm [get_property NAME $c]
+#     set ref [get_property REF_NAME $c]
+#     set loc [get_property LOC $c]
+#     puts $f "COMP_CELL=$nm REF=$ref LOC=$loc"
+#     foreach p [get_pins -quiet -of_objects $c] {
+#       set pn [get_property NAME $p]
+#       set dir [get_property DIRECTION $p]
+#       if {$dir eq "OUT"} {
+#         set net [get_nets -quiet -of_objects $p]
+#         if {[llength $net] > 0} {
+#           set nn [get_property NAME $net]
+#           set loads [get_pins -quiet -of_objects $net]
+#           puts $f "COMP_OUT=$pn NET=$nn PINS=[llength $loads]"
+#           foreach lp $loads {
+#             set ln [get_property NAME $lp]
+#             set ld [get_property DIRECTION $lp]
+#             set lc [get_cells -quiet -of_objects $lp]
+#             set lcn ""
+#             if {[llength $lc] > 0} {set lcn [get_property NAME $lc]}
+#             puts $f "  PIN=$ln DIR=$ld CELL=$lcn"
+#           }
+#         }
+#       } else {
+#         set net [get_nets -quiet -of_objects $p]
+#         set nn ""
+#         if {[llength $net] > 0} {set nn [get_property NAME $net]}
+#         puts $f "COMP_IN=$pn NET=$nn"
+#       }
+#     }
+#   }
+#   set repnets [lsort [get_nets -hierarchical -quiet -filter {NAME =~ *_repN*}]]
+#   puts $f "REPNETS_COUNT=[llength $repnets]"
+#   foreach n $repnets {
+#     puts $f "REPNET=[get_property NAME $n]"
+#     foreach p [get_pins -quiet -of_objects $n] {
+#       set lc [get_cells -quiet -of_objects $p]
+#       set lcn ""
+#       if {[llength $lc] > 0} {set lcn [get_property NAME $lc]}
+#       puts $f "  PIN=[get_property NAME $p] DIR=[get_property DIRECTION $p] CELL=$lcn"
+#     }
+#   }
+#   foreach r {LUT1 LUT2 LUT3 LUT4 LUT5 LUT6 FDCE FDRE SRL16E SRLC32E RAM32M DSP48E1 RAMB36E1 MUXF7 MUXF8 CARRY4} {
+#     set rcs [get_cells -hierarchical -quiet -filter "REF_NAME == $r"]
+#     puts $f "REFCOUNT $r [llength $rcs]"
+#   }
+#   set allc [get_cells -hierarchical -quiet -filter {IS_PRIMITIVE == 1}]
+#   puts $f "PRIMITIVES=[llength $allc]"
+#   close $f
+# }
+# probe F_in "C:/fa361/input/V4-RH_base2_10ns/route.dcp" "C:/fa361/work/f_diff_probe2/F_in.txt"
+Command: open_checkpoint C:/fa361/input/V4-RH_base2_10ns/route.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.057 . Memory (MB): peak = 240.879 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 2833 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 1 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2018.1
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Constraints 18-5170] The checkpoint was created with non-default parameter values which do not match the current Vivado settings.  Mismatching parameters are:
+  general.maxThreads
+INFO: [Project 1-853] Binary constraint restore complete.
+Reading XDEF placement.
+Reading placer database...
+Reading XDEF routing.
+Read XDEF File: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1312.469 ; gain = 27.758
+Restored from archive | CPU: 6.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1312.469 ; gain = 27.758
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 66 instances were transformed.
+  RAM32M => RAM32M (RAMD32, RAMD32, RAMD32, RAMD32, RAMD32, RAMD32, RAMS32, RAMS32): 66 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2018.1 (64-bit) build 2188600
+open_checkpoint: Time (s): cpu = 00:00:44 ; elapsed = 00:00:54 . Memory (MB): peak = 1312.469 ; gain = 1080.195
+# close_design
+# probe F_out "C:/fa361/work/F_V4-RH_base2_10ns_route_physopt_default/result.dcp" "C:/fa361/work/f_diff_probe2/F_out.txt"
+Command: open_checkpoint C:/fa361/work/F_V4-RH_base2_10ns_route_physopt_default/result.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1312.469 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 2833 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2018.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Constraints 18-5170] The checkpoint was created with non-default parameter values which do not match the current Vivado settings.  Mismatching parameters are:
+  general.maxThreads
+INFO: [Project 1-853] Binary constraint restore complete.
+Reading XDEF placement.
+Reading placer database...
+Reading XDEF routing.
+Read XDEF File: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1326.922 ; gain = 14.453
+Restored from archive | CPU: 6.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1326.922 ; gain = 14.453
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 66 instances were transformed.
+  RAM32M => RAM32M (RAMD32, RAMD32, RAMD32, RAMD32, RAMD32, RAMD32, RAMS32, RAMS32): 66 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2018.1 (64-bit) build 2188600
+open_checkpoint: Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 1326.922 ; gain = 14.453
+INFO: [Common 17-206] Exiting Vivado at Tue Dec 22 11:06:18 2026...

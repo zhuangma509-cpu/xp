@@ -1,0 +1,40 @@
+{
+  "formats": 27,
+  "formats_expected": 27,
+  "icarus_pass": 27,
+  "xsim_configs": [
+    "input_qkv8_4_rne",
+    "input_range2_uq2_6_rne",
+    "pa_uq1_7_rne",
+    "guard_d4_16_rne"
+  ],
+  "xsim_pass": 4,
+  "all_pass": true,
+  "negative_mutation": {
+    "base_format": "input_qkv8_4_rne",
+    "mutated_index": 9,
+    "original_expected_hex": "001",
+    "mutated_expected_hex": "000",
+    "note": "Only a temporary copy of expected narrow vector is changed; formal source/TB untouched.",
+    "result": {
+      "sim": "icarus",
+      "compile_rc": 0,
+      "sim_rc": 0,
+      "pass": false,
+      "vectors": 65536,
+      "assertions": 458760,
+      "errors": 2,
+      "first_idx": 9,
+      "first_kind": 1,
+      "log": "runs/phase4a/quantizer/_negative_mutation/iverilog_sim.log",
+      "compile_s": 0.406,
+      "sim_s": 1.886,
+      "fail_line": "FAIL: quantizer id=2 vectors=65536 assertions=458760 errors=2 first_idx=9 first_kind=1"
+    },
+    "detected": true
+  },
+  "rtl_sha256": "43256d8877ae52e771cba8759376d8f19039c6a07c7041e6a76afaf147976297",
+  "tb_sha256": "1d1a71273a09e94d26d04921e24c448d4b2e2311fe7c830391c2f672525a5815",
+  "elapsed_s": 185.244,
+  "note": "Independent Python-integer golden vectors; Icarus full sweeps per requirement; XSim covers UQ8.4 RNE, UQ2.6 RNE, P7 RNE, GUARD_D4 RNE. Both combinational core and registered valid/latency-1 boundary checked; assertions count all comparisons."
+}

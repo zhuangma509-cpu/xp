@@ -1,0 +1,14 @@
+Phase 3.5 historical cycle anchors (extracted from original frozen phase35 reports/cycles35.md, cycles.csv and evidence JSONs)
+V0 base  build_id=p35-base-fd2f2dd53039: normal 1229 first_write 546 last 1227 wait_cycles 233 = GROUP_WAIT 116 + 116 + FINAL_WAIT 1
+V1 sched build_id=p35-sched-d47fd01316c5: normal 1139 first_write 547 last 1137 wait 143 = 71 + 71 + 1
+V2 pipe  build_id=p35-pipe-d97e79c28ec6: normal 1059 first_write 507 last 1057 wait 143 = 71 + 71 + 1
+V3 ram   build_id=p35-ram-1d87c9ee66ac: normal 1059 first_write 507 last 1057 wait 143 = 71 + 71 + 1
+Stress anchors: V0 1377, V1 1313, V2 1233, V3 1233.
+V3 P/C matrix anchors: normal P0C0=1250, P0C1=1185, P1C0=1124, P1C1=1059; stress P0C0=1325, P0C1=1321, P1C0=1237, P1C1=1233.
+wait_cycles is the FSM state count GROUP_WAIT+FINAL_WAIT, not pure memory wait.
+V0->V1 -90 normal: CORR/write batch interval shrinks 29->16 per group (extra separate batch wait avoided).
+V1->V2 -80 normal: block Softmax + 4-stage Exp pipeline; four SM block spans shrink to 17 each (V1 spans 34/40/34/40).
+V2->V3 0 force cycles change (distributed RAM resource/timing only).
+V3->V4-RH 0 cycle change (timing optimization only; physical 10ns pass in Phase3.6.1).
+Per-group timing anchor example V0 first write 546 last 1227 wait 233; V1 547/1137/143; V2/V3 507/1057/143.
+prefetch_overlap counts 0/59/188/230 are not additive cycle savings.

@@ -1,0 +1,20 @@
+# endpoint_fail_analysis for V4-H_lut_10ns
+csv_present=True rows=8 unique_endpoints=8 meta_rows=8
+summary_setup_fail=8 count_reconcile=MATCH
+summary_wns_ns=-0.425 min_endpoint_slack_ns=-0.425 wns_reconcile=MATCH
+summary_tns_ns=-3.397 sum_endpoint_slack_ns=-3.4 tns_reconcile=MATCH
+endpoint_dimension:
+  sram_en: count=8 min_slack_ns=-0.425000 sample=['sram_en[0]', 'sram_en[1]']
+source_dimension:
+  loader: count=8 min_slack_ns=-0.425000 sample=['sram_en[0]', 'sram_en[1]']
+endpoint_families_top:
+  sram_en: count=8 min_slack_ns=-0.425000 examples=['sram_en[0]', 'sram_en[1]', 'sram_en[2]']
+worst_examples:
+  slack=-0.425000 to=sram_en[0] from=u_core/u_loader/cur_kind_reg[0]/C
+  slack=-0.425000 to=sram_en[1] from=u_core/u_loader/cur_kind_reg[0]/C
+  slack=-0.425000 to=sram_en[2] from=u_core/u_loader/cur_kind_reg[0]/C
+  slack=-0.425000 to=sram_en[3] from=u_core/u_loader/cur_kind_reg[0]/C
+  slack=-0.425000 to=sram_en[4] from=u_core/u_loader/cur_kind_reg[0]/C
+  slack=-0.425000 to=sram_en[5] from=u_core/u_loader/cur_kind_reg[0]/C
+  slack=-0.425000 to=sram_en[6] from=u_core/u_loader/cur_kind_reg[0]/C
+  slack=-0.425000 to=sram_en[7] from=u_core/u_loader/cur_kind_reg[0]/C

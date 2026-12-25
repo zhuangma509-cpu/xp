@@ -1,0 +1,609 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2018.1 (win64) Build 2188600 Wed Apr  4 18:40:38 MDT 2018
+| Date         : Mon Dec 21 19:25:10 2026
+| Host         : LAPTOP-VB5LG4O6 running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type min -max_paths 15 -sort_by slack -input_pins -file place_paths_min.rpt
+| Design       : flash_attention_top
+| Device       : 7a35t-cpg236
+| Speed File   : -1  PRODUCTION 1.21 2018-02-08
+------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -0.079ns  (arrival time - required time)
+  Source:                 u_core/u_backend/u_vpu/g_mul[4].u_mul/hi_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/u_vpu/g_mul[4].u_mul/hi2_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.346ns  (logic 0.141ns (40.768%)  route 0.205ns (59.232%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.350ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.915ns
+    Source Clock Delay      (SCD):    0.560ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.560     0.560    u_core/u_backend/u_vpu/g_mul[4].u_mul/clk
+    SLICE_X44Y99         FDRE                                         r  u_core/u_backend/u_vpu/g_mul[4].u_mul/hi_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X44Y99         FDRE (Prop_fdre_C_Q)         0.141     0.701 r  u_core/u_backend/u_vpu/g_mul[4].u_mul/hi_reg[3]/Q
+                         net (fo=1, estimated)        0.205     0.906    u_core/u_backend/u_vpu/g_mul[4].u_mul/hi[3]
+    SLICE_X41Y100        FDRE                                         r  u_core/u_backend/u_vpu/g_mul[4].u_mul/hi2_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.915     0.915    u_core/u_backend/u_vpu/g_mul[4].u_mul/clk
+    SLICE_X41Y100        FDRE                                         r  u_core/u_backend/u_vpu/g_mul[4].u_mul/hi2_reg[3]/C
+                         clock pessimism             -0.005     0.910    
+    SLICE_X41Y100        FDRE (Hold_fdre_C_D)         0.075     0.985    u_core/u_backend/u_vpu/g_mul[4].u_mul/hi2_reg[3]
+  -------------------------------------------------------------------
+                         required time                         -0.985    
+                         arrival time                           0.906    
+  -------------------------------------------------------------------
+                         slack                                 -0.079    
+
+Slack (VIOLATED) :        -0.075ns  (arrival time - required time)
+  Source:                 u_core/u_backend/u_vpu/g_mul[4].u_mul/hi_reg[9]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/u_vpu/g_mul[4].u_mul/hi2_reg[9]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.346ns  (logic 0.141ns (40.718%)  route 0.205ns (59.282%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.350ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.915ns
+    Source Clock Delay      (SCD):    0.560ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.560     0.560    u_core/u_backend/u_vpu/g_mul[4].u_mul/clk
+    SLICE_X44Y99         FDRE                                         r  u_core/u_backend/u_vpu/g_mul[4].u_mul/hi_reg[9]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X44Y99         FDRE (Prop_fdre_C_Q)         0.141     0.701 r  u_core/u_backend/u_vpu/g_mul[4].u_mul/hi_reg[9]/Q
+                         net (fo=1, estimated)        0.205     0.906    u_core/u_backend/u_vpu/g_mul[4].u_mul/hi[9]
+    SLICE_X41Y100        FDRE                                         r  u_core/u_backend/u_vpu/g_mul[4].u_mul/hi2_reg[9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.915     0.915    u_core/u_backend/u_vpu/g_mul[4].u_mul/clk
+    SLICE_X41Y100        FDRE                                         r  u_core/u_backend/u_vpu/g_mul[4].u_mul/hi2_reg[9]/C
+                         clock pessimism             -0.005     0.910    
+    SLICE_X41Y100        FDRE (Hold_fdre_C_D)         0.071     0.981    u_core/u_backend/u_vpu/g_mul[4].u_mul/hi2_reg[9]
+  -------------------------------------------------------------------
+                         required time                         -0.981    
+                         arrival time                           0.906    
+  -------------------------------------------------------------------
+                         slack                                 -0.075    
+
+Slack (VIOLATED) :        -0.054ns  (arrival time - required time)
+  Source:                 u_core/u_backend/u_vpu/res_est_s3_reg[66]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/u_vpu/out_est_reg[66]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.364ns  (logic 0.141ns (38.693%)  route 0.223ns (61.307%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.352ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.948ns
+    Source Clock Delay      (SCD):    0.591ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.591     0.591    u_core/u_backend/u_vpu/clk
+    SLICE_X3Y99          FDCE                                         r  u_core/u_backend/u_vpu/res_est_s3_reg[66]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X3Y99          FDCE (Prop_fdce_C_Q)         0.141     0.732 r  u_core/u_backend/u_vpu/res_est_s3_reg[66]/Q
+                         net (fo=1, estimated)        0.223     0.955    u_core/u_backend/u_vpu/res_est_s3[66]
+    SLICE_X3Y106         FDCE                                         r  u_core/u_backend/u_vpu/out_est_reg[66]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.948     0.948    u_core/u_backend/u_vpu/clk
+    SLICE_X3Y106         FDCE                                         r  u_core/u_backend/u_vpu/out_est_reg[66]/C
+                         clock pessimism             -0.005     0.943    
+    SLICE_X3Y106         FDCE (Hold_fdce_C_D)         0.066     1.009    u_core/u_backend/u_vpu/out_est_reg[66]
+  -------------------------------------------------------------------
+                         required time                         -1.009    
+                         arrival time                           0.955    
+  -------------------------------------------------------------------
+                         slack                                 -0.054    
+
+Slack (VIOLATED) :        -0.040ns  (arrival time - required time)
+  Source:                 u_core/u_backend/u_vpu/out_d_reg[117]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/d_arr_reg[5][12]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.287ns  (logic 0.141ns (49.155%)  route 0.146ns (50.845%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.264ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.909ns
+    Source Clock Delay      (SCD):    0.636ns
+    Clock Pessimism Removal (CPR):    0.009ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.636     0.636    u_core/u_backend/u_vpu/clk
+    SLICE_X36Y114        FDCE                                         r  u_core/u_backend/u_vpu/out_d_reg[117]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X36Y114        FDCE (Prop_fdce_C_Q)         0.141     0.777 r  u_core/u_backend/u_vpu/out_d_reg[117]/Q
+                         net (fo=1, estimated)        0.146     0.923    u_core/u_backend/vpu_out_d[117]
+    SLICE_X34Y114        FDCE                                         r  u_core/u_backend/d_arr_reg[5][12]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.909     0.909    u_core/u_backend/clk
+    SLICE_X34Y114        FDCE                                         r  u_core/u_backend/d_arr_reg[5][12]/C
+                         clock pessimism             -0.009     0.900    
+    SLICE_X34Y114        FDCE (Hold_fdce_C_D)         0.063     0.963    u_core/u_backend/d_arr_reg[5][12]
+  -------------------------------------------------------------------
+                         required time                         -0.963    
+                         arrival time                           0.923    
+  -------------------------------------------------------------------
+                         slack                                 -0.040    
+
+Slack (VIOLATED) :        -0.039ns  (arrival time - required time)
+  Source:                 u_core/u_backend/u_vpu/alpha8_s0_reg[38]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/u_vpu/alpha8_s1_reg[38]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.271ns  (logic 0.141ns (52.063%)  route 0.130ns (47.937%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.263ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.825ns
+    Source Clock Delay      (SCD):    0.557ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.557     0.557    u_core/u_backend/u_vpu/clk
+    SLICE_X36Y92         FDCE                                         r  u_core/u_backend/u_vpu/alpha8_s0_reg[38]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X36Y92         FDCE (Prop_fdce_C_Q)         0.141     0.698 r  u_core/u_backend/u_vpu/alpha8_s0_reg[38]/Q
+                         net (fo=1, estimated)        0.130     0.828    u_core/u_backend/u_vpu/alpha8_s0[38]
+    SLICE_X35Y92         FDCE                                         r  u_core/u_backend/u_vpu/alpha8_s1_reg[38]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.825     0.825    u_core/u_backend/u_vpu/clk
+    SLICE_X35Y92         FDCE                                         r  u_core/u_backend/u_vpu/alpha8_s1_reg[38]/C
+                         clock pessimism             -0.005     0.820    
+    SLICE_X35Y92         FDCE (Hold_fdce_C_D)         0.047     0.867    u_core/u_backend/u_vpu/alpha8_s1_reg[38]
+  -------------------------------------------------------------------
+                         required time                         -0.867    
+                         arrival time                           0.828    
+  -------------------------------------------------------------------
+                         slack                                 -0.039    
+
+Slack (VIOLATED) :        -0.036ns  (arrival time - required time)
+  Source:                 u_core/u_backend/u_vpu/out_d_reg[100]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/d_arr_reg[4][16]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.286ns  (logic 0.141ns (49.228%)  route 0.145ns (50.772%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.263ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.908ns
+    Source Clock Delay      (SCD):    0.636ns
+    Clock Pessimism Removal (CPR):    0.009ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.636     0.636    u_core/u_backend/u_vpu/clk
+    SLICE_X37Y115        FDCE                                         r  u_core/u_backend/u_vpu/out_d_reg[100]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y115        FDCE (Prop_fdce_C_Q)         0.141     0.777 r  u_core/u_backend/u_vpu/out_d_reg[100]/Q
+                         net (fo=1, estimated)        0.145     0.922    u_core/u_backend/vpu_out_d[100]
+    SLICE_X34Y115        FDCE                                         r  u_core/u_backend/d_arr_reg[4][16]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.908     0.908    u_core/u_backend/clk
+    SLICE_X34Y115        FDCE                                         r  u_core/u_backend/d_arr_reg[4][16]/C
+                         clock pessimism             -0.009     0.899    
+    SLICE_X34Y115        FDCE (Hold_fdce_C_D)         0.059     0.958    u_core/u_backend/d_arr_reg[4][16]
+  -------------------------------------------------------------------
+                         required time                         -0.958    
+                         arrival time                           0.922    
+  -------------------------------------------------------------------
+                         slack                                 -0.036    
+
+Slack (VIOLATED) :        -0.027ns  (arrival time - required time)
+  Source:                 u_core/u_backend/u_vpu/f_s3_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/u_vpu/out_f_reg[0]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.310ns  (logic 0.164ns (52.858%)  route 0.146ns (47.142%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.262ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.901ns
+    Source Clock Delay      (SCD):    0.630ns
+    Clock Pessimism Removal (CPR):    0.009ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.630     0.630    u_core/u_backend/u_vpu/clk
+    SLICE_X34Y127        FDCE                                         r  u_core/u_backend/u_vpu/f_s3_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X34Y127        FDCE (Prop_fdce_C_Q)         0.164     0.794 r  u_core/u_backend/u_vpu/f_s3_reg[0]/Q
+                         net (fo=1, estimated)        0.146     0.940    u_core/u_backend/u_vpu/f_s3[0]
+    SLICE_X36Y127        FDCE                                         r  u_core/u_backend/u_vpu/out_f_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.901     0.901    u_core/u_backend/u_vpu/clk
+    SLICE_X36Y127        FDCE                                         r  u_core/u_backend/u_vpu/out_f_reg[0]/C
+                         clock pessimism             -0.009     0.892    
+    SLICE_X36Y127        FDCE (Hold_fdce_C_D)         0.075     0.967    u_core/u_backend/u_vpu/out_f_reg[0]
+  -------------------------------------------------------------------
+                         required time                         -0.967    
+                         arrival time                           0.940    
+  -------------------------------------------------------------------
+                         slack                                 -0.027    
+
+Slack (VIOLATED) :        -0.025ns  (arrival time - required time)
+  Source:                 u_core/u_backend/u_vpu/g_mul[4].u_mul/a_reg[35]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/u_vpu/g_mul[4].u_mul/p_reg[37]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.460ns  (logic 0.313ns (68.027%)  route 0.147ns (31.973%))
+  Logic Levels:           2  (CARRY4=2)
+  Clock Path Skew:        0.351ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.915ns
+    Source Clock Delay      (SCD):    0.559ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.559     0.559    u_core/u_backend/u_vpu/g_mul[4].u_mul/clk
+    SLICE_X41Y99         FDRE                                         r  u_core/u_backend/u_vpu/g_mul[4].u_mul/a_reg[35]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X41Y99         FDRE (Prop_fdre_C_Q)         0.141     0.700 r  u_core/u_backend/u_vpu/g_mul[4].u_mul/a_reg[35]/Q
+                         net (fo=2, estimated)        0.147     0.847    u_core/u_backend/u_vpu/g_mul[4].u_mul/a[35]
+    SLICE_X38Y99                                                      r  u_core/u_backend/u_vpu/g_mul[4].u_mul/p_reg[36]_i_1/DI[2]
+    SLICE_X38Y99         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.119     0.966 r  u_core/u_backend/u_vpu/g_mul[4].u_mul/p_reg[36]_i_1/CO[3]
+                         net (fo=1, estimated)        0.000     0.966    u_core/u_backend/u_vpu/g_mul[4].u_mul/p_reg[36]_i_1_n_0
+    SLICE_X38Y100                                                     r  u_core/u_backend/u_vpu/g_mul[4].u_mul/p_reg[40]_i_1/CI
+    SLICE_X38Y100        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.053     1.019 r  u_core/u_backend/u_vpu/g_mul[4].u_mul/p_reg[40]_i_1/O[0]
+                         net (fo=1, routed)           0.000     1.019    u_core/u_backend/u_vpu/g_mul[4].u_mul/p_reg[40]_i_1_n_7
+    SLICE_X38Y100        FDRE                                         r  u_core/u_backend/u_vpu/g_mul[4].u_mul/p_reg[37]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.915     0.915    u_core/u_backend/u_vpu/g_mul[4].u_mul/clk
+    SLICE_X38Y100        FDRE                                         r  u_core/u_backend/u_vpu/g_mul[4].u_mul/p_reg[37]/C
+                         clock pessimism             -0.005     0.910    
+    SLICE_X38Y100        FDRE (Hold_fdre_C_D)         0.134     1.044    u_core/u_backend/u_vpu/g_mul[4].u_mul/p_reg[37]
+  -------------------------------------------------------------------
+                         required time                         -1.044    
+                         arrival time                           1.019    
+  -------------------------------------------------------------------
+                         slack                                 -0.025    
+
+Slack (VIOLATED) :        -0.024ns  (arrival time - required time)
+  Source:                 u_core/u_backend/u_vpu/out_o_reg[127]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/fifo_o_reg[11][127]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.310ns  (logic 0.141ns (45.541%)  route 0.169ns (54.459%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.264ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.903ns
+    Source Clock Delay      (SCD):    0.630ns
+    Clock Pessimism Removal (CPR):    0.009ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.630     0.630    u_core/u_backend/u_vpu/clk
+    SLICE_X36Y128        FDCE                                         r  u_core/u_backend/u_vpu/out_o_reg[127]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X36Y128        FDCE (Prop_fdce_C_Q)         0.141     0.771 r  u_core/u_backend/u_vpu/out_o_reg[127]/Q
+                         net (fo=16, estimated)       0.169     0.940    u_core/u_backend/vpu_out_o[127]
+    SLICE_X35Y129        FDRE                                         r  u_core/u_backend/fifo_o_reg[11][127]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.903     0.903    u_core/u_backend/clk
+    SLICE_X35Y129        FDRE                                         r  u_core/u_backend/fifo_o_reg[11][127]/C
+                         clock pessimism             -0.009     0.894    
+    SLICE_X35Y129        FDRE (Hold_fdre_C_D)         0.070     0.964    u_core/u_backend/fifo_o_reg[11][127]
+  -------------------------------------------------------------------
+                         required time                         -0.964    
+                         arrival time                           0.940    
+  -------------------------------------------------------------------
+                         slack                                 -0.024    
+
+Slack (VIOLATED) :        -0.022ns  (arrival time - required time)
+  Source:                 u_core/u_backend/u_vpu/res_est_s3_reg[45]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/u_vpu/out_est_reg[45]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.347ns  (logic 0.148ns (42.708%)  route 0.199ns (57.292%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.353ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.949ns
+    Source Clock Delay      (SCD):    0.591ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.591     0.591    u_core/u_backend/u_vpu/clk
+    SLICE_X2Y98          FDCE                                         r  u_core/u_backend/u_vpu/res_est_s3_reg[45]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X2Y98          FDCE (Prop_fdce_C_Q)         0.148     0.739 r  u_core/u_backend/u_vpu/res_est_s3_reg[45]/Q
+                         net (fo=1, estimated)        0.199     0.938    u_core/u_backend/u_vpu/res_est_s3[45]
+    SLICE_X1Y101         FDCE                                         r  u_core/u_backend/u_vpu/out_est_reg[45]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.949     0.949    u_core/u_backend/u_vpu/clk
+    SLICE_X1Y101         FDCE                                         r  u_core/u_backend/u_vpu/out_est_reg[45]/C
+                         clock pessimism             -0.005     0.944    
+    SLICE_X1Y101         FDCE (Hold_fdce_C_D)         0.016     0.960    u_core/u_backend/u_vpu/out_est_reg[45]
+  -------------------------------------------------------------------
+                         required time                         -0.960    
+                         arrival time                           0.938    
+  -------------------------------------------------------------------
+                         slack                                 -0.022    
+
+Slack (VIOLATED) :        -0.021ns  (arrival time - required time)
+  Source:                 u_core/u_backend/u_vpu/u_s1_reg[61]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/u_vpu/u_s2_reg[61]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.380ns  (logic 0.164ns (43.131%)  route 0.216ns (56.869%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.354ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.920ns
+    Source Clock Delay      (SCD):    0.561ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.561     0.561    u_core/u_backend/u_vpu/clk
+    SLICE_X10Y94         FDCE                                         r  u_core/u_backend/u_vpu/u_s1_reg[61]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X10Y94         FDCE (Prop_fdce_C_Q)         0.164     0.725 r  u_core/u_backend/u_vpu/u_s1_reg[61]/Q
+                         net (fo=1, estimated)        0.216     0.941    u_core/u_backend/u_vpu/u_s1[61]
+    SLICE_X9Y101         FDCE                                         r  u_core/u_backend/u_vpu/u_s2_reg[61]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.920     0.920    u_core/u_backend/u_vpu/clk
+    SLICE_X9Y101         FDCE                                         r  u_core/u_backend/u_vpu/u_s2_reg[61]/C
+                         clock pessimism             -0.005     0.915    
+    SLICE_X9Y101         FDCE (Hold_fdce_C_D)         0.047     0.962    u_core/u_backend/u_vpu/u_s2_reg[61]
+  -------------------------------------------------------------------
+                         required time                         -0.962    
+                         arrival time                           0.941    
+  -------------------------------------------------------------------
+                         slack                                 -0.021    
+
+Slack (VIOLATED) :        -0.020ns  (arrival time - required time)
+  Source:                 u_core/u_backend/u_vpu/out_d_reg[95]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/d_arr_reg[4][11]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.266ns  (logic 0.128ns (48.150%)  route 0.138ns (51.850%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.264ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.909ns
+    Source Clock Delay      (SCD):    0.636ns
+    Clock Pessimism Removal (CPR):    0.009ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.636     0.636    u_core/u_backend/u_vpu/clk
+    SLICE_X36Y114        FDCE                                         r  u_core/u_backend/u_vpu/out_d_reg[95]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X36Y114        FDCE (Prop_fdce_C_Q)         0.128     0.764 r  u_core/u_backend/u_vpu/out_d_reg[95]/Q
+                         net (fo=1, estimated)        0.138     0.902    u_core/u_backend/vpu_out_d[95]
+    SLICE_X34Y114        FDCE                                         r  u_core/u_backend/d_arr_reg[4][11]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.909     0.909    u_core/u_backend/clk
+    SLICE_X34Y114        FDCE                                         r  u_core/u_backend/d_arr_reg[4][11]/C
+                         clock pessimism             -0.009     0.900    
+    SLICE_X34Y114        FDCE (Hold_fdce_C_D)         0.022     0.922    u_core/u_backend/d_arr_reg[4][11]
+  -------------------------------------------------------------------
+                         required time                         -0.922    
+                         arrival time                           0.902    
+  -------------------------------------------------------------------
+                         slack                                 -0.020    
+
+Slack (VIOLATED) :        -0.020ns  (arrival time - required time)
+  Source:                 u_core/u_backend/u_vpu/u_s1_reg[68]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/u_vpu/u_s2_reg[68]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.386ns  (logic 0.164ns (42.472%)  route 0.222ns (57.528%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.354ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.947ns
+    Source Clock Delay      (SCD):    0.588ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.588     0.588    u_core/u_backend/u_vpu/clk
+    SLICE_X6Y94          FDCE                                         r  u_core/u_backend/u_vpu/u_s1_reg[68]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X6Y94          FDCE (Prop_fdce_C_Q)         0.164     0.752 r  u_core/u_backend/u_vpu/u_s1_reg[68]/Q
+                         net (fo=1, estimated)        0.222     0.974    u_core/u_backend/u_vpu/u_s1[68]
+    SLICE_X6Y102         FDCE                                         r  u_core/u_backend/u_vpu/u_s2_reg[68]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.947     0.947    u_core/u_backend/u_vpu/clk
+    SLICE_X6Y102         FDCE                                         r  u_core/u_backend/u_vpu/u_s2_reg[68]/C
+                         clock pessimism             -0.005     0.942    
+    SLICE_X6Y102         FDCE (Hold_fdce_C_D)         0.052     0.994    u_core/u_backend/u_vpu/u_s2_reg[68]
+  -------------------------------------------------------------------
+                         required time                         -0.994    
+                         arrival time                           0.974    
+  -------------------------------------------------------------------
+                         slack                                 -0.020    
+
+Slack (VIOLATED) :        -0.019ns  (arrival time - required time)
+  Source:                 u_core/u_backend/u_vpu/d1_s0_reg[83]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/u_vpu/d1_s1_reg[83]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.401ns  (logic 0.141ns (35.155%)  route 0.260ns (64.845%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.350ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.914ns
+    Source Clock Delay      (SCD):    0.559ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.559     0.559    u_core/u_backend/u_vpu/clk
+    SLICE_X39Y98         FDCE                                         r  u_core/u_backend/u_vpu/d1_s0_reg[83]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X39Y98         FDCE (Prop_fdce_C_Q)         0.141     0.700 r  u_core/u_backend/u_vpu/d1_s0_reg[83]/Q
+                         net (fo=1, estimated)        0.260     0.960    u_core/u_backend/u_vpu/d1_s0[83]
+    SLICE_X39Y103        FDCE                                         r  u_core/u_backend/u_vpu/d1_s1_reg[83]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.914     0.914    u_core/u_backend/u_vpu/clk
+    SLICE_X39Y103        FDCE                                         r  u_core/u_backend/u_vpu/d1_s1_reg[83]/C
+                         clock pessimism             -0.005     0.909    
+    SLICE_X39Y103        FDCE (Hold_fdce_C_D)         0.070     0.979    u_core/u_backend/u_vpu/d1_s1_reg[83]
+  -------------------------------------------------------------------
+                         required time                         -0.979    
+                         arrival time                           0.960    
+  -------------------------------------------------------------------
+                         slack                                 -0.019    
+
+Slack (VIOLATED) :        -0.013ns  (arrival time - required time)
+  Source:                 u_core/u_backend/u_vpu/out_d_reg[101]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/u_backend/d_arr_reg[4][17]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.327ns  (logic 0.141ns (43.134%)  route 0.186ns (56.866%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.264ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.909ns
+    Source Clock Delay      (SCD):    0.636ns
+    Clock Pessimism Removal (CPR):    0.009ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.636     0.636    u_core/u_backend/u_vpu/clk
+    SLICE_X36Y114        FDCE                                         r  u_core/u_backend/u_vpu/out_d_reg[101]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X36Y114        FDCE (Prop_fdce_C_Q)         0.141     0.777 r  u_core/u_backend/u_vpu/out_d_reg[101]/Q
+                         net (fo=1, estimated)        0.186     0.963    u_core/u_backend/vpu_out_d[101]
+    SLICE_X34Y114        FDCE                                         r  u_core/u_backend/d_arr_reg[4][17]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24786, unset)        0.909     0.909    u_core/u_backend/clk
+    SLICE_X34Y114        FDCE                                         r  u_core/u_backend/d_arr_reg[4][17]/C
+                         clock pessimism             -0.009     0.900    
+    SLICE_X34Y114        FDCE (Hold_fdce_C_D)         0.076     0.976    u_core/u_backend/d_arr_reg[4][17]
+  -------------------------------------------------------------------
+                         required time                         -0.976    
+                         arrival time                           0.963    
+  -------------------------------------------------------------------
+                         slack                                 -0.013    
+
+
+
+

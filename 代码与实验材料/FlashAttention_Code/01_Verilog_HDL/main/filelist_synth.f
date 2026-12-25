@@ -1,0 +1,16 @@
+rtl/phase2/pe.v
+rtl/phase2/delay_pipe.v
+rtl/phase2/systolic_array.v
+rtl/phase2/exp_rom_lut.v
+rtl/phase2/exp_rom_base2.v
+rtl/phase2/p_cache.v
+rtl/phase36/phase2_loader_ram.v
+rtl/phase3/p3_mul35.v
+rtl/phase3/p3_inv_unit.v
+rtl/phase3/p3_inverse_dual.v
+rtl/phase3/p3_vpu.v
+rtl/phase36/p3_backend_sched.v
+rtl/phase35/opt_exp_lane.v
+rtl/phase35/opt_sm.v
+rtl/phase35/flash_attention_core_pipe.v
+rtl/phase3/flash_attention_top.v
