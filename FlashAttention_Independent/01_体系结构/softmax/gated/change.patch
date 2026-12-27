@@ -1,0 +1,60 @@
+--- rtl2/rtl/opt_sm.v	2026-12-26 16:48:22.714912699 +0800
++++ gated/opt_sm.v	2026-12-26 16:52:54.389684438 +0800
+@@ -1,5 +1,5 @@
+ `timescale 1ns/1ps
+-// Two-lane experiment for the fixed sync350 BASE2 schedule only.
++// Simulation branch with variable spacing between full 8-row bursts.
+ // Header, max tree and history update adapted from frozen rtl/opt_sm.v.
+ module opt_sm #(
+     parameter E = 0
+@@ -77,7 +77,7 @@
+         end
+     end
+ 
+-    // One start per FRAME. Fixed 32-cycle QK pitch. The core ties accept high.
++    // One start per FRAME. QK pitch >=32 edges. The core ties accept high.
+     // Start prefetch when the first maximum is about to commit.
+     reg busy,insert_a;
+     reg [1:0] block_id,pair_id;
+@@ -89,7 +89,15 @@
+     wire [31:0] result;
+     assign ready = mv[2] && mr[2]==0 && !qb && !kv && !busy;
+     wire go = start && ready;
+-    wire fetch = busy || go;
++    // Ticket on completion of the first maximum in the next burst.
++    // For consecutive QK bursts avoid an extra bubble on the arrival cycle.
++    reg [2:0] mature;
++    wire incoming = mv[2] && mr[2]==0;
++    always @(posedge clk) begin
++        if (!rst_n) mature<=0;
++        else if (incoming) mature<=mature+1'b1;
++    end
++    wire fetch = (busy || go) && (incoming || mature>{1'b0,block_id});
+     assign rd = rid;
+ 
+     integer j;
+@@ -170,14 +178,18 @@
+     assign valid=offered;
+ 
+ `ifndef SYNTHESIS
+-    // Preconditions of this fixed-rate specialization. No extra SRAM handshake.
+-    integer age;
++    // Eight consecutive rows per burst, ordered blocks, first-to-first >=32.
++    integer age,next_row;
+     always @(posedge clk) begin
+-        if (!rst_n) age<=0;
++        if (!rst_n) begin age<=32; next_row<=0; end
+         else begin
+-            if (age!=0 || capture) age<=age+1;
+-            if (capture && (age>=128 || age%32!=cr)) $fatal(1,"bad QK pitch age=%0d row=%0d",age,cr);
+-            if (age>0 && age<128 && ((age%32<8) !== capture)) $fatal(1,"missing QK row");
++            age<=age+1;
++            if (capture) begin
++                if (cr!=next_row || (cr==0 && age<32)) $fatal(1,"invalid burst");
++                if (cr==0) age<=1;
++                next_row<=(next_row+1)%8;
++            end else if (next_row!=0) $fatal(1,"gap within QK burst");
++            if (mature>4) $fatal(1,"excess bursts");
+             if (!accept || start!==ready) $fatal(1,"fixed SM contract");
+             if (fetch && !insert_a && capture && cr==rid) $fatal(1,"same-edge score reuse");
+         end

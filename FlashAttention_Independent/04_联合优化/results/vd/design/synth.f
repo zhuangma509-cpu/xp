@@ -1,0 +1,9 @@
+rtl/exp_rom_lut.v
+rtl/exp_rom_base2.v
+rtl/opt_exp_lane.v
+rtl/opt_sm.v
+rtl/p3_inv_unit.v
+rtl/div.sv
+rtl/wave.sv
+rtl/direct4.sv
+rtl/course381.sv

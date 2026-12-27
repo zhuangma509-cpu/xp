@@ -1,0 +1,119 @@
+{
+  "sta": "PASS",
+  "reopen": {
+    "stage": "reopen",
+    "LUT": 10879,
+    "logic": 8405,
+    "LUTRAM": 2249,
+    "SRL": 225,
+    "FF": 9364,
+    "RAMB36": 0,
+    "RAMB18": 0,
+    "DSP": 69,
+    "WNS": 0.045,
+    "TNS": 0.0,
+    "setup_fail": 0,
+    "setup_total": 42702,
+    "WHS": 0.019,
+    "THS": 0.0,
+    "hold_fail": 0,
+    "hold_total": 42702,
+    "WPWS": 5.75,
+    "TPWS": 0.0,
+    "pulse_fail": 0,
+    "pulse_total": 13518,
+    "checks": 0,
+    "routable": 20714,
+    "routed": 20714,
+    "route_errors": 0,
+    "drc": 146
+  },
+  "extended": {
+    "WNS": 0.045,
+    "TNS": 0.0,
+    "setup_fail": 0,
+    "setup_total": 42702,
+    "WHS": 0.019,
+    "THS": 0.0,
+    "hold_fail": 0,
+    "hold_total": 42702,
+    "WPWS": 5.75,
+    "TPWS": 0.0,
+    "pulse_fail": 0,
+    "pulse_total": 13518
+  },
+  "checks": {
+    "no_clock": 0,
+    "constant_clock": 0,
+    "pulse_width_clock": 0,
+    "unconstrained_internal_endpoints": 0,
+    "no_input_delay": 0,
+    "no_output_delay": 0,
+    "multiple_clock": 0,
+    "generated_clocks": 0,
+    "loops": 0,
+    "partial_input_delay": 0,
+    "partial_output_delay": 0,
+    "latch_loops": 0
+  },
+  "drc": {
+    "CFGBVS-1": [
+      "Warning",
+      1
+    ],
+    "DPIP-1": [
+      "Warning",
+      138
+    ],
+    "DPOP-1": [
+      "Warning",
+      1
+    ],
+    "DPOP-2": [
+      "Warning",
+      5
+    ],
+    "RTSTAT-10": [
+      "Warning",
+      1
+    ]
+  },
+  "methodology": {
+    "XDCH-2": [
+      "Warning",
+      401
+    ],
+    "RTGT-1": [
+      "Advisory",
+      8
+    ]
+  },
+  "array_direct": {
+    "A": {
+      "active_bits": 1024,
+      "ground_bits": 896,
+      "min_slack": 0.255,
+      "max_slack": 4.984
+    },
+    "B": {
+      "active_bits": 1024,
+      "ground_bits": 128,
+      "min_slack": 0.146,
+      "max_slack": 5.184
+    }
+  },
+  "async_pre_clr": 0,
+  "cascade": 0,
+  "critical": {
+    "max": {
+      "Source": "core/requested_reg[11]/C",
+      "Destination": "sram_addr[51]",
+      "Data Path Delay": "10.380ns  (logic 3.649ns (35.155%)  route 6.731ns (64.845%))"
+    },
+    "min": {
+      "Source": "core/array/lane[6].step[4].y_reg[12]/C",
+      "Destination": "core/array/lane[6].step[5].y_reg[12]/D",
+      "Data Path Delay": "0.286ns  (logic 0.128ns (44.781%)  route 0.158ns (55.219%))"
+    }
+  }
+}
