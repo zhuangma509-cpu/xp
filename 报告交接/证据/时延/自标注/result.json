@@ -1,0 +1,107 @@
+{
+  "point": "guard307_bare_11p5",
+  "designated_DCP": "c67e8908274fcaddaee6ec80c5584efdedc833c69e82e65e2677526d66675aa3",
+  "nine": "d3d8a917cd98f2d67eed0fe5351156ad52368e0f458e009be903f0180d0de3c7",
+  "net": "71d403da55fa5bba4f54ee691898e91fb2ba4188a6a51ade226b7e28beb245d2",
+  "slow": "5f5d142baa829d5e73734034ea2156d6b18b7be131b05bc7b8298f545721af64",
+  "mode": "auto",
+  "field": "MAX",
+  "signoff": "REJECT",
+  "runtime_arc_coverage": "UNPROVEN",
+  "rc": {
+    "compile": 0,
+    "elaborate": 0,
+    "simulate": 0
+  },
+  "warnings": {
+    "compile": [],
+    "elaborate": [
+      "WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the \"-mt off -v 1\" switches to see more information from the C compiler. The following environment variables have been detected:"
+    ],
+    "simulate": [
+      "Fatal: bad address or enable"
+    ]
+  },
+  "annotation_lines": [
+    "INFO: [XSIM 43-3451] SDF backannotation process started with SDF file \"check_course_time_impl.sdf\", for root module \"check_course/dut\".",
+    "INFO: [XSIM 43-3452] SDF backannotation was successful for SDF file \"check_course_time_impl.sdf\", for root module \"check_course/dut\"."
+  ],
+  "one_annotation": true,
+  "fatal": [
+    "Fatal: bad address or enable"
+  ],
+  "events": [
+    "Time resolution is 1 ps",
+    "CLOCK period_ps=11500 start_ps=168000",
+    "START 0 0 0 474750",
+    "BUSY_RISE 0 484612 362",
+    "Time: 495750 ps  Iteration: 0  Process: /check_course/Always48_62360  Scope: check_course  File: FA06/02_环境与工程基础/受保护运行/20261228-003108-yg3zzvt8/work/bench.sv Line: 64"
+  ],
+  "sampling": {
+    "rtl": {
+      "observed": 14,
+      "planned": 2764,
+      "mismatches_in_overlap": 2,
+      "first_wrong": 13,
+      "complete_equal": false
+    },
+    "func": {
+      "observed": 14,
+      "planned": 2764,
+      "mismatches_in_overlap": 2,
+      "first_wrong": 13,
+      "complete_equal": false
+    }
+  },
+  "bus_comparison": {
+    "observed": 1,
+    "planned": 1150,
+    "mismatches_in_overlap": 1,
+    "first_wrong": 1,
+    "complete_equal": false
+  },
+  "word_comparison": {
+    "observed": 0,
+    "planned": 2048,
+    "mismatches_in_overlap": 0,
+    "first_wrong": null,
+    "complete_equal": false
+  },
+  "samples": 14,
+  "bad_samples": [
+    {
+      "key": "active_address_X",
+      "time_ps": 493750,
+      "line": 13,
+      "raw": "B 493750 1 0 1 0 0 ff Xc030050080Xc010010000 00000000000000000000000000000000 xxxx0083013700c3xxxx015300d80139",
+      "rtl": "B 493750 1 0 1 0 0 ff 1c0300500800c010010000 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 011b0083013700c300a6015300d80139",
+      "func": "B 493750 1 0 1 0 0 ff 1c0300500800c010010000 00000000000000000000000000000000 011b0083013700c300a6015300d80139"
+    },
+    {
+      "key": "active_address_X",
+      "time_ps": 495750,
+      "line": 14,
+      "raw": "E 495750 1 0 1 0 0 ff Xc030050080Xc010010000 00000000000000000000000000000000 xxxx0083013700c3xxxx015300d80139",
+      "rtl": "E 495750 1 0 1 0 0 ff 1c0300500800c010010000 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 011b0083013700c300a6015300d80139",
+      "func": "E 495750 1 0 1 0 0 ff 1c0300500800c010010000 00000000000000000000000000000000 011b0083013700c300a6015300d80139"
+    }
+  ],
+  "bus_attempts": 1,
+  "writes": 0,
+  "output_words": 0,
+  "planned_samples": 2764,
+  "planned_bus": 1150,
+  "planned_words": 2048,
+  "first_bus": [
+    "0 0 2 0 ff Xc030050080Xc010010000 xxxx0083013700c3xxxx015300d80139"
+  ],
+  "first_expected": [
+    "0 0 2 0 ff 1c0300500800c010010000 011b0083013700c300a6015300d80139"
+  ],
+  "matches_phase3": {
+    "samples.txt": false,
+    "bus.txt": false,
+    "output.mem": true
+  },
+  "original_failure_reproduced": false
+}

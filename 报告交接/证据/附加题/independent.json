@@ -1,0 +1,95 @@
+{
+  "entry": {
+    "source_manifest_sha256": "8fbd6cc199900b2668be87a86bf3ebdce93ca918e4280c1da5f39d095fa15754",
+    "tools": {
+      "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+      "numpy": "2.5.5",
+      "python": "3.12.3",
+      "vvp": "Icarus Verilog runtime version 12.0 (stable) ()"
+    },
+    "status": "PASS"
+  },
+  "rejections": 4,
+  "exp": [
+    [
+      "lut",
+      16.757322831582293,
+      509.9896849931174,
+      1028
+    ],
+    [
+      "base2",
+      1.5135542816360248,
+      44.53020254348303,
+      89
+    ],
+    [
+      "curve10",
+      0.2550191617258883,
+      3.01297239402993,
+      4155
+    ]
+  ],
+  "DROP_5": 41218,
+  "DROP_10": 43202,
+  "DROP_14": 73922,
+  "quant": {
+    "cycles": 67376,
+    "distinct_scalar_inputs": 65536,
+    "negative": [
+      [
+        "inexact_only_0011_to_0010",
+        "19",
+        "19"
+      ],
+      [
+        "drop_sticky_0023_to_0022",
+        "37",
+        "37"
+      ]
+    ]
+  },
+  "mul": {
+    "cycles": 67437,
+    "distinct_scalar_inputs": 65536,
+    "negative": [
+      [
+        "wrong_exponent_38_to_40",
+        "14394",
+        "14394"
+      ]
+    ]
+  },
+  "dot": {
+    "cycles": 24290,
+    "distinct_scalar_inputs": 0,
+    "negative": [
+      [
+        "missing_ce_beat",
+        "98",
+        "98"
+      ],
+      [
+        "tag_bit_inverted",
+        "292",
+        "292"
+      ]
+    ]
+  },
+  "qk": {
+    "cycles": 23852,
+    "distinct_scalar_inputs": 0,
+    "negative": [
+      [
+        "inexact_sticky",
+        "133",
+        "133"
+      ],
+      [
+        "tag_bit_inverted",
+        "198",
+        "198"
+      ]
+    ]
+  }
+}
